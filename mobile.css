@@ -11,7 +11,7 @@
   .btn:active, .sx-btn:active { transform: scale(.96); transition-duration: .08s; }
 
   /* ── the top: just the name. The links move to the thumb bar ── */
-  .nav .bar > a.l, .nav .bar > .btn { display: none !important; }
+  .nav .bar > a.l { display: none !important; }
   .nav .me-link .sn { display: inline !important; }
 
   /* ── the thumb bar ── */

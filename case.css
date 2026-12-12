@@ -283,12 +283,7 @@ html[data-world=arcade]{--acc:#ff3df2;--bg:#0b0c1a;background:var(--bg)}
 }
 
 /* phones: the section bar, same as the home page */
-.tabbar{display:flex;gap:4px;position:fixed;z-index:60;left:50%;bottom:18px;transform:translateX(-50%);padding:5px;border-radius:16px;background:rgba(24,23,34,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1)}
-.tabbar a{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:12px;color:#a9a8c0;text-decoration:none;font:600 13px var(--ui);transition:background .2s,color .2s}
-.tabbar a:hover,.tabbar a:focus-visible{background:rgba(255,255,255,.08);color:#fff}
-.tabbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tabbar a[aria-current]{background:rgba(255,255,255,.1);color:#fff}
-@media (min-width:821px){body{padding-bottom:80px}}
+.tabbar{display:none}
 @media (max-width:820px){
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:60;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));height:62px;padding:5px;border-radius:20px;
     background:rgba(24,23,34,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1)}
@@ -368,3 +363,28 @@ html[data-world=paper]{--acc:#ff7a59;--ink:#ece6d8;--soft:#b9b4c8;--line:rgba(25
 
 /* Figma interface chrome keeps a sans so it still reads as Figma */
 .fg-top,.fg-panel,.fg-lbl,.fg-chips,.fg-chip,.fg-tag,.fg-tabs,.fg-share,.tabbar a,[data-world=figma] .btn,.fg-prop,.fg-did{font-family:var(--fig)!important}
+
+/* ---------- hover feedback: anything you can click inside a box says so ---------- */
+:root{--hi:#0d99ff}
+[data-world=arcade]{--hi:var(--acc)}
+[data-world=paper]{--hi:#e9b44c}
+.people a.card,[data-zoom],.btn,.ar-next,.pp-next,.fg-next{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
+.people a.card{position:relative}
+.people a.card::after{content:"\2197";position:absolute;top:10px;right:12px;font-size:14px;line-height:1;color:var(--hi);opacity:0;transform:translate(-3px,3px);transition:opacity .18s,transform .18s}
+.people a.card .in{transition:color .18s}
+[data-zoom]{position:relative;overflow:hidden}
+[data-zoom] img{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .25s}
+[data-zoom]::after{content:"";position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;opacity:0;transform:scale(.8);transition:opacity .18s,transform .18s;
+  background:rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/16px no-repeat}
+@media (hover:hover){
+  .people a.card:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--hi),0 10px 24px -14px var(--hi)}
+  .people a.card:hover::after{opacity:1;transform:none}
+  .people a.card:hover .in{color:#fff}
+  [data-zoom]:hover{box-shadow:0 0 0 1.5px var(--hi)}
+  [data-zoom]:hover img{transform:scale(1.03);filter:brightness(1.06)}
+  [data-zoom]:hover::after{opacity:1;transform:none}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.12)}
+}
+.people a.card:focus-visible,[data-zoom]:focus-visible,.btn:focus-visible,.playb:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.people a.card:active,[data-zoom]:active,.btn:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.people a.card,[data-zoom] img,.btn,.playb{transition:none!important;transform:none!important}}

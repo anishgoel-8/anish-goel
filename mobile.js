@@ -12,16 +12,19 @@
     resume: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
   };
   I.games = '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>';
+  I.table = '<path d="M4 5h16v14H4z"/><path d="M12 5v14M4 9.5h16"/>';
+  I.ux = '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/>';
+  I.extras = '<rect x="4.5" y="6" width="9" height="11" rx="1" transform="rotate(-8 9 11.5)"/><rect x="11" y="5" width="9" height="11" rx="1" transform="rotate(7 15.5 10.5)"/>';
   const tabs = [
+    ['table', 'Table', 'index.html'],
     ['portfolios', 'UX', 'index.html#ux'],
     ['games', 'Games', 'index.html#games'],
-    ['about', 'About', 'index.html#about'],
-    ['contact', 'Contact', 'index.html#contact'],
-    ['resume', 'Résumé', 'resume/Anish_Goel_Resume.pdf'],
+    ['extras', 'Extras', 'index.html#extras'],
+    ['contact', 'Contact', 'contact.html'],
   ];
   const bar = document.createElement('nav');
-  bar.className = 'mtab'; bar.setAttribute('aria-label', 'Main');
-  bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-k="${k}"${k === 'resume' ? ' target="_blank" rel="noopener"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${l}</a>`).join('');
+  bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Sections');
+  bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${k === 'portfolios' ? I.ux : I[k]}</svg><span>${l}</span></a>`).join('');
   document.body.appendChild(bar);
   // ── the phone landing: the name, big, and the work as a deck of cards you swipe through ──
   if (home && typeof WORK !== 'undefined') {
@@ -102,7 +105,7 @@
   const GAME_PAGES = ['work-hooker.html', 'work-demortuis.html', 'work-strife.html', 'work-marlowe.html', 'work-ecgc.html', 'work-revelation.html', 'work-buko.html'];
   if (/^work-/.test(page)) mark(GAME_PAGES.includes(page) ? 'games' : 'portfolios');
   else if (page === 'project.html') mark('portfolios');
-  else if (page === 'portfolios.html') mark('portfolios');
+  else if (page === 'portfolios.html' || page === '3d.html' || page === 'classic.html' || page === 'pricing.html') mark('extras');
   else if (page === 'contact.html') mark('contact');
   else if (home) {
     const secs = ['work', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
