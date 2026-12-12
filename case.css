@@ -283,7 +283,12 @@ html[data-world=arcade]{--acc:#ff3df2;--bg:#0b0c1a;background:var(--bg)}
 }
 
 /* phones: the section bar, same as the home page */
-.tabbar{display:none}
+.tabbar{display:flex;gap:4px;position:fixed;z-index:60;left:50%;bottom:18px;transform:translateX(-50%);padding:5px;border-radius:16px;background:rgba(24,23,34,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1)}
+.tabbar a{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:12px;color:#a9a8c0;text-decoration:none;font:600 13px var(--ui);transition:background .2s,color .2s}
+.tabbar a:hover,.tabbar a:focus-visible{background:rgba(255,255,255,.08);color:#fff}
+.tabbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current]{background:rgba(255,255,255,.1);color:#fff}
+@media (min-width:821px){body{padding-bottom:80px}}
 @media (max-width:820px){
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:60;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));height:62px;padding:5px;border-radius:20px;
     background:rgba(24,23,34,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1)}

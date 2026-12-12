@@ -613,6 +613,9 @@ async function bootWorld(){ if (booting || PHONE.matches) return; booting = true
     const { startSpace } = await import('./ux-space.js');
     world = await startSpace({ canvas: $('#uxgl'), projects, onOpen: p => location.href = `work-${p.id}.html`,
       onFocus: name => { $('#uxback').classList.toggle('on', !!name); } });
+    { let on = false; const sync = () => world.setPaused(!on || document.hidden);
+      new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; sync(); }, { rootMargin: '100px 0px' }).observe($('#uxgl'));
+      document.addEventListener('visibilitychange', sync); }
     $('#uxback').addEventListener('click', () => world.back());
     const view = grid => { world.tidy(grid); $('#vgrid').setAttribute('aria-pressed', grid); $('#vspace').setAttribute('aria-pressed', !grid);
       $('#uxhint').textContent = grid ? 'Drag to pan · scroll to zoom where you point · click a project' : 'Drag to orbit · scroll to zoom where you point · click any piece'; };
@@ -633,7 +636,8 @@ async function bootArcade(){ if (arcadeBooting) return; arcadeBooting = true;
     onExit: () => { if (gcard.hidden) enterArcade(false); },
     onPlay: g => { $('#gcImg').src = g.cover; $('#gcName').textContent = g.name; $('#gcType').textContent = `${g.label}, ${g.year}`; $('#gcLine').textContent = g.line;
       $('#gcOpen').href = `work-${g.id}.html`; gcard.hidden = false; arcade.setActive(false); $('#gcOpen').focus(); } });
-  arcade.setPaused(!arcadeVisible); window.__arcade = arcade; }
+  arcade.setPaused(!arcadeVisible); window.__arcade = arcade;
+  document.addEventListener('visibilitychange', () => arcade.setPaused(document.hidden || !arcadeVisible)); }
 let arcadeVisible = false;
 new IntersectionObserver(es => es.forEach(e => { arcadeVisible = e.isIntersecting; if (e.isIntersecting && !arcade) bootArcade(); if (arcade) arcade.setPaused(!e.isIntersecting); }), { rootMargin: '200px 0px' }).observe(abox);
 const aHome = abox.parentElement;
