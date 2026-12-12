@@ -55,3 +55,5 @@ html.kb #abyss{background-color:#111216!important;background-image:radial-gradie
 .kb .send .btn{background:#f3a83b!important;color:#111216!important;box-shadow:none!important}
 .kb .send .btn:hover{background:#e8562a!important}
 @media (max-width:860px){.kb .top{grid-template-columns:1fr!important;gap:16px!important}.kb .top .lede{max-width:none}}
+/* the top bar is always dark on these pages, so its text is always light */
+.nav,.nav .me-link,.nav .btn{color:#ece6d8!important}

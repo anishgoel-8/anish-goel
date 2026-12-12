@@ -3,6 +3,7 @@
    the cursor and bends the curve, like dragging a handle in Figma. Nothing runs while it's still. */
 (() => {
   const host = document.getElementById('abyss'); if (!host) return;
+  if (matchMedia('(max-width: 820px)').matches) return;   // phones: no room for it, it would cross the text
   const NS = 'http://www.w3.org/2000/svg', RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const svg = document.createElementNS(NS, 'svg'); svg.id = 'penbg'; svg.setAttribute('aria-hidden', 'true');
@@ -20,7 +21,7 @@
   #penbg .pb-nib{fill:#e8562a;opacity:.55}
   #penbg.in .pb-curve{transition:stroke-dashoffset 2.2s cubic-bezier(.22,1,.36,1)}
   #penbg>*:not(.pb-curve){opacity:0;transition:opacity .6s ease 1.4s}#penbg.in>*:not(.pb-curve){opacity:1}#penbg.in .pb-nib{opacity:.55}
-  @media (max-width:760px){#penbg .pb-curve{stroke:rgba(236,230,216,.1)}#penbg.in .pb-nib{opacity:.35}}`;
+  @media (max-width:820px){#penbg{display:none}}`;
   document.head.appendChild(st);
   const $ = c => svg.querySelector(c);
   const curve = $('.pb-curve'), h = $('.pb-h'), h2 = $('.pb-h2'), k = $('.pb-k'), k2 = $('.pb-k2'), [a0, am] = svg.querySelectorAll('.pb-a'), nib = $('.pb-nib');
