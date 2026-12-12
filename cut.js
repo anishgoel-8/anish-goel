@@ -1,42 +1,29 @@
-/* The pixel cut: the screen fills with cells and clears again.
-   Used for jumps inside a page, and between pages: leaving fills the screen, the next page arrives full and clears.
-   window.pixelCut(fn, { keep }) runs fn at the moment the screen is covered; keep leaves it covered (for leaving the page). */
+/* Page change, in the brand: the screen fades to near-black with the orange nib in the middle, then fades back.
+   Used for jumps inside a page and between pages: leaving fades to the cover, the next page arrives covered and clears.
+   window.pixelCut(fn, { keep }) runs fn once the screen is covered; keep leaves it covered (for leaving the page). */
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const INKS = ['#241a6e', '#ffd23f', '#e9b44c', '#1c0505', '#5b4bff', '#071014'];
-  const cv = document.createElement('canvas'); cv.id = 'cut'; cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:500;pointer-events:none';
-  document.body.append(cv);
-  const ctx = cv.getContext('2d');
+  const NIB = 'M46 40.18Q133.62 54.74 194.2 120Q133.62 185.26 46 199.3Q61.6 120 46 40.18ZM116.27 116.62H186.92A3.38 3.38 0 0 1 186.92 123.38H116.27A13 13 0 1 1 116.27 116.62Z';
+  const cv = document.createElement('div'); cv.id = 'cut'; cv.setAttribute('aria-hidden', 'true');
+  cv.innerHTML = `<svg viewBox="30 30 180 180"><path fill="#e8562a" fill-rule="evenodd" d="${NIB}"/></svg>`;
+  const st = document.createElement('style');
+  st.textContent = `#cut{position:fixed;inset:0;z-index:500;pointer-events:none;background:#111216;opacity:0;display:grid;place-items:center;transition:opacity .22s ease}
+  #cut svg{width:44px;height:44px;opacity:0;transform:translateX(-10px) scale(.9);transition:opacity .2s ease .06s,transform .32s cubic-bezier(.22,1,.36,1) .04s}
+  #cut.on{opacity:1}#cut.on svg{opacity:1;transform:none}
+  #cut.instant,#cut.instant svg{transition:none}`;
+  document.head.appendChild(st); document.body.append(cv);
   let busy = false;
-  function run({ from = 0, to = 1, keep = false, then }) {
-    const W = innerWidth, H = innerHeight, C = W < 860 ? 36 : 56, cols = Math.ceil(W / C), rows = Math.ceil(H / C), n = cols * rows;
-    cv.width = W; cv.height = H;
-    const order = [...Array(n).keys()].sort(() => Math.random() - .5), col = order.map(() => INKS[Math.random() * INKS.length | 0]);
-    const IN = 260, HOLD = 60, OUT = 340;
-    let t0 = 0, fired = false;
-    const frame = now => {
-      if (!t0) t0 = now; const t = now - t0;
-      const fill = from ? 1 : Math.min(1, t / IN), tIn = from ? 0 : IN + HOLD;
-      const clear = keep || t < tIn ? 0 : Math.min(1, (t - tIn) / OUT);
-      if (fill >= 1 && !fired) { fired = true; then && then(); }
-      ctx.clearRect(0, 0, W, H);
-      const a = Math.floor(fill * n), b = Math.floor(clear * n);
-      for (let k = b; k < a; k++) { const c = order[k]; ctx.fillStyle = col[k]; ctx.fillRect((c % cols) * C, Math.floor(c / cols) * C, C + 1, C + 1); }
-      if (keep ? fill < 1 : clear < 1) requestAnimationFrame(frame);
-      else { if (!keep) ctx.clearRect(0, 0, W, H); busy = keep; }
-    };
-    requestAnimationFrame(frame);
-  }
+  const cover = (then) => { cv.classList.add('on'); setTimeout(() => then && then(), 240); };
+  const clear = () => { cv.classList.remove('on'); setTimeout(() => { busy = false; }, 260); };
   window.pixelCut = (fn, opts = {}) => {
-    if (still || busy || !ctx) { fn(); return; }
-    busy = true; run({ keep: opts.keep, then: fn });
+    if (still || busy) { fn(); return; }
+    busy = true; cover(() => { fn(); if (!opts.keep) setTimeout(clear, 80); });
   };
   // arriving through a cut: start covered, then clear
   let arrived = false;
   try { arrived = sessionStorage.getItem('pxcut') === '1'; sessionStorage.removeItem('pxcut'); } catch (e) {}
   window.pxArrived = arrived;
-  if (arrived && !still && ctx) run({ from: 1 });
+  if (arrived && !still) { cv.classList.add('instant', 'on'); requestAnimationFrame(() => requestAnimationFrame(() => { cv.classList.remove('instant'); setTimeout(clear, 120); })); }
   requestAnimationFrame(() => document.documentElement.classList.remove('cutin'));
   // leaving for another page of the site
   document.addEventListener('click', e => {
@@ -48,5 +35,5 @@
     window.pixelCut(() => { try { sessionStorage.setItem('pxcut', '1'); } catch (err) {} location.href = url.href; }, { keep: true });
   });
   // coming back with the browser's back button can restore a covered screen
-  addEventListener('pageshow', e => { if (e.persisted) { ctx && ctx.clearRect(0, 0, cv.width, cv.height); busy = false; } });
+  addEventListener('pageshow', e => { if (e.persisted) { cv.classList.add('instant'); cv.classList.remove('on'); busy = false; requestAnimationFrame(() => cv.classList.remove('instant')); } });
 })();
