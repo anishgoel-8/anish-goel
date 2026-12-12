@@ -23,7 +23,8 @@
   const md = document.querySelector('meta[name=description]'); if (md) md.content = p.line;
 
   const ext = h => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
-  const links = [p.play && { label: p.playLabel || 'Play it in your browser', href: p.play }, p.href && { label: p.hrefLabel || 'Open', href: p.href }, ...(g.links || [])].filter(Boolean);
+  const links = [p.play && { label: p.playLabel || 'Play it in your browser', href: p.play }, p.href && { label: p.hrefLabel || 'Open', href: p.href }, ...(g.links || [])].filter(Boolean).filter((l, i, a) => a.findIndex(x => x.href === l.href) === i)
+    .filter(l => { const rr = c.reel || {}; return !(rr.youtube && l.href.includes(rr.youtube)) && !(rr.game && l.href === rr.game) && !(rr.video && l.href === rr.video); });   // the picture's own play button already does this
   const cta = links.length ? `<div class="cta">${links.map(l => `<a class="btn" href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`).join('')}</div>` : '';
   const facts = c.part || [...(g.meta || []), ['Year', p.year]];
   const did = c.did || (p.did ? [p.did] : []);
@@ -64,11 +65,6 @@
   const beats = c.beats && c.beats.length ? c.beats : (g.sections || []).map(sec => ({ tag: sec.h, claim: sec.big || sec.h, desc: (sec.p || []).join(' '), list: sec.steps ? sec.steps.map(x => x[0]) : null }));
   if (!more.length && !(c.beats && c.beats.length) && p.shots) more.push(...p.shots.slice(0, 8));
 
-  // the story in three lines, from the page's own words: the first point, the turning point, the outcome
-  const sA = beats.find(b => /problem|brief|research|case|idea/i.test(b.tag || '')) || beats[0];
-  const sB = beats.find(b => b !== sA && /insight|turn|solution|structure|pressure|story|motifs|ideas|craft|campaigns|world/i.test(b.tag || '')) || beats.find(b => b !== sA);
-  const sEnd = c.outcome || p.result || '';
-  const story = sA && sB && sEnd && sA.claim && sB.claim ? `<section class="story" aria-label="The story in three lines"><p class="st-k">The story, in three lines</p><ol><li><span>It starts</span><b>${esc(sA.claim)}</b></li><li><span>The turn</span><b>${esc(sB.claim)}</b></li><li><span>The ending</span><b>${esc(sEnd)}</b></li></ol></section>` : '';
   if (isUX) {
     // ---------------- the Figma file ----------------
     const frames = [];   // [id, label, html]
@@ -79,9 +75,8 @@
         <p class="fg-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="fg-sub">${esc(c.sub)}</p>` : ''}${cta}</div>${reel}</div></div>`, `${p.name} / Cover`);
     frame('brief', 'Brief', `<div class="fg-props-inline"><div class="fg-box"><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${did.length ? `<div><dt>My part</dt><ul class="fg-did">${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div></div>
       ${g.stats ? `<div class="fg-stats">${g.stats.map(([a, b]) => `<div class="fg-note"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}`, g.stats ? 'Brief' : 'Brief', !g.stats);
-    if (story) frame('story', 'Story', `<div class="fg-box">${story}</div>`, 'Story');
     beats.forEach((b, k) => { const x = beatInner(b, k, 'fg-beat'); frame('f' + (k + 1), b.claim, `<div class="fg-box ${x.cls}">${x.html}</div>`, b.tag); });
-    frame('outcome', 'Outcome', `<div class="fg-box fg-out"><p class="fg-tag">Outcome</p><p>${esc(c.outcome || p.result || '')}</p>${cta}</div>`);
+    frame('outcome', 'Outcome', `<div class="fg-box fg-out"><p class="fg-tag">Outcome</p><p>${esc(c.outcome || p.result || '')}</p></div>`);
     if (more.length) frame('more', 'More from the project', `<div class="fg-box"><p class="fg-tag">More from the project</p><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></div>`);
     if (credits.length) frame('credits', 'Credits', `<div class="fg-box fg-end">${credits.map(s => `<section><h3>${esc(s.h)}</h3>${s.people ? people(s.people) : ''}${s.tools ? `<ul class="cs-tools">${s.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>`);
     const nc = CASES[next.id] || {}, nr = nc.reel || {}, nImg = nr.poster ? src(nr.poster) : nr.img ? src(nr.img) : next.cover;
@@ -92,9 +87,9 @@
     const live = links[0];
     main.innerHTML = `
       <header class="fg-top">
-        <div class="fg-l"><a class="fg-ic" href="${home}" aria-label="Back to the UX file">&#8592;</a><span class="fg-logo" aria-hidden="true"><i style="background:#f24e1e"></i><i style="background:#ff7262"></i><i style="background:#a259ff"></i><i style="background:#1abcfe"></i></span></div>
-        <nav class="fg-file" aria-label="Breadcrumb"><a href="index.html">Anish's files</a><i>/</i><a href="${home}">UX</a><i>/</i><b>${esc(p.name)}</b></nav>
-        <div class="fg-r"><span class="fg-av" title="Anish Goel" aria-hidden="true">AG</span>${live ? `<a class="fg-share" href="${esc(live.href)}"${ext(live.href)}>${/play|try|live|open/i.test(live.label) ? 'Open live' : 'Share'}</a>` : `<a class="fg-share" href="${home}">All UX</a>`}</div>
+        <div class="fg-l"><span class="fg-logo" aria-hidden="true"><i style="background:#f24e1e"></i><i style="background:#ff7262"></i><i style="background:#a259ff"></i><i style="background:#1abcfe"></i></span></div>
+        <nav class="fg-file" aria-label="Breadcrumb"><span>Anish's files</span><i>/</i><span>UX</span><i>/</i><b>${esc(p.name)}</b></nav>
+        <div class="fg-r"><span class="fg-av" title="Anish Goel" aria-hidden="true">AG</span></div>
       </header>
       <nav class="fg-chips" aria-label="Frames">${frames.map(([fid, name]) => `<a href="#${fid}" data-f="${fid}">${esc(name.length > 26 ? name.slice(0, 24) + '…' : name)}</a>`).join('')}</nav>
       <div class="fg-shell">
@@ -104,7 +99,6 @@
           <div class="fg-prop"><p class="fg-h" style="padding-left:0">Frame</p><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}${p.award ? `<div><dt>Award</dt><dd><span class="fg-chip">${esc(p.award)}</span></dd></div>` : ''}</dl></div>
           ${did.length ? `<div class="fg-prop"><p class="fg-h" style="padding-left:0">My part</p><ul class="fg-did">${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
           <div class="fg-prop"><p class="fg-h" style="padding-left:0">Fill</p><div class="fg-swatch"><i style="background:${esc(p.bg || '#141414')}"></i><i style="background:#f3a83b"></i><i style="background:#2c2c2c"></i></div></div>
-          ${links.length ? `<div class="fg-prop"><p class="fg-h" style="padding-left:0">Links</p><div class="cta" style="flex-direction:column">${links.map(l => `<a class="btn" style="background:#383838;color:#fff;min-height:40px;font-size:13px" href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`).join('')}</div></div>` : ''}
         </aside>
       </div>`;
     // which frame you're on lights its layer and chip
@@ -118,9 +112,9 @@
     const heroPic = reel || (p.cover ? `<div class="cs-reel"><img src="${esc(p.cover)}" alt="${esc(p.name)}" fetchpriority="high" /></div>` : '');
     const rule = '<svg class="pp-rule" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6 C220 4 470 9 720 5 S950 7 997 6"/></svg>';
     main.innerHTML = `
-      <header class="pp-top"><a href="${home}">&#8592; Extras</a><a class="pp-me" href="index.html">Anish Goel</a><a href="work-${next.id}.html">Next &#8594;</a></header>
+      <header class="pp-top"><a class="pp-me" href="index.html">Anish Goel</a></header>
       <section class="pp-hero">
-        <div><p class="pp-crumb"><a href="${home}">Extras</a> / ${esc(p.label)}, ${esc(p.year)}</p>
+        <div><p class="pp-crumb">Extras / ${esc(p.label)}, ${esc(p.year)}</p>
           <h1 class="${p.name.length > 14 ? 'long' : ''}">${esc(p.name)}</h1>
           ${p.award ? `<p class="pp-award">${esc(g.award || p.award)}</p>` : ''}
           <p class="pp-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="pp-sub">${esc(c.sub)}</p>` : ''}${cta}</div>
@@ -130,9 +124,8 @@
         <div class="pp-card"><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
           ${did.length ? `<div class="pp-did"><h2>My part</h2><ul>${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div>
         ${g.stats ? `<div class="pp-notes">${g.stats.map(([a, b]) => `<div class="pp-note"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
-        ${story ? `<div class="pp-story">${story}</div>` : ''}
         ${beats.map((b, k) => { const x = beatInner(b, k, 'pp-row'); return `${rule}<section class="pp-beat ${x.cls}">${x.html}</section>`; }).join('')}
-        ${rule}<section class="pp-out"><p>${esc(c.outcome || p.result || '')}</p>${cta}</section>
+        ${rule}<section class="pp-out"><p>${esc(c.outcome || p.result || '')}</p></section>
         ${more.length ? `<section class="pp-more"><h2>More from the project</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
         ${credits.length ? `<div class="pp-end">${credits.map(s2 => `<section><h2>${esc(s2.h)}</h2>${s2.people ? people(s2.people) : ''}${s2.tools ? `<ul class="cs-tools">${s2.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
         <a class="pp-next" href="work-${next.id}.html"><div><small>Next on the desk</small><b>${esc(next.name)}</b><em>Open it &#8594;</em></div><div class="pv"><span class="tape" aria-hidden="true"></span><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>
@@ -144,16 +137,15 @@
       return `<section class="ar-beat ${x.cls}" id="lv${k + 1}" style="--pr:${Math.round((k + 1) / beats.length * 100)}%"><p class="lv"><b>LEVEL ${k + 1}</b>${esc(b.tag || '')}<i></i>${k + 1}/${beats.length}</p>${x.html}</section>`; }).join('');
     const nc = CASES[next.id] || {}, nr = nc.reel || {}, nImg = nr.poster ? src(nr.poster) : nr.img ? src(nr.img) : next.cover;
     main.innerHTML = `
-      <header class="ar-top"><a href="${home}">&#9664; ARCADE</a><span class="credits">CREDITS 01 <b>&#9646;</b></span><a href="work-${next.id}.html">NEXT &#9654;</a></header>
+      <header class="ar-top"><span>ARCADE</span><span class="credits">CREDITS 01 <b>&#9646;</b></span><span>${esc(p.name).toUpperCase()}</span></header>
       ${full ? `<section class="ar-full" style="--rb:${esc(r.bg || '#111')};--bgimg:url('${src(r.img)}')"><div class="bd" aria-hidden="true"></div><img src="${src(r.img)}" alt="${esc(p.name)} box art" fetchpriority="high" /></section>` : ''}
       <section class="ar-hero">
         <div class="ar-cab">
           <div class="ar-marq"><h1 class="${p.name.length > 12 ? 'long' : ''}">${esc(p.name)}</h1></div>
           ${full ? '' : `<div class="ar-screen">${reel}${playable ? '<span class="insert">INSERT COIN</span>' : ''}</div>`}
         </div>
-        <div class="ar-panel"><div><p class="ar-crumb"><a href="${home}">ARCADE</a> / ${esc(p.label).toUpperCase()} / ${esc(p.year)}</p><p class="ar-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="ar-sub">${esc(c.sub)}</p>` : ''}</div>${cta}</div>
+        <div class="ar-panel"><div><p class="ar-crumb">ARCADE / ${esc(p.label).toUpperCase()} / ${esc(p.year)}</p><p class="ar-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="ar-sub">${esc(c.sub)}</p>` : ''}</div>${cta}</div>
       </section>
-      ${story ? `<div class="ar-story">${story}</div>` : ''}
       <div class="ar-hud">
         ${g.stats ? `<div class="ar-stats">${g.stats.map(([a, b]) => `<div class="ar-stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
         <div class="ar-sel"><section class="ar-card"><h2>PLAYER SELECT</h2><dl>${facts.map(([a, b]) => `<div><dt>${esc(a).toUpperCase()}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
@@ -161,7 +153,7 @@
       </div>
       <div class="ar-lvl">
         ${lvls}
-        <section class="ar-out"><p class="over">STAGE CLEAR</p><p>${esc(c.outcome || p.result || '')}</p>${cta}</section>
+        <section class="ar-out"><p class="over">STAGE CLEAR</p><p>${esc(c.outcome || p.result || '')}</p></section>
         ${more.length ? `<section class="ar-more"><h2>MORE FROM THE GAME</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
         ${credits.length ? `<div class="ar-end">${credits.map(s => `<section><h3>${esc(s.h).toUpperCase()}</h3>${s.people ? people(s.people) : ''}${s.tools ? `<ul class="cs-tools">${s.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
         <a class="ar-next" href="work-${next.id}.html" style="--nacc:${nAcc}"><div><small>NEXT GAME</small><b>${esc(next.name)}</b><em>PRESS START &#9654;</em></div><div class="pv"><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>

@@ -63,3 +63,5 @@ html.kb #abyss{background-color:#111216!important;background-image:radial-gradie
   html.kb #abyss::after{content:"";position:absolute;right:-6vw;bottom:-10vh;width:min(46vw,620px);aspect-ratio:1;background:#ece6d8;opacity:.028;
     -webkit-mask:url(images/brand/kathakrit-mark-orange.svg) center/contain no-repeat;mask:url(images/brand/kathakrit-mark-orange.svg) center/contain no-repeat;transform:rotate(-14deg)}
 }
+/* a computer already shows Résumé in the top bar, so the card doesn't repeat it */
+@media (min-width:861px){.kb .direct a[href$="Resume.pdf"]{display:none!important}}

@@ -360,7 +360,6 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Anish Goel</span>
-    <a class="u" href="index.html#work">Back to all work</a>
   </div>
 </footer>
 
@@ -401,7 +400,7 @@ if (!p) {
     p.play && { label: p.playLabel || 'Play it in your browser', href: p.play },
     p.href && { label: p.hrefLabel || 'Open', href: p.href },
     ...(g.links || []),
-  ].filter(Boolean);
+  ].filter(Boolean).filter((l, i, a) => a.findIndex(x => x.href === l.href) === i);
   const cta = links.length ? `<div class="cta">${links.map((l, k) => `<a class="btn${k ? '' : ' solid'}" href="${l.href}"${ext(l.href)}>${esc(l.label)}</a>`).join('')}</div>` : '';
   const cover = !p.cover
     ? `<div class="pic cover type in" style="--d:4"><span>${esc(p.name)}</span></div>`
@@ -484,7 +483,7 @@ if (!p) {
     </div>
     ${g.stats ? `<ul class="cs-stats">${g.stats.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>` : ''}
     ${(c.beats || []).map(beat).join('')}
-    <div class="cs-out"><p>${esc(c.outcome || p.result || '')}</p>${cta}</div>
+    <div class="cs-out"><p>${esc(c.outcome || p.result || '')}</p></div>
     ${more.length ? `<section class="cs-more"><h2>More from the project</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
     ${g.after ? `<div class="cs-end">${g.after.filter(sec => sec.people || sec.tools).map(sec => `<section><h2>${esc(sec.h)}</h2>${sec.people ? people(sec.people) : ''}${sec.tools ? `<ul class="cs-tools">${sec.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
     <a class="cs-next" href="work-${next.id}.html"><div><span>Next project</span><b>${esc(next.name)}</b></div>${nextImg ? `<div class="pv" style="--rb:${nr.bg || next.bg || '#0c1a1f'}"><img src="${nextImg}" alt="" loading="lazy" /></div>` : ''}</a>
