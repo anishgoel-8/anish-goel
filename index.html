@@ -661,7 +661,7 @@ const phone = () => matchMedia('(max-width:900px)').matches;
 async function bootWorld(){ if (booting || PHONE.matches) return; booting = true;
   try { await document.fonts.load('40px "Anish Hand"');
     const { startSpace } = await import('./ux-space.js');
-    world = await startSpace({ canvas: $('#uxgl'), projects, onOpen: p => location.href = `work-${p.id}.html`,
+    world = await startSpace({ canvas: $('#uxgl'), projects, onOpen: p => (window.ktGo || (u => location.href = u))(`work-${p.id}.html`),
       onFocus: name => { $('#uxback').classList.toggle('on', !!name); } });
     { let on = false; const sync = () => world.setPaused(!on || document.hidden);
       new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; sync(); }, { rootMargin: '100px 0px' }).observe($('#uxgl'));
@@ -737,7 +737,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
       c.dataset.x = st.x + e.clientX - st.sx; c.dataset.y = st.y + e.clientY - st.sy;
       c.style.setProperty('--tx', c.dataset.x + 'px'); c.style.setProperty('--ty', c.dataset.y + 'px'); c.style.setProperty('--rot', (+c.dataset.r + Math.max(-25, Math.min(25, st.vx * 1.6))) + 'deg'); });
     const up = e => { if (!st) return; c.classList.remove('held'); const s = st; st = null;
-      if (s.moved < 6) { location.href = c.href; return; }
+      if (s.moved < 6) { (window.ktGo || (u => location.href = u))(c.href); return; }
       let vx = s.vx, vy = s.vy; const W = board.clientWidth, H = board.clientHeight, cw = c.offsetWidth, ch = c.offsetHeight;
       c.dataset.r = (+c.dataset.r + vx * .6 + (Math.random() - .5) * 6).toFixed(1);
       const glide = () => { if (RM) vx = vy = 0; vx *= .9; vy *= .9;
@@ -750,7 +750,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
       requestAnimationFrame(glide); };
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
     c.addEventListener('click', e => { if (desk) e.preventDefault(); });   // the pointer handler decides
-    c.addEventListener('keydown', e => { if (e.key === 'Enter') location.href = c.href; });
+    c.addEventListener('keydown', e => { if (e.key === 'Enter') (window.ktGo || (u => location.href = u))(c.href); });
   });
   setup(); addEventListener('resize', () => setup());
   new ResizeObserver(() => { if (desk && board.clientWidth) place(!dropped && !RM); }).observe(board);
@@ -814,6 +814,6 @@ addEventListener('resize', onScroll);
 onScroll();
 setTimeout(() => { if (!world) bootWorld(); }, 1800);
 </script>
-<script src="cut.js?v=5" data-intro="1"></script>
+<script src="cut.js?v=6" data-intro="1"></script>
 </body>
 </html>
