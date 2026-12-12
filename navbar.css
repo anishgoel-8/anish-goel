@@ -28,3 +28,11 @@ html.gaming nav.tabbar{display:none}
 
 /* the kathakrit mark before the name link on inner pages */
 .me-link::before,.pp-me::before{content:"";display:inline-block;flex:none;width:.95em;height:.95em;margin-right:.35em;vertical-align:-.12em;background:url(images/brand/kathakrit-mark-orange.svg) center/contain no-repeat}
+
+/* the signature: the nib, the brand name and what it means */
+.ksig{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 "Jakarta","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.01em;color:#ece6d8;white-space:nowrap}
+.ksig svg{width:16px;height:16px;fill:#e8562a;flex:none}
+.ksig b{font-weight:700}.ksig i{font-style:normal;font-weight:500;color:#8e8a80}.ksig i::before{content:"· "}
+.kb-kick{margin:0 0 14px;grid-column:1/-1}
+/* the nib is the pointer on a computer; links and buttons keep the usual hand */
+@media (hover:hover) and (pointer:fine){html{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='30 30 180 180'><g transform='rotate(-135 120 120)'><path d='M46 40.18Q133.62 54.74 194.2 120Q133.62 185.26 46 199.3Q61.6 120 46 40.18ZM116.27 116.62H186.92A3.38 3.38 0 0 1 186.92 123.38H116.27A13 13 0 1 1 116.27 116.62Z' fill='%23e8562a' fill-rule='evenodd' stroke='%23111216' stroke-width='7' stroke-linejoin='round'/></g></svg>") 6 6,auto}}

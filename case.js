@@ -64,6 +64,11 @@
   const beats = c.beats && c.beats.length ? c.beats : (g.sections || []).map(sec => ({ tag: sec.h, claim: sec.big || sec.h, desc: (sec.p || []).join(' '), list: sec.steps ? sec.steps.map(x => x[0]) : null }));
   if (!more.length && !(c.beats && c.beats.length) && p.shots) more.push(...p.shots.slice(0, 8));
 
+  // the story in three lines, from the page's own words: the first point, the turning point, the outcome
+  const sA = beats.find(b => /problem|brief|research|case|idea/i.test(b.tag || '')) || beats[0];
+  const sB = beats.find(b => b !== sA && /insight|turn|solution|structure|pressure|story|motifs|ideas|craft|campaigns|world/i.test(b.tag || '')) || beats.find(b => b !== sA);
+  const sEnd = c.outcome || p.result || '';
+  const story = sA && sB && sEnd && sA.claim && sB.claim ? `<section class="story" aria-label="The story in three lines"><p class="st-k">The story, in three lines</p><ol><li><span>It starts</span><b>${esc(sA.claim)}</b></li><li><span>The turn</span><b>${esc(sB.claim)}</b></li><li><span>The ending</span><b>${esc(sEnd)}</b></li></ol></section>` : '';
   if (isUX) {
     // ---------------- the Figma file ----------------
     const frames = [];   // [id, label, html]
@@ -74,6 +79,7 @@
         <p class="fg-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="fg-sub">${esc(c.sub)}</p>` : ''}${cta}</div>${reel}</div></div>`, `${p.name} / Cover`);
     frame('brief', 'Brief', `<div class="fg-props-inline"><div class="fg-box"><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${did.length ? `<div><dt>My part</dt><ul class="fg-did">${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div></div>
       ${g.stats ? `<div class="fg-stats">${g.stats.map(([a, b]) => `<div class="fg-note"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}`, g.stats ? 'Brief' : 'Brief', !g.stats);
+    if (story) frame('story', 'Story', `<div class="fg-box">${story}</div>`, 'Story');
     beats.forEach((b, k) => { const x = beatInner(b, k, 'fg-beat'); frame('f' + (k + 1), b.claim, `<div class="fg-box ${x.cls}">${x.html}</div>`, b.tag); });
     frame('outcome', 'Outcome', `<div class="fg-box fg-out"><p class="fg-tag">Outcome</p><p>${esc(c.outcome || p.result || '')}</p>${cta}</div>`);
     if (more.length) frame('more', 'More from the project', `<div class="fg-box"><p class="fg-tag">More from the project</p><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></div>`);
@@ -124,6 +130,7 @@
         <div class="pp-card"><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
           ${did.length ? `<div class="pp-did"><h2>My part</h2><ul>${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div>
         ${g.stats ? `<div class="pp-notes">${g.stats.map(([a, b]) => `<div class="pp-note"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
+        ${story ? `<div class="pp-story">${story}</div>` : ''}
         ${beats.map((b, k) => { const x = beatInner(b, k, 'pp-row'); return `${rule}<section class="pp-beat ${x.cls}">${x.html}</section>`; }).join('')}
         ${rule}<section class="pp-out"><p>${esc(c.outcome || p.result || '')}</p>${cta}</section>
         ${more.length ? `<section class="pp-more"><h2>More from the project</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
@@ -146,6 +153,7 @@
         </div>
         <div class="ar-panel"><div><p class="ar-crumb"><a href="${home}">ARCADE</a> / ${esc(p.label).toUpperCase()} / ${esc(p.year)}</p><p class="ar-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="ar-sub">${esc(c.sub)}</p>` : ''}</div>${cta}</div>
       </section>
+      ${story ? `<div class="ar-story">${story}</div>` : ''}
       <div class="ar-hud">
         ${g.stats ? `<div class="ar-stats">${g.stats.map(([a, b]) => `<div class="ar-stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
         <div class="ar-sel"><section class="ar-card"><h2>PLAYER SELECT</h2><dl>${facts.map(([a, b]) => `<div><dt>${esc(a).toUpperCase()}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
