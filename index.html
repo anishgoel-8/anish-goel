@@ -157,7 +157,7 @@ body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{hei
 @media (prefers-reduced-motion:reduce){.fcard{transition:none}.flip{animation:none;opacity:1}}
 .gobtn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:12px;background:#f3a83b;color:#111216;text-decoration:none;font:600 15px var(--fig,var(--ui));transition:background .3s,transform .15s}
 .gobtn:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine) and (min-width:761px){.pickrow .gobtn{display:none}}.gobtn.gm{background:#e8562a;color:#14001a}
+@media (hover:hover) and (pointer:fine) and (min-width:761px){.pickrow .gobtn{display:none}.fhint{color:var(--ink-soft);font-size:16px}}.gobtn.gm{background:#e8562a;color:#14001a}
 .brandmk{display:inline-flex;align-items:center;min-height:44px}.brandmk svg{height:34px;width:auto;display:block}
 .pickrow{gap:10px;display:flex;justify-content:center;margin-top:18px;opacity:0;animation:up .6s var(--out) 2.8s forwards}
 .allbtn{font:600 15px var(--fig,var(--ui));color:var(--ink);background:transparent;border:1.5px solid rgba(236,230,216,.45);border-radius:12px;min-height:46px;padding:0 22px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
@@ -438,7 +438,7 @@ html.gaming{overflow:hidden}
 @media (max-width:360px){.nav ul{gap:8px;font-size:12px}.nav .me{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.games h2{animation:none}}
 </style>
-<link rel="stylesheet" href="navbar.css?v=2" />
+<link rel="stylesheet" href="navbar.css?v=4" />
 </head>
 <body class="mode-pick">
 <a class="skip" href="#ux">Skip to the work</a>
