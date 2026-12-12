@@ -25,7 +25,8 @@
   #cut.on .kt-c{transform:none;transition:transform .16s cubic-bezier(.3,1.6,.5,1) .12s}
   #cut.on .kt-s{stroke-dashoffset:0;transition:stroke-dashoffset .14s ease-out .2s}
   /* already drawn (arriving) */
-  #cut.done,#cut.done *{transition:none!important}
+  #cut.done,#cut.done *,#cut.off,#cut.off *{transition:none!important}
+  #cut.off{opacity:0}
   #cut.done{opacity:1}#cut.done .kt-n,#cut.done .kt-c{opacity:1;transform:none}#cut.done .kt-s{stroke-dashoffset:0}
   /* the nib taps play, a ring goes out, the cover lifts */
   #cut.play .kt-n{animation:ktTap .18s cubic-bezier(.3,1.6,.5,1)}
@@ -40,7 +41,7 @@
   async function lift() {
     cv.classList.add('play'); await wait(150);
     cv.classList.add('lift'); root.classList.remove('cutin'); await wait(400);
-    cv.className = ''; busy = false;
+    cv.className = 'off'; busy = false;   // gone at once, so it can't flash back over the page
   }
   window.pixelCut = async (fn, opts = {}) => {
     if (still || busy) { fn(); return; }
@@ -74,5 +75,5 @@
     window.pixelCut(() => { try { sessionStorage.setItem('pxcut', '1'); } catch (err) {} location.href = url.href; }, { keep: true });
   });
   // coming back with the browser's back button can restore a covered screen
-  addEventListener('pageshow', e => { if (e.persisted) { cv.className = ''; cv.style.opacity = ''; busy = false; root.classList.remove('cutin'); } });
+  addEventListener('pageshow', e => { if (e.persisted) { cv.className = 'off'; cv.style.opacity = ''; busy = false; root.classList.remove('cutin'); } });
 })();
