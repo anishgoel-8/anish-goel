@@ -12,11 +12,11 @@
     resume: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
   };
   I.games = '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>';
-  I.table = '<path d="M4 5h16v14H4z"/><path d="M12 5v14M4 9.5h16"/>';
+  I.table = '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>';
   I.ux = '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/>';
   I.extras = '<rect x="4.5" y="6" width="9" height="11" rx="1" transform="rotate(-8 9 11.5)"/><rect x="11" y="5" width="9" height="11" rx="1" transform="rotate(7 15.5 10.5)"/>';
   const tabs = [
-    ['table', 'Table', 'index.html'],
+    ['table', 'Home', 'index.html'],
     ['portfolios', 'UX', 'index.html#ux'],
     ['games', 'Games', 'index.html#games'],
     ['extras', 'Extras', 'index.html#extras'],
