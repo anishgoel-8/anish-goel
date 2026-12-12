@@ -5,7 +5,7 @@
 import * as THREE from './three.module.min.js';
 import { loadFont, text3D, wrap, measure } from './text3d.js';
 
-const BG = 0x1e1e1e, BLUE = 0x0d99ff, PINK = 0xff24bd, PURPLE = 0x9747ff;
+const BG = 0x1e1e1e, BLUE = 0xf3a83b, PINK = 0xff24bd, PURPLE = 0x9747ff;
 
 export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -169,7 +169,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     const outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2.2, .82)), new THREE.LineBasicMaterial({ color: PURPLE })); outline.position.set(-1.6, .75, .07); g.add(outline);
     const inst = [[1.6, .75], [-1.6, -.55], [1.6, -.55]].map(([x, y]) => { const b = mkBtn(); b.position.set(x, y, 0); g.add(b); const d = new THREE.Mesh(new THREE.OctahedronGeometry(.1, 0), new THREE.MeshBasicMaterial({ color: PURPLE, wireframe: true })); d.position.set(x - 1.12, y + .45, .1); g.add(d); return b; });
     const all = [main, ...inst], target = new THREE.Color(BLUE);
-    [0x0d99ff, 0xf24e1e, 0x14ae5c, 0xffc700, 0x9747ff].forEach((c, k) => {
+    [0xf3a83b, 0xf24e1e, 0x14ae5c, 0xffc700, 0x9747ff].forEach((c, k) => {
       const s = new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 16), mat(c, .45, .35)); s.position.set(-1.2 + k * .6, -1.6, .15); s.castShadow = true; g.add(s);
       click(s, () => { target.set(c); s.scale.setScalar(1.25); setTimeout(() => s.scale.setScalar(1), 180); });
     });

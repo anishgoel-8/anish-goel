@@ -14,7 +14,7 @@ h1:not(.alike){font-family:var(--hand)!important;font-weight:400!important;lette
 @media (max-width:760px){
   .nav .l{display:none!important}
   .mtab{left:10px!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;height:62px!important;border-radius:20px!important;padding:5px!important;
-    background:rgba(24,23,34,.9)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08)!important;border:0!important}
-  .mtab a{color:#a9a8c0!important;border-radius:15px!important;font:600 12px var(--font)!important}
+    background:rgba(24,22,20,.9)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08)!important;border:0!important}
+  .mtab a{color:#aaa49a!important;border-radius:15px!important;font:600 12px var(--font)!important}
   .mtab a[aria-current]{background:rgba(255,255,255,.1)!important;color:#fff!important}
 }

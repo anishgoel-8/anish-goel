@@ -6,7 +6,7 @@
 import * as THREE from './three.module.min.js';
 import { loadFont, text3D, wrap, measure } from './text3d.js';
 
-const BG = 0x1e1e1e, BLUE = 0x0d99ff;
+const BG = 0x1e1e1e, BLUE = 0xf3a83b;
 
 export async function startUX({ canvas, projects, onActive, onOpen }) {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;

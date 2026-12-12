@@ -7,7 +7,7 @@
   const src = s => I + (s.includes('%') ? s : encodeURI(s));
   const UX = ['myon', 'cogniva', 'dishcover', 'heard', 'lyricwave'];
   const GAMES = ['hooker', 'demortuis', 'strife', 'marlowe'];
-  const ACC = { hooker: '#ff3df2', demortuis: '#3df2ff', strife: '#ffd34d', marlowe: '#39ffb6' };
+  const ACC = { hooker: '#e8562a', demortuis: '#3df2ff', strife: '#ffd34d', marlowe: '#39ffb6' };
   const id = window.PROJECT_ID || new URLSearchParams(location.search).get('p');
   const p = WORK.find(w => w.id === id), main = $('#main');
   if (!p) { main.innerHTML = '<p style="padding:40px">That project isn\'t here. <a href="index.html">Back to the table</a></p>'; return; }
@@ -15,7 +15,7 @@
   const EXTRAS = ['ecgc', 'forsyth', 'buko'];
   const isUX = p.type === 'ux', isX = EXTRAS.includes(p.id), world = isUX ? 'figma' : isX ? 'paper' : 'arcade';
   const root = document.documentElement; root.dataset.world = world;
-  if (!isUX && !isX) root.style.setProperty('--acc', ACC[p.id] || '#ff3df2');
+  if (!isUX && !isX) root.style.setProperty('--acc', ACC[p.id] || '#e8562a');
   const g = PAGES[p.id] || {}, c = (typeof CASES !== 'undefined' && CASES[p.id]) || {};
   const list = isUX ? UX : isX ? EXTRAS : GAMES, home = isUX ? 'index.html#ux' : isX ? 'index.html#extras' : 'index.html#games';
   const next = WORK.find(w => w.id === list[(list.indexOf(p.id) + 1) % list.length]) || p;
@@ -97,7 +97,7 @@
         <aside class="fg-panel right" aria-label="Properties"><div class="fg-tabs" aria-hidden="true"><span class="on">Design</span><span>Prototype</span></div>
           <div class="fg-prop"><p class="fg-h" style="padding-left:0">Frame</p><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}${p.award ? `<div><dt>Award</dt><dd><span class="fg-chip">${esc(p.award)}</span></dd></div>` : ''}</dl></div>
           ${did.length ? `<div class="fg-prop"><p class="fg-h" style="padding-left:0">My part</p><ul class="fg-did">${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
-          <div class="fg-prop"><p class="fg-h" style="padding-left:0">Fill</p><div class="fg-swatch"><i style="background:${esc(p.bg || '#141414')}"></i><i style="background:#0d99ff"></i><i style="background:#2c2c2c"></i></div></div>
+          <div class="fg-prop"><p class="fg-h" style="padding-left:0">Fill</p><div class="fg-swatch"><i style="background:${esc(p.bg || '#141414')}"></i><i style="background:#f3a83b"></i><i style="background:#2c2c2c"></i></div></div>
           ${links.length ? `<div class="fg-prop"><p class="fg-h" style="padding-left:0">Links</p><div class="cta" style="flex-direction:column">${links.map(l => `<a class="btn" style="background:#383838;color:#fff;min-height:40px;font-size:13px" href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`).join('')}</div></div>` : ''}
         </aside>
       </div>`;
@@ -132,7 +132,7 @@
       </div>`;
   } else {
     // ---------------- the arcade cabinet ----------------
-    const full = r && r.full, nAcc = ACC[next.id] || '#ff3df2';
+    const full = r && r.full, nAcc = ACC[next.id] || '#e8562a';
     const lvls = beats.map((b, k) => { const x = beatInner(b, k, 'ar-row');
       return `<section class="ar-beat ${x.cls}" id="lv${k + 1}" style="--pr:${Math.round((k + 1) / beats.length * 100)}%"><p class="lv"><b>LEVEL ${k + 1}</b>${esc(b.tag || '')}<i></i>${k + 1}/${beats.length}</p>${x.html}</section>`; }).join('');
     const nc = CASES[next.id] || {}, nr = nc.reel || {}, nImg = nr.poster ? src(nr.poster) : nr.img ? src(nr.img) : next.cover;
