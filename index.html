@@ -438,7 +438,8 @@ html.gaming{overflow:hidden}
 @media (max-width:360px){.nav ul{gap:8px;font-size:12px}.nav .me{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.games h2{animation:none}}
 </style>
-<link rel="stylesheet" href="navbar.css?v=4" />
+<script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
+<link rel="stylesheet" href="navbar.css?v=5" />
 </head>
 <body class="mode-pick">
 <a class="skip" href="#ux">Skip to the work</a>
@@ -813,5 +814,6 @@ addEventListener('resize', onScroll);
 onScroll();
 setTimeout(() => { if (!world) bootWorld(); }, 1800);
 </script>
+<script src="cut.js?v=3" data-intro="1"></script>
 </body>
 </html>
