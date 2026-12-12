@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://anishg-portfolio.vercel.app/sitemap.xml
+Sitemap: https://anish-goel.vercel.app/sitemap.xml

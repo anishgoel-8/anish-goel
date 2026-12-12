@@ -6,8 +6,14 @@
 <title>Anish Goel · UX and game design</title>
 <meta name="description" content="Anish Goel: UX designer and game developer at SCAD. Pick a side.">
 <meta property="og:title" content="Anish Goel · UX and game design">
-<meta property="og:description" content="Two sides, one table. UX on the left, game design on the right.">
+<meta property="og:description" content="UX designer and game developer at SCAD. Two sides, one card: pick UX or games.">
 <meta name="theme-color" content="#111216">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anish-goel.vercel.app/">
+<meta property="og:image" content="https://anish-goel.vercel.app/images/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/brand/kathakrit-favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="images/brand/kathakrit-favicon-512.png">
 <link rel="preload" href="fonts/hand/anish-hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-latin-fe3a28.woff2" as="font" type="font/woff2" crossorigin>
@@ -114,7 +120,7 @@ body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{hei
 .stage{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,4vw,64px);perspective:1600px}
 .side-l,.side-r{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);opacity:.45;transition:opacity .4s,transform .4s var(--out);min-height:44px}
 .side-l{align-items:flex-end;text-align:right}.side-r{align-items:flex-start}
-.side-l .sw,.side-r .sw{font:400 clamp(64px,8vw,132px)/1 var(--hand)}
+.side-l .sw,.side-r .sw{font:600 clamp(52px,6vw,100px)/1 var(--ui);letter-spacing:-.025em}
 .side-l .sd,.side-r .sd{font-size:16px;color:var(--ink-soft)}
 .stage.on-ux .side-l,.stage.on-gm .side-r{opacity:1}
 .stage.on-ux .side-l{transform:translateX(-6px)}.stage.on-gm .side-r{transform:translateX(6px)}
@@ -153,7 +159,7 @@ body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{hei
 .gobtn:active{transform:scale(.97)}.gobtn.gm{background:#e8562a;color:#14001a}
 .brandmk{display:inline-flex;align-items:center;min-height:44px}.brandmk svg{height:34px;width:auto;display:block}
 .pickrow{gap:10px;display:flex;justify-content:center;margin-top:18px;opacity:0;animation:up .6s var(--out) 2.8s forwards}
-.allbtn{font:500 15px var(--ui);color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:12px 9px 11px 8px;min-height:46px;padding:0 22px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.allbtn{font:600 15px var(--fig,var(--ui));color:var(--ink);background:transparent;border:1.5px solid rgba(236,230,216,.45);border-radius:12px;min-height:46px;padding:0 22px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .allbtn:hover{background:var(--ink);color:var(--paper,#f4f1ea);transform:translateY(-1px)}.allbtn:active{transform:translateY(1px)}
 .ln.m2,.ln.m3{display:none}
 .uxm{display:none}
@@ -181,7 +187,7 @@ body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{hei
 /* ---------- games: walk into the arcade ---------- */
 .games{position:relative;background:#0b0c1a;color:#ecebf5;padding-top:100px;padding-bottom:70px}
 .ghead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.games h2{font:400 clamp(64px,8vw,130px)/1 var(--hand);color:#fff;text-shadow:0 0 24px rgba(232,86,42,.45)}
+.games h2{font:600 clamp(52px,6.2vw,104px)/1 var(--ui);letter-spacing:-.025em;color:#fff;text-shadow:0 0 24px rgba(232,86,42,.45)}
 .games .lede2{font-size:17px;color:#b9bbd6;margin:0 0 14px;max-width:36ch}
 .arcade{margin-top:26px}
 .screen{position:relative;height:min(78svh,760px);border-radius:18px;overflow:hidden;background:#0b0c1a;border:1px solid #2a2950;box-shadow:0 0 0 1px rgba(232,86,42,.08),0 30px 80px -30px rgba(122,92,255,.4)}
@@ -237,7 +243,7 @@ html.gaming{overflow:hidden}
 @media (max-width:640px){.gcard{grid-template-columns:1fr}.gcard img{height:150px}.screen{height:72svh}}
 /* ---------- extras / about / contact ---------- */
 .extras{padding-top:16vh;padding-bottom:10vh}
-.sec-h{font:400 clamp(64px,8vw,130px)/.95 var(--hand)}
+.sec-h{font:600 clamp(52px,6.2vw,104px)/.98 var(--ui);letter-spacing:-.025em}
 .xgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:46px}
 .x{text-decoration:none;display:block}
 .xhint{color:var(--pencil);font-size:15px;margin-top:10px}
@@ -271,8 +277,23 @@ html.gaming{overflow:hidden}
 .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
 .polaroid .cp{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:400 28px var(--hand)}
 .about p{max-width:52ch;font-size:17px}.about .links{display:flex;gap:28px;flex-wrap:wrap}
-.contact{min-height:90vh;display:flex;flex-direction:column;justify-content:center}
-.contact h2{font:400 clamp(76px,12vw,200px)/.92 var(--hand)}
+.contact{min-height:90vh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(30px,6vw,100px);align-items:center}
+.contact .cmain{display:flex;flex-direction:column}
+.cside{padding:28px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(236,230,216,.12);position:relative}
+.cside::before,.cside::after{content:"";position:absolute;width:10px;height:10px;background:var(--paper);box-shadow:inset 0 0 0 2px #f3a83b}.cside::before{left:-4px;top:-4px}.cside::after{right:-4px;bottom:-4px}
+.cside .ck{font:700 12px/1 var(--fig);letter-spacing:.09em;text-transform:uppercase;color:#f3a83b;margin:0 0 14px}
+.cside .cav{font:600 clamp(22px,2vw,28px)/1.2 var(--ui);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.cside .cav i{width:9px;height:9px;border-radius:50%;background:#5fd38a;box-shadow:0 0 0 4px rgba(95,211,138,.18);flex:none}
+.cside p{color:var(--ink-soft);font-size:15.5px;line-height:1.5;margin:0 0 6px}
+.cside .cbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cside .cbtns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;font:700 14px var(--fig);text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s}
+.cside .cbtns a:first-child{background:#f3a83b;color:#111216}.cside .cbtns a:first-child:hover{background:#e8562a}
+.cside .cbtns a+a{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(236,230,216,.3)}.cside .cbtns a+a:hover{box-shadow:inset 0 0 0 1.5px #f3a83b}
+.cside .cbtns a:active{transform:scale(.97)}
+@media (max-width:900px){.contact{grid-template-columns:1fr;gap:28px}}
+.contact h2{font:600 clamp(64px,8.5vw,150px)/.92 var(--ui);letter-spacing:-.03em}
+.contact h2::after,.sec-h::after{content:"";display:inline-block;width:.15em;height:.15em;margin-left:.07em;background:#e8562a}
+.contact h2::after{display:none}
 .contact .mail{font:600 clamp(18px,2.4vw,34px) "Jakarta",system-ui,sans-serif;letter-spacing:-.01em;margin-top:34px;align-self:flex-start;color:var(--red);line-height:1.3}
 .contact .links{display:flex;gap:30px;flex-wrap:wrap;margin-top:18px}
 .foot{padding-top:26px;padding-bottom:26px;color:var(--pencil);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -347,7 +368,7 @@ html.gaming{overflow:hidden}
   .uxm-backtbl,.ghead .backtbl{display:none!important}
   .games{padding-top:76px}.games h2{font-size:60px}
   .contact{min-height:0;padding-top:60px;padding-bottom:50px}
-  .contact h2{font-size:84px}.contact .mail{font-size:19px;margin-top:20px}
+  .contact h2{font-size:64px}.contact .mail{font-size:19px;margin-top:20px}
   .contact .links{gap:10px;margin-top:20px}
   .contact .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:12px 9px 11px 8px}
   .contact .links a svg{display:none}
@@ -378,7 +399,7 @@ html.gaming{overflow:hidden}
   .uxm-bar span{text-align:center;color:#9a9a9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.uxm-bar i{font-style:normal;color:#5a5a5a}.uxm-bar b{color:#fff;font-weight:600}
   .uxm-n{font-size:12px;padding:0 10px}
   .uxm-head{padding:30px 18px 10px}
-  .uxm-head h2{font:400 72px/1 var(--hand);color:#fff;margin:0 0 10px}
+  .uxm-head h2{font:600 56px/1 var(--ui);letter-spacing:-.025em;color:#fff;margin:0 0 10px}
   .uxm-head p{color:#a8a8a8;font-size:15px;line-height:1.5;margin:0;max-width:34ch}
   .uxm-list{list-style:none;margin:0;padding:10px 0 0;display:grid;gap:34px}
   .uxm-card{padding:0 18px}
@@ -458,7 +479,7 @@ html.gaming{overflow:hidden}
       <a class="side-r" href="#games" data-go="games"><span class="sw">Games</span><span class="sd">Worlds I built</span></a>
     </div>
     <p class="fhint" id="fhint">Move across to flip the card. Click a side to go in.</p>
-    <div class="pickrow"><a class="gobtn" id="gobtn" href="#ux" data-go="ux">Open the UX file</a><button class="allbtn" id="allbtn">Show me all the work</button></div>
+    <div class="pickrow"><a class="gobtn" id="gobtn" href="#ux" data-go="ux">Open the UX file</a><button class="allbtn" id="allbtn">Short on time? See all the work</button></div>
   </section>
 </div>
 
@@ -530,6 +551,7 @@ html.gaming{overflow:hidden}
 </section>
 
 <section class="contact wrap" id="contact" aria-labelledby="ch">
+  <div class="cmain">
   <h2 id="ch">Say hi.</h2>
   <a class="mail pen solid" href="mailto:anishgoel.design@gmail.com">anishgoel.design@gmail.com<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
   <div class="links">
@@ -537,9 +559,17 @@ html.gaming{overflow:hidden}
     <a class="pen" href="https://instagram.com/anishg_dsgn">Instagram<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
     <a class="pen" href="contact.html">Contact form<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
   </div>
+  </div>
+  <aside class="cside" aria-label="Availability">
+    <p class="ck">Right now</p>
+    <p class="cav"><i aria-hidden="true"></i>Available for work</p>
+    <p>UX design and game design. BFA Interactive Design and Game Development at SCAD, in Savannah, GA.</p>
+    <p>I usually reply within a day.</p>
+    <div class="cbtns"><a href="contact.html">Write to me</a><a href="resume/Anish_Goel_Resume.pdf">Résumé</a></div>
+  </aside>
 </section>
 </main>
-<footer class="foot wrap"><span>Every letter here is my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
+<footer class="foot wrap"><span>The handwriting on this site is my own, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
 
 <script src="work.js"></script>
 <script type="module">
@@ -557,6 +587,7 @@ function navState(){ const y = scrollY, g = games.getBoundingClientRect();
   let t = 'table';
   if (at(document.getElementById('contact'))) t = 'contact'; else if (at(document.getElementById('about'))) t = ''; else if (at(document.getElementById('extras'))) t = 'extras';
   else if (at(games)) t = 'games'; else if (at(document.getElementById('uxm')) || (lay.classList.contains('on') && lay.classList.contains('full'))) t = 'ux';
+  if (t === 'table') { const b = document.body.classList; t = b.contains('mode-ux') ? 'ux' : b.contains('mode-game') ? 'games' : b.contains('mode-extras') && scrollY > 40 ? 'extras' : t; }
   document.querySelectorAll('#tabbar a').forEach(a => a.toggleAttribute('aria-current', a.dataset.t === t)); }
 
 /* genre links scroll to their side */
@@ -564,7 +595,7 @@ function navState(){ const y = scrollY, g = games.getBoundingClientRect();
 const PHONE = matchMedia('(max-width:760px)');
 function setMode(m){ document.body.classList.remove('mode-pick','mode-ux','mode-game','mode-all','mode-extras'); document.body.classList.add('mode-' + m);
   if (m !== 'pick') history.replaceState(null, '', '#' + (m === 'game' ? 'games' : m)); else if (/^#(ux|games|all|extras)$/.test(location.hash)) history.replaceState(null, '', location.pathname); if (m === 'pick' || m === 'game' || m === 'extras') { layer.classList.remove('on','full'); if (world) world.setPaused(true); } }
-function go(m){ setMode(m); requestAnimationFrame(() => {
+function go(m){ setMode(m); setTimeout(navState, 60); setTimeout(navState, 900); requestAnimationFrame(() => {
   if (m === 'pick') return scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
   const el = document.getElementById(m === 'game' ? 'games' : m === 'extras' ? 'extras' : PHONE.matches ? 'uxm' : 'ux');
   const top = m === 'game' || m === 'extras' || PHONE.matches ? el.getBoundingClientRect().top + scrollY : el.getBoundingClientRect().top + scrollY + innerHeight * .02;

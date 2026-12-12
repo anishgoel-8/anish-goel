@@ -239,16 +239,16 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   let tidy = false, aimTheta = null, aimPhi = null;
   function tidyHomes() {
     const proj = pieces.filter(p => p.kind === 'project'), feat = pieces.filter(p => p.kind === 'feature'), title = pieces.find(p => p.kind === 'title');
-    const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 9.4, ch = 6.2, rows = Math.ceil(proj.length / cols);
+    const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 8.9, ch = 5.4, rows = Math.ceil(proj.length / cols);
     const fcols = camera.aspect < .9 ? 2 : 4, fcw = 5.2, fch = 3.4, frows = Math.ceil(feat.length / fcols);
-    const totalH = 3.6 + rows * ch + 1.2 + frows * fch; let y = totalH / 2;
-    title.tidy = new THREE.Vector3(0, y - 1.6, 0); title.tscale = 1; y -= 3.6;
+    const totalH = 3 + rows * ch + 1.2 + frows * fch; let y = totalH / 2;
+    title.tidy = new THREE.Vector3(0, y - 1.4, 0); title.tscale = .85; y -= 3;
     proj.forEach((p, i) => { const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, proj.length - r * cols);
       p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * cw, y - (r + .5) * ch, 0); p.tscale = 1; });
     y -= rows * ch + 1.2;
     feat.forEach((p, i) => { const r = Math.floor(i / fcols), c = i % fcols, inRow = Math.min(fcols, feat.length - r * fcols);
       p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * fcw, y - (r + .5) * fch, 0); p.tscale = .62; });
-    const topH = 3.6 + rows * ch; // the title and the projects: what the first view fits
+    const topH = 3 + rows * ch; // the title and the projects: what the first view fits
     if (cols === 1) return { w: cw * .92, h: 3.6 + ch * 1.4, cy: totalH / 2 - (3.6 + ch * 1.4) / 2 + .6 };   // phone: fill the width, pan down for more
     return { w: cols * cw, h: topH + 2.4, cy: totalH / 2 - topH / 2 + 1.3 };
   }
