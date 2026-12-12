@@ -23,7 +23,6 @@
   /* the same board as the home page: a dark wall with a faint pixel grid, lit by the cursor */
   #abyss { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #071014;
     background-image: radial-gradient(rgba(236, 228, 208, .07) 1px, transparent 1.4px); background-size: 14px 14px; background-position: 7px 7px; }
-  #board { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
   ::selection { background: var(--acc); color: #071014; }
   a { color: inherit; }
   button, input, textarea { font: inherit; color: inherit; }
@@ -1072,64 +1071,6 @@ if ($('#rig')) {
 }
 
 
-/* ── the board behind the page, the same one as on the home page ── */
-(() => {
-  if (still) return;
-  const cv = document.createElement('canvas'); cv.id = 'board'; cv.setAttribute('aria-hidden', 'true');
-  document.getElementById('abyss').after(cv);
-  const ctx = cv.getContext('2d'); if (!ctx) return;
-  const C = 14;
-  let W = 0, H = 0, cols = 0, rows = 0, lit, show, tgt, dl, word = '', t0 = 0, px = -1e4, py = -1e4, rings = [], raf = 0, lastY = scrollY, buzz = 0;
-  const off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true });
-  function size() { W = innerWidth; H = innerHeight; cv.width = W; cv.height = H; cols = Math.ceil(W / C); rows = Math.ceil(H / C); const n = cols * rows; lit = new Float32Array(n); show = new Float32Array(n); tgt = new Uint8Array(n); dl = new Float32Array(n); const w = word; word = null; spell(w); }
-  function spell(w) {
-    if (w === word) return; word = w; t0 = performance.now();
-    off.width = cols; off.height = rows; oc.clearRect(0, 0, cols, rows);
-    if (w) { let fs = rows * .62; oc.font = `700 ${fs}px Silkscreen, monospace`; const mw = oc.measureText(w).width; if (mw > cols * .92) { fs *= cols * .92 / mw; oc.font = `700 ${fs}px Silkscreen, monospace`; } oc.fillStyle = '#fff'; oc.textAlign = 'center'; oc.textBaseline = 'middle'; oc.fillText(w, cols / 2, rows * .52); }
-    const d = oc.getImageData(0, 0, cols, rows).data;
-    for (let i = 0; i < cols * rows; i++) { tgt[i] = d[i * 4 + 3] > 110 ? 1 : 0; dl[i] = Math.random(); }
-    go();
-  }
-  const go = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
-  size(); addEventListener('resize', size);
-  (document.fonts ? document.fonts.load('700 20px Silkscreen') : Promise.resolve()).then(() => { const w = word; word = null; spell(w); });
-  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; go(); }, { passive: true });
-  const lift = e => { if (e.pointerType !== 'mouse') px = py = -1e4; };
-  addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
-  addEventListener('pointerdown', e => { if (!e.target.closest('.room, input, textarea, button, a')) { rings.push({ x: e.clientX, y: e.clientY, r: 0 }); go(); } });
-  const WORDS = [['four', 'meet 4'], ['yours', 'yours?'], ['write', 'say hi']];
-  const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) spell((WORDS.find(w => w[0] === e.target.id) || [, ''])[1]); }), { rootMargin: '-40% 0px -55% 0px' });
-  WORDS.forEach(([id]) => spy.observe(document.getElementById(id)));
-  document.querySelectorAll('.room, .top').forEach(el => spy.observe(el));
-  addEventListener('scroll', () => { const dy = scrollY - lastY; lastY = scrollY; buzz = Math.min(1, buzz + Math.abs(dy) * .0015); go(); }, { passive: true });
-  const GOLD = Array.from({ length: 65 }, (_, k) => `rgba(233,180,76,${(k / 64).toFixed(3)})`), TEAL = Array.from({ length: 65 }, (_, k) => `rgba(168,236,217,${(k / 64).toFixed(3)})`);
-  function frame(now) {
-    raf = 0; ctx.clearRect(0, 0, W, H);
-    const tt = (now - t0) / 750;
-    if (px > -1e3) {
-      const R = 120, c0 = Math.max(0, Math.floor((px - R) / C)), c1 = Math.min(cols - 1, Math.ceil((px + R) / C)), r0 = Math.max(0, Math.floor((py - R) / C)), r1 = Math.min(rows - 1, Math.ceil((py + R) / C));
-      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) { const d = Math.hypot(c * C + C / 2 - px, r * C + C / 2 - py); if (d < R) { const i = r * cols + c; lit[i] = Math.max(lit[i], (1 - d / R) ** 1.6); } }
-    }
-    for (let k = rings.length - 1; k >= 0; k--) {
-      const g = rings[k]; g.r += 14; if (g.r > Math.hypot(W, H)) { rings.splice(k, 1); continue; }
-      const step = Math.max(.5, C / g.r);
-      for (let a = 0; a < 6.283; a += step * .9) { const c = Math.floor((g.x + Math.cos(a) * g.r) / C), r = Math.floor((g.y + Math.sin(a) * g.r) / C); if (c >= 0 && r >= 0 && c < cols && r < rows) lit[r * cols + c] = Math.max(lit[r * cols + c], .8 * (1 - g.r / 900)); }
-    }
-    buzz *= .9;
-    let busy = rings.length > 0 || buzz > .02 || tt < 1.4;
-    for (let i = 0, n = cols * rows; i < n; i++) {
-      const want = tt > dl[i] ? tgt[i] : show[i] > .5 ? 1 : 0;
-      if (show[i] !== want) { show[i] += (want - show[i]) * .2; if (Math.abs(want - show[i]) < .01) show[i] = want; busy = true; }
-      if (lit[i] > .005) { lit[i] *= .93; busy = true; } else lit[i] = 0;
-      const s = show[i], l = lit[i], f = buzz > .02 && s > .5 ? buzz * Math.random() * .2 : 0;
-      if (s < .01 && l < .01) continue;
-      const x = (i % cols) * C + 2, y = Math.floor(i / cols) * C + 2;
-      if (s > .01) { ctx.fillStyle = GOLD[Math.min(64, (s * .085 + f + l * .4) * 64 + .5 | 0)]; ctx.fillRect(x, y, C - 3, C - 3); }
-      else { ctx.fillStyle = TEAL[Math.min(64, (l * .35) * 64 + .5 | 0)]; ctx.fillRect(x + 1, y + 1, C - 5, C - 5); }
-    }
-    if (busy) raf = requestAnimationFrame(frame);
-  }
-})();
 
 /* ── the form: it posts straight to my inbox ── */
 if (document.getElementById('form')) {   // only where this piece is on the page
@@ -1347,5 +1288,6 @@ const view = document.getElementById('mvView'); if (view) {
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: '300px' }).observe(view);
 }
 </script>
+<script src="brand-bg.js?v=1" defer></script>
 </body>
 </html>
