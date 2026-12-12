@@ -14,12 +14,12 @@
   I.games = '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>';
   I.table = '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>';
   I.ux = '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/>';
-  I.extras = '<rect x="4.5" y="6" width="9" height="11" rx="1" transform="rotate(-8 9 11.5)"/><rect x="11" y="5" width="9" height="11" rx="1" transform="rotate(7 15.5 10.5)"/>';
+  I.studio = '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17"/><path d="M6.5 7h.01M9 7h.01"/><path d="M8 13h5M8 16h8"/>';
   const tabs = [
     ['table', 'Home', 'index.html'],
     ['portfolios', 'UX', 'index.html#ux'],
     ['games', 'Games', 'index.html#games'],
-    ['extras', 'Extras', 'index.html#extras'],
+    ['studio', 'Studio', 'portfolios.html'],
     ['contact', 'Contact', 'contact.html'],
   ];
   const bar = document.createElement('nav');
@@ -105,7 +105,7 @@
   const GAME_PAGES = ['work-hooker.html', 'work-demortuis.html', 'work-strife.html', 'work-marlowe.html', 'work-ecgc.html', 'work-revelation.html', 'work-buko.html'];
   if (/^work-/.test(page)) mark(GAME_PAGES.includes(page) ? 'games' : 'portfolios');
   else if (page === 'project.html') mark('portfolios');
-  else if (page === 'portfolios.html' || page === '3d.html' || page === 'classic.html' || page === 'pricing.html') mark('extras');
+  else if (page === 'portfolios.html' || page === 'pricing.html') mark('studio');
   else if (page === 'contact.html') mark('contact');
   else if (home) {
     const secs = ['work', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
