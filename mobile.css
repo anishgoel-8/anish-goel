@@ -28,6 +28,8 @@
   .mtab a:active svg { transform: scale(.85); }
   .toast { bottom: calc(92px + env(safe-area-inset-bottom)) !important; }
   .ach { bottom: calc(86px + env(safe-area-inset-bottom)) !important; }
+  /* The achievement toast and floating project actions share the same corner. Keep the action bar out of the way while the toast is visible. */
+  body:has(.ach.on) .fcta { opacity: 0 !important; pointer-events: none !important; transform: translateY(12px) !important; }
   footer { padding-bottom: 8px; }
 
   /* ── home: awards become a row you swipe ── */
