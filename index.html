@@ -603,7 +603,7 @@ function resetLand(){ const land = document.querySelector('.land'); if (!land) r
 function go(m){
   if ((m === 'ux' || m === 'all' || m === 'game') && !PHONE.matches && !RM && document.body.classList.contains('mode-pick') && scrollY < innerHeight * .5) return enterUX(m);
   if (m === 'pick') resetLand();
-  setMode(m); setTimeout(navState, 60); setTimeout(navState, 900); requestAnimationFrame(() => {
+  setMode(m); landStep(); setTimeout(landStep, 50); setTimeout(navState, 60); setTimeout(navState, 900); requestAnimationFrame(() => {
   if (m === 'pick') return scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
   const el = document.getElementById(m === 'game' ? 'games' : m === 'extras' ? 'extras' : PHONE.matches ? 'uxm' : 'ux');
   const top = m === 'game' || m === 'extras' || PHONE.matches ? el.getBoundingClientRect().top + scrollY : el.getBoundingClientRect().top + scrollY + innerHeight * .02;
@@ -618,39 +618,19 @@ $('#allbtn').addEventListener('click', () => go('all'));
 const wrap = $('#landwrap'), layer = $('#uxlayer'), cvs = $('#uxgl'), uxCell = document.getElementById('flip');
 let hovering = false;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-/* Clicking into UX from the landing: the column is selected the way Figma selects a frame, the view zooms
-   to it, and the 3D file fades up. It plays once on the click; scrolling never drives it. */
+/* Clicking into UX or Games from the landing: no zoom through the card. The side opens straight away
+   and fades in. */
 let entering = false;
 function enterUX(m){
   if (entering) return; entering = true;
-  const land = document.querySelector('.land'), sb = $('#selbox'), sides = document.querySelectorAll('.side-r,.side-l,.fhint');
   const toGame = m === 'game';
-  if (window.flipTo) flipTo(toGame ? 'game' : 'ux');
-  land.style.transition = 'none'; land.style.transform = ''; void land.offsetWidth;
-  const c = uxCell.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-  const S = Math.max(W / c.width, H / c.height), tx = W / 2 - (c.left + c.width / 2) * S, ty = H / 2 - (c.top + c.height / 2) * S, Z = 'cubic-bezier(.65,0,.35,1)';
-  $('#selbox .sl').textContent = toGame ? '\u25A2 Games' : '\u25A2 UX';
-  sb.style.transition = 'none'; sb.style.transform = `translate(${c.left}px,${c.top}px)`; sb.style.width = c.width + 'px'; sb.style.height = c.height + 'px';
-  void sb.offsetWidth; sb.style.transition = 'opacity .15s'; sb.style.opacity = '1'; sb.style.setProperty('--hs', 1);
-  sides.forEach(e => { e.style.transition = 'opacity .2s'; e.style.opacity = '0'; });
-  setTimeout(() => {
-    land.style.transformOrigin = '0 0'; land.style.transition = `transform .6s ${Z}`; land.style.transform = `translate(${tx}px,${ty}px) scale(${S})`;
-    sb.style.transition = `transform .6s ${Z},width .6s ${Z},height .6s ${Z},opacity .2s ease .4s`;
-    sb.style.transform = `translate(${c.left * S + tx}px,${c.top * S + ty}px)`; sb.style.width = c.width * S + 'px'; sb.style.height = c.height * S + 'px'; sb.style.opacity = '0';
-  }, 170);
-  setTimeout(() => {
-    if (toGame) {
-      setMode(m); resetLand(); const g = document.getElementById('games');
-      scrollTo({ top: g.getBoundingClientRect().top + scrollY, behavior: 'auto' });
-      g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease' });
-      navState(); setTimeout(navState, 300); entering = false; return;
-    }
-    cvs.style.opacity = '0'; setMode(m); resetLand();
-    scrollTo({ top: ux.getBoundingClientRect().top + scrollY, behavior: 'auto' });
-    landStep(); navState(); setTimeout(navState, 300);
-    requestAnimationFrame(() => { cvs.style.transition = 'opacity .4s ease'; cvs.style.opacity = '1';
-      setTimeout(() => { cvs.style.transition = ''; cvs.style.opacity = ''; entering = false; }, 450); });
-  }, 790);
+  setMode(m); resetLand();
+  const target = document.getElementById(toGame ? 'games' : 'ux');
+  scrollTo({ top: target.getBoundingClientRect().top + scrollY, behavior: 'auto' });
+  if (!toGame) landStep();
+  (toGame ? target : layer).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+  navState(); setTimeout(navState, 300);
+  setTimeout(() => { entering = false; }, 340);
 }
 function landStep(){
   if (PHONE.matches) return;
