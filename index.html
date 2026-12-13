@@ -114,6 +114,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .uxbar button{white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:#cfcfcf;font:600 14px var(--ui);cursor:pointer;transition:background .2s,color .2s}
 .uxbar button:hover{background:#383838;color:#fff}.uxbar button[aria-pressed=true]{background:#f3a83b;color:#111216}
 .uxbar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+@media (min-width:761px){body.mode-ux .landwrap,body.mode-all .landwrap,body.mode-game .landwrap{display:none}}
 body.mode-pick .uxw,body.mode-pick #uxlayer,body.mode-pick #games,body.mode-ux #games,body.mode-game .uxw,body.mode-game #uxlayer,body.mode-extras .uxw,body.mode-extras #uxlayer,body.mode-extras #games{display:none}
 body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{height:auto;min-height:100svh}
 /* the landing: one card, two sides. UX on the front, Game design on the back */
@@ -596,7 +597,13 @@ function navState(){ const y = scrollY, g = games.getBoundingClientRect();
 const PHONE = matchMedia('(max-width:760px)');
 function setMode(m){ document.body.classList.remove('mode-pick','mode-ux','mode-game','mode-all','mode-extras'); document.body.classList.add('mode-' + m);
   if (m !== 'pick') history.replaceState(null, '', '#' + (m === 'game' ? 'games' : m)); else if (/^#(ux|games|all|extras)$/.test(location.hash)) history.replaceState(null, '', location.pathname); if (m === 'pick' || m === 'game' || m === 'extras') { layer.classList.remove('on','full'); if (world) world.setPaused(true); } }
-function go(m){ setMode(m); setTimeout(navState, 60); setTimeout(navState, 900); requestAnimationFrame(() => {
+function resetLand(){ const land = document.querySelector('.land'); if (!land) return;
+  land.style.transition = 'none'; land.style.transform = ''; const sb = $('#selbox'); sb.style.transition = 'none'; sb.style.opacity = 0; sb.style.setProperty('--hs', 0);
+  document.querySelectorAll('.side-r,.side-l,.fhint').forEach(e => { e.style.transition = ''; e.style.opacity = ''; }); }
+function go(m){
+  if ((m === 'ux' || m === 'all' || m === 'game') && !PHONE.matches && !RM && document.body.classList.contains('mode-pick') && scrollY < innerHeight * .5) return enterUX(m);
+  if (m === 'pick') resetLand();
+  setMode(m); setTimeout(navState, 60); setTimeout(navState, 900); requestAnimationFrame(() => {
   if (m === 'pick') return scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
   const el = document.getElementById(m === 'game' ? 'games' : m === 'extras' ? 'extras' : PHONE.matches ? 'uxm' : 'ux');
   const top = m === 'game' || m === 'extras' || PHONE.matches ? el.getBoundingClientRect().top + scrollY : el.getBoundingClientRect().top + scrollY + innerHeight * .02;
@@ -611,62 +618,51 @@ $('#allbtn').addEventListener('click', () => go('all'));
 const wrap = $('#landwrap'), layer = $('#uxlayer'), cvs = $('#uxgl'), uxCell = document.getElementById('flip');
 let hovering = false;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-/* The zoom into the file plays as one short animation, never tied to the scroll position, so it can't
-   stop halfway with a giant card on screen. Scroll into UX: the column is selected, then the view zooms
-   to it and the 3D file fades up. Scroll back to the top: it zooms back out to the card. */
-let zState = 0, zTimer = 0;
-const ZIN = 'cubic-bezier(.65,0,.35,1)';
-function setZoom(on){
-  if (on === zState) return; zState = on; clearTimeout(zTimer);
+/* Clicking into UX from the landing: the column is selected the way Figma selects a frame, the view zooms
+   to it, and the 3D file fades up. It plays once on the click; scrolling never drives it. */
+let entering = false;
+function enterUX(m){
+  if (entering) return; entering = true;
   const land = document.querySelector('.land'), sb = $('#selbox'), sides = document.querySelectorAll('.side-r,.side-l,.fhint');
-  if (on) {
-    land.style.transition = 'none'; land.style.transform = ''; void land.offsetWidth;
-    if (window.flipTo) flipTo('ux');
-    const c = uxCell.getBoundingClientRect(), W = innerWidth, H = innerHeight;
-    const S = Math.max(W / c.width, H / c.height), tx = W / 2 - (c.left + c.width / 2) * S, ty = H / 2 - (c.top + c.height / 2) * S;
-    // 1. the UX column gets selected, the way Figma selects a frame
-    sb.style.transition = 'none'; sb.style.transform = `translate(${c.left}px,${c.top}px)`; sb.style.width = c.width + 'px'; sb.style.height = c.height + 'px';
-    void sb.offsetWidth; sb.style.transition = 'opacity .15s'; sb.style.opacity = '1'; sb.style.setProperty('--hs', 1);
-    sides.forEach(e => { e.style.transition = 'opacity .2s'; e.style.opacity = '0'; });
-    layer.classList.add('on'); layer.style.clipPath = 'none'; layer.style.transition = 'none'; layer.style.opacity = '0'; layer.classList.remove('full');
-    if (!world) bootWorld(); else world.setPaused(false);
-    // 2. zoom to selection, and the file fades up as the frame fills the screen
-    zTimer = setTimeout(() => {
-      land.style.transformOrigin = '0 0'; land.style.transition = `transform .62s ${ZIN}`; land.style.transform = `translate(${tx}px,${ty}px) scale(${S})`;
-      sb.style.transition = `transform .62s ${ZIN},width .62s ${ZIN},height .62s ${ZIN},opacity .25s ease .42s`;
-      sb.style.transform = `translate(${c.left * S + tx}px,${c.top * S + ty}px)`; sb.style.width = c.width * S + 'px'; sb.style.height = c.height * S + 'px'; sb.style.opacity = '0';
-      layer.style.transition = 'opacity .3s ease .4s'; layer.style.opacity = '1';
-      cvs.style.transformOrigin = '50% 50%'; cvs.style.transition = `transform .7s ${ZIN} .3s`; cvs.style.transform = '';
-      zTimer = setTimeout(() => { layer.classList.add('full'); layer.style.transition = ''; sb.style.setProperty('--hs', 0); }, 760);
-    }, RM ? 0 : 170);
-  } else {
-    // back out: the file fades and the view zooms back to the card
-    layer.classList.remove('full'); layer.style.transition = 'opacity .22s ease'; layer.style.opacity = '0';
-    sb.style.transition = 'opacity .12s'; sb.style.opacity = '0'; sb.style.setProperty('--hs', 0);
-    land.style.transition = `transform .5s ${ZIN}`; land.style.transform = '';
-    sides.forEach(e => { e.style.transition = 'opacity .3s ease .25s'; e.style.opacity = ''; });
-    zTimer = setTimeout(() => { if (zState) return; layer.classList.remove('on'); layer.style.opacity = ''; layer.style.transition = ''; layer.style.clipPath = '';
-      land.style.transition = ''; if (world) world.setPaused(true); }, 520);
-  }
+  const toGame = m === 'game';
+  if (window.flipTo) flipTo(toGame ? 'game' : 'ux');
+  land.style.transition = 'none'; land.style.transform = ''; void land.offsetWidth;
+  const c = uxCell.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  const S = Math.max(W / c.width, H / c.height), tx = W / 2 - (c.left + c.width / 2) * S, ty = H / 2 - (c.top + c.height / 2) * S, Z = 'cubic-bezier(.65,0,.35,1)';
+  $('#selbox .sl').textContent = toGame ? '\u25A2 Games' : '\u25A2 UX';
+  sb.style.transition = 'none'; sb.style.transform = `translate(${c.left}px,${c.top}px)`; sb.style.width = c.width + 'px'; sb.style.height = c.height + 'px';
+  void sb.offsetWidth; sb.style.transition = 'opacity .15s'; sb.style.opacity = '1'; sb.style.setProperty('--hs', 1);
+  sides.forEach(e => { e.style.transition = 'opacity .2s'; e.style.opacity = '0'; });
+  setTimeout(() => {
+    land.style.transformOrigin = '0 0'; land.style.transition = `transform .6s ${Z}`; land.style.transform = `translate(${tx}px,${ty}px) scale(${S})`;
+    sb.style.transition = `transform .6s ${Z},width .6s ${Z},height .6s ${Z},opacity .2s ease .4s`;
+    sb.style.transform = `translate(${c.left * S + tx}px,${c.top * S + ty}px)`; sb.style.width = c.width * S + 'px'; sb.style.height = c.height * S + 'px'; sb.style.opacity = '0';
+  }, 170);
+  setTimeout(() => {
+    if (toGame) {
+      setMode(m); resetLand(); const g = document.getElementById('games');
+      scrollTo({ top: g.getBoundingClientRect().top + scrollY, behavior: 'auto' });
+      g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease' });
+      navState(); setTimeout(navState, 300); entering = false; return;
+    }
+    cvs.style.opacity = '0'; setMode(m); resetLand();
+    scrollTo({ top: ux.getBoundingClientRect().top + scrollY, behavior: 'auto' });
+    landStep(); navState(); setTimeout(navState, 300);
+    requestAnimationFrame(() => { cvs.style.transition = 'opacity .4s ease'; cvs.style.opacity = '1';
+      setTimeout(() => { cvs.style.transition = ''; cvs.style.opacity = ''; entering = false; }, 450); });
+  }, 790);
 }
 function landStep(){
   if (PHONE.matches) return;
-  if (!document.body.classList.contains('mode-ux') && !document.body.classList.contains('mode-all')) { if (zState) setZoom(0); return; }
-  const r = wrap.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+  if (!document.body.classList.contains('mode-ux') && !document.body.classList.contains('mode-all')) return;
   const u = ux.getBoundingClientRect(), past = u.bottom <= 0;
-  if (!zState && p > .04) setZoom(1);
-  else if (zState && p < .01) setZoom(0);
-  if (!zState) { if (hovering && !world) bootWorld(); return; }
-  layer.classList.toggle('on', !past);
-  if (world) world.setPaused(past);
-  // once the file fills the screen, it eases away as the next section comes up
-  if (layer.classList.contains('full')) {
-    const e = clamp(1 - u.bottom / innerHeight, 0, 1);
-    cvs.style.transition = ''; cvs.style.transform = e > 0 ? `scale(${1 - .1 * ease(e)})` : '';
-    layer.style.opacity = e > 0 ? String(1 - .9 * ease(e)) : '';
-  }
+  layer.style.clipPath = 'none'; layer.classList.add('full'); layer.classList.toggle('on', !past);
+  if (world) world.setPaused(past); else if (!past) bootWorld();
+  // the file eases away as the next section comes up
+  const e = clamp(1 - u.bottom / innerHeight, 0, 1);
+  cvs.style.transformOrigin = '50% 50%'; cvs.style.transform = e > 0 ? `scale(${1 - .1 * ease(e)})` : '';
+  layer.style.opacity = e > 0 ? String(1 - .9 * ease(e)) : '';
 }
-addEventListener('resize', () => { if (zState) { zState = 0; setZoom(1); } });
 
 /* UX world */
 const ux = $('#ux');
