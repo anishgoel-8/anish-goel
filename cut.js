@@ -41,7 +41,7 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
   async function lift() {
     cv.classList.add('play'); await wait(300);
-    cv.classList.add('lift'); root.classList.remove('cutin'); await wait(760);
+    cv.classList.remove('done'); cv.classList.add('lift'); root.classList.remove('cutin'); await wait(760);
     cv.className = 'off'; busy = false;   // gone at once, so it can't flash back over the page
   }
   window.pixelCut = async (fn, opts = {}) => {
