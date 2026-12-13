@@ -93,7 +93,7 @@
       o.className = 'pl-open'; o.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background:${c.style.getPropertyValue('--bg')}`;
       o.innerHTML = c.querySelector('.pl-pic').outerHTML; document.body.appendChild(o);
       requestAnimationFrame(() => requestAnimationFrame(() => { o.style.cssText += ';left:0;top:0;width:100vw;height:100lvh;border-radius:0'; }));
-      setTimeout(() => { location.href = c.href; }, 400);
+      setTimeout(() => { location.href = c.href; }, 680);
       addEventListener('pageshow', () => o.remove(), { once: true });
     });
     deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight') fly(1); if (e.key === 'ArrowLeft') back(); });
