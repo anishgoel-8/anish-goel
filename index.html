@@ -459,6 +459,34 @@ html.gaming{overflow:hidden}
   .gcard2, .gview button { transition: none; }
 }
 
+
+/* Game section header: deliberate two-column hierarchy instead of one crowded row. */
+@media (min-width: 761px) {
+  .ghead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, auto);
+    grid-template-areas: "title controls" "lede back";
+    align-items: center;
+    column-gap: clamp(28px, 5vw, 88px);
+    row-gap: 10px;
+  }
+  .ghead h2 { grid-area: title; min-width: 0; }
+  .ghead .lede2 { grid-area: lede; margin: 0; max-width: 42ch; }
+  .ghead .gview { grid-area: controls; justify-self: end; align-self: end; }
+  .ghead .backtbl { grid-area: back; justify-self: end; align-self: start; margin: 0; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .ghead { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  .games h2 { font-size: clamp(54px, 7vw, 76px); }
+  .ghead .lede2 { max-width: 34ch; }
+  .ghead .gview { gap: 2px; }
+  .ghead .gview button { padding: 0 12px; }
+}
+@media (max-width: 760px) {
+  .ghead { display: flex; align-items: flex-start; gap: 12px; }
+  .ghead .lede2 { margin: 0; }
+}
+
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
 <link rel="stylesheet" href="navbar.css?v=5" />
