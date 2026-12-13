@@ -22,10 +22,16 @@
     ['studio', 'Studio', 'portfolios.html'],
     ['contact', 'Contact', 'contact.html'],
   ];
-  const bar = document.createElement('nav');
-  bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Sections');
-  bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${k === 'portfolios' ? I.ux : I[k]}</svg><span>${l}</span></a>`).join('');
-  document.body.appendChild(bar);
+  // Reuse a page's existing section bar (home and case pages already render one).
+  // Creating another nav here caused duplicate, overlapping bars on those pages.
+  const existingBar = document.querySelector('nav.tabbar');
+  const bar = existingBar || document.createElement('nav');
+  const ownsBar = !existingBar;
+  if (ownsBar) {
+    bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Sections');
+    bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${k === 'portfolios' ? I.ux : I[k]}</svg><span>${l}</span></a>`).join('');
+    document.body.appendChild(bar);
+  }
   // ── the phone landing: the name, big, and the work as a deck of cards you swipe through ──
   if (home && typeof WORK !== 'undefined') {
     const zoom = document.getElementById('zoom');
@@ -99,7 +105,14 @@
     deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight') fly(1); if (e.key === 'ArrowLeft') back(); });
   }
 
-  const mark = k => bar.querySelectorAll('a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const mark = k => {
+    const key = k === 'portfolios' ? 'ux' : (k === 'work' || k === 'about' ? 'table' : k);
+    bar.querySelectorAll('a').forEach(a => {
+      const item = a.dataset.k || a.dataset.t;
+      if (item === key) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  };
 
   // which tab is lit
   const GAME_PAGES = ['work-hooker.html', 'work-demortuis.html', 'work-strife.html', 'work-marlowe.html', 'work-ecgc.html', 'work-revelation.html', 'work-buko.html'];
