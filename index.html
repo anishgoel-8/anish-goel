@@ -796,7 +796,9 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
     c.addEventListener('click', e => { if (desk) e.preventDefault(); });   // the pointer handler decides
     c.addEventListener('keydown', e => {
-      if (!desk || !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      if (!desk) return;
+      if (e.key === 'Enter') { e.preventDefault(); (window.ktGo || (u => location.href = u))(c.href); return; }
+      if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       e.preventDefault();
       const step = e.shiftKey ? 30 : 12, W = board.clientWidth, H = board.clientHeight;
       const x = Math.max(-c.offsetWidth * .3, Math.min(W - c.offsetWidth * .7, +c.dataset.x + (e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0)));
