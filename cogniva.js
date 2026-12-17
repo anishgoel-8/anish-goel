@@ -26,7 +26,7 @@ const css = `
 .cg-card { background: #fff; border-radius: 14px; min-height: 300px; padding: clamp(18px, 2.4vw, 30px); display: grid; align-content: center; justify-items: center; text-align: center; gap: 10px; }
 .cg-card .lbl { font: 500 14px/1 Poppins, system-ui, sans-serif; padding: 9px 26px; border-radius: 999px; background: #e8f3f8; box-shadow: 0 2px 3px rgba(0, 0, 0, .25); }
 .cg-card .lbl.plain { background: none; box-shadow: none; }
-.cg-card h4 { margin: 0; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.25; font-weight: 600; max-width: 32ch; text-wrap: balance; }
+.cg-card .cg-h { margin: 0; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.25; font-weight: 600; max-width: 32ch; text-wrap: balance; }
 .cg-card p { margin: 0; font-size: clamp(15px, 1.2vw, 17px); font-weight: 600; }
 .cg-card .row { display: grid; gap: 10px; justify-items: center; margin-top: 10px; }
 .cg-card button { font: 500 18px/1 Poppins, system-ui, sans-serif; min-width: 160px; height: 50px; padding: 0 26px; border-radius: 999px; border: 0; cursor: pointer; color: #111; box-shadow: 0 3px 3px rgba(0, 0, 0, .25); transition: transform .2s, filter .2s; }
@@ -53,7 +53,7 @@ const css = `
 @media (max-width: 860px) { .cg { grid-template-columns: 1fr; } .cg-bot { width: min(62%, 260px); } }
 @media (prefers-reduced-motion: reduce) { .cg-bot, .cg-eyes i, .cg-eq i { animation: none; } .cg-card.in > * { animation: none; } }
 `;
-const fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:wght@500;600&display=swap'; document.head.appendChild(fl);
+const fl = document.createElement('style'); fl.textContent = "@font-face{font-family:Quicksand;src:url(fonts/cogniva/quicksand-latin-500-normal.woff2) format(\"woff2\");font-weight:500;font-display:swap}@font-face{font-family:Quicksand;src:url(fonts/cogniva/quicksand-latin-600-normal.woff2) format(\"woff2\");font-weight:600;font-display:swap}@font-face{font-family:Quicksand;src:url(fonts/cogniva/quicksand-latin-700-normal.woff2) format(\"woff2\");font-weight:700;font-display:swap}@font-face{font-family:Poppins;src:url(fonts/cogniva/poppins-latin-500-normal.woff2) format(\"woff2\");font-weight:500;font-display:swap}@font-face{font-family:Poppins;src:url(fonts/cogniva/poppins-latin-600-normal.woff2) format(\"woff2\");font-weight:600;font-display:swap}"; document.head.appendChild(fl);   // self-hosted, no Google Fonts round trip
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
 const ICON = {
@@ -103,7 +103,7 @@ function modes(el) {
   const show = id => {
     const m = MODES[mode], s = m.s[id];
     screen.innerHTML = `<div class="cg-card">${s.lbl ? `<span class="lbl${s.plain ? ' plain' : ''}">${esc(s.lbl)}</span>` : ''}${s.faces ? `<div class="faces" aria-hidden="true">${s.faces.map((f, i) => `<span style="background:${FACE[i]}">${f}</span>`).join('')}</div>` : ''}${s.note ? '<span class="note" aria-hidden="true">♫</span>' : ''}
-      <h4>${esc(s.h)}</h4>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.eq !== undefined ? eq(s.eq) + '<div class="cg-bar" aria-hidden="true"></div>' : ''}${s.disc ? `<span class="disc" aria-hidden="true">${eq(1).replace('cg-eq', 'cg-eq mini')}</span>` : ''}${s.em ? `<span class="em" aria-hidden="true">${s.em}</span>` : ''}
+      <h3 class="cg-h">${esc(s.h)}</h3>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.eq !== undefined ? eq(s.eq) + '<div class="cg-bar" aria-hidden="true"></div>' : ''}${s.disc ? `<span class="disc" aria-hidden="true">${eq(1).replace('cg-eq', 'cg-eq mini')}</span>` : ''}${s.em ? `<span class="em" aria-hidden="true">${s.em}</span>` : ''}
       <div class="row">${s.b.map(([c, t, to]) => `<button type="button" class="${c}" data-to="${to}">${esc(t)}</button>`).join('')}</div></div>`;
     screen.firstChild.classList.add('in');
   };

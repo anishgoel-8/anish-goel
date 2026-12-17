@@ -171,7 +171,7 @@ function player(host) {
     <div class="lwd-meta">
       <img class="lwd-cover" alt="" />
       <b class="lwd-title"></b><span class="lwd-artist"></span>
-      <div class="lwd-seek" role="slider" aria-label="Position in the song" tabindex="-1"><i></i></div>
+      <div class="lwd-seek" role="slider" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="-1"><i></i></div>
       <div class="lwd-times"><span class="n">0:00</span><span class="r">0:00</span></div>
       <div class="lwd-ctl">
         <button type="button" class="bk" aria-label="Back 10 seconds"><svg viewBox="0 0 16 16"><path d="M8 3V1L4 4l4 3V5a4 4 0 1 1-4 4H2a6 6 0 1 0 6-6z"/></svg></button>
@@ -218,7 +218,7 @@ function player(host) {
     status.textContent = ''; render(true);
   }
   function render(force) {
-    bar.style.width = (Math.min(1, t / dur) * 100).toFixed(2) + '%';
+    bar.style.width = (Math.min(1, t / dur) * 100).toFixed(2) + '%'; bar.parentNode.setAttribute('aria-valuenow', Math.round(Math.min(1, t / dur) * 100));
     tN.textContent = fmt(t); tR.textContent = '-' + fmt(dur - t);
     if (!lines.length) return;
     let i = -1; for (let k = 0; k < lines.length; k++) { if (lines[k].t <= t + 100) i = k; else break; }

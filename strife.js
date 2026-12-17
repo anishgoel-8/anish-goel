@@ -90,13 +90,13 @@ const css = `
 .sx-pc .fl { font-style: italic; font-size: 15px; }
 .sx-pc .fx { font-size: 15px; margin-top: 10px; padding-top: 10px; border-top: 1.5px solid #d7a548; }
 .sx-side { display: grid; gap: 16px; align-content: start; }
-.sx-side h4 { margin: 0; font-size: clamp(22px, 2vw, 30px); font-weight: 800; font-stretch: 85%; letter-spacing: -.02em; line-height: 1.1; }
+.sx-side h3 { margin: 0; font-size: clamp(22px, 2vw, 30px); font-weight: 800; font-stretch: 85%; letter-spacing: -.02em; line-height: 1.1; }
 .sx-side p { margin: 0; color: var(--soft); line-height: 1.5; }
 .sx-opts { display: flex; flex-wrap: wrap; gap: 10px; }
 .sx-log { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--soft); }
 .sx-log li::before { content: "◆ "; color: var(--gold); font-size: 10px; }
 .sx-end { text-align: center; padding: 30px 0 10px; }
-.sx-end h4 { font-size: clamp(30px, 4vw, 56px); }
+.sx-end h3 { font-size: clamp(30px, 4vw, 56px); }
 
 @media (max-width: 860px) {
   .sx-board, .sx-table { grid-template-columns: 1fr; }
@@ -256,16 +256,16 @@ function reign(el) {
     if (s.over) {
       root.innerHTML = `${hud()}<div class="sx-tokens">${['g', 'p', 'd'].map(tokHTML).join('')}</div>
         <div class="sx-end sx-side"><small style="font:700 12px/1 Silkscreen,monospace;color:var(--gold)">${s.over === 'win' ? 'EIGHT TURNS SURVIVED' : 'YOUR KINGDOM COLLAPSED'}</small>
-        <h4>${s.over === 'win' ? 'You still wear the crown.' : 'The crown falls.'}</h4>
+        <h3>${s.over === 'win' ? 'You still wear the crown.' : 'The crown falls.'}</h3>
         <p style="max-width:52ch;margin:0 auto">${s.over === 'win' ? 'Every turn you traded one token for another and hoped the deck was kind. That tension is the whole design.' : esc(s.why) + ' In the full game, a rival now rolls to claim your land.'}</p>
         <div class="sx-opts" style="justify-content:center;margin-top:8px"><button type="button" class="sx-btn sx-again">Rule again</button></div></div>`;
       root.querySelector('.sx-again').addEventListener('click', start);
       return;
     }
-    if (s.phase === 'income') side = `<h4>Turn ${s.turn}. Collect your income.</h4><p>Pick one. Taxes fill the treasury, but your people won't thank you.</p>
+    if (s.phase === 'income') side = `<h3>Turn ${s.turn}. Collect your income.</h3><p>Pick one. Taxes fill the treasury, but your people won't thank you.</p>
       <div class="sx-opts"><button type="button" class="sx-btn" data-inc="g">+1 Gold</button><button type="button" class="sx-btn" data-inc="p">+1 Population</button><button type="button" class="sx-btn" data-inc="d">+1 Defence</button><button type="button" class="sx-btn ghost" data-inc="tax">Raise taxes: +2 Gold, −1 Population</button></div>`;
-    else if (s.phase === 'choose') side = `<h4>${esc(s.card.c[0])}</h4><p>A situation. Choose your path.</p><div class="sx-opts">${s.card.c[3].map((o, i) => `<button type="button" class="sx-btn" data-opt="${i}">${esc(o[0])}</button>`).join('')}</div>`;
-    else if (s.phase === 'next') side = `<h4>${esc(s.card.c[0])}</h4><p>${s.card.k === 'EVENT' ? 'An event. It hits the moment you draw it.' : s.card.k === 'RIVAL ACTION' ? 'A rival played a card against you.' : 'Done.'}</p><div class="sx-opts"><button type="button" class="sx-btn sx-end-turn">End turn</button></div>`;
+    else if (s.phase === 'choose') side = `<h3>${esc(s.card.c[0])}</h3><p>A situation. Choose your path.</p><div class="sx-opts">${s.card.c[3].map((o, i) => `<button type="button" class="sx-btn" data-opt="${i}">${esc(o[0])}</button>`).join('')}</div>`;
+    else if (s.phase === 'next') side = `<h3>${esc(s.card.c[0])}</h3><p>${s.card.k === 'EVENT' ? 'An event. It hits the moment you draw it.' : s.card.k === 'RIVAL ACTION' ? 'A rival played a card against you.' : 'Done.'}</p><div class="sx-opts"><button type="button" class="sx-btn sx-end-turn">End turn</button></div>`;
     side += s.log.length ? `<ul class="sx-log">${s.log.slice(-3).reverse().map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '';
     root.innerHTML = `${hud()}<div class="sx-tokens">${['g', 'p', 'd'].map(tokHTML).join('')}</div>
       <div class="sx-table">${s.card ? cardHTML(s.card.c, s.card.k, enter) : backHTML()}<div class="sx-side">${side}</div></div>`;

@@ -32,8 +32,8 @@
   const zb = (x, alt = '') => `<button type="button" data-zoom="${src(x)}" aria-label="Open the picture larger">${img(x, alt)}</button>`;
   const people = ps => `<ul class="people">${ps.map(([a, b, url]) => {
     const me = a === 'Anish Goel', ini = a.split(/\s+/).map(w => w[0]).slice(0, 2).join('');
-    const inner = `<span class="av" aria-hidden="true">${esc(ini)}</span><b>${esc(a)}</b>${b ? `<span class="role">${esc(b)}</span>` : ''}${url ? '<span class="in"><i>in</i>LinkedIn</span>' : me ? '<span class="role">That\'s me</span>' : ''}`;
-    return `<li${me ? ' class="me"' : ''}>${url ? `<a class="card" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(a)}${b ? ', ' + esc(b) : ''}, on LinkedIn">${inner}</a>` : `<div class="card">${inner}</div>`}</li>`;
+    const inner = `<span class="av" aria-hidden="true">${esc(ini)}</span><b>${esc(a)}</b>${b ? `<span class="role">${esc(b)}</span>` : ''}${url ? '<span class="in"><i aria-hidden="true">in</i>LinkedIn</span>' : me ? '<span class="role">That\'s me</span>' : ''}`;
+    return `<li${me ? ' class="me"' : ''}>${url ? `<a class="card" href="${esc(url)}" target="_blank" rel="noopener" >${inner}<span class="sr"> (opens in a new tab)</span></a>` : `<div class="card">${inner}</div>`}</li>`;
   }).join('')}</ul>`;
   const credits = (g.after || []).filter(s => s.people || s.tools);
   const more = [...(c.more || [])];
@@ -161,11 +161,11 @@
   }
 
   // phones: the same section bar as the home page, always under your thumb
-  { const I2 = { table: '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>', ux: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/>',
+  { const I2 = { resume: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>', table: '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>', ux: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/>',
       games: '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>', about: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>', studio: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17"/><path d="M6.5 7h.01M9 7h.01"/><path d="M8 13h5M8 16h8"/>', contact: '<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>' };
-    const tabs = [['table', 'Home', 'index.html'], ['ux', 'UX', 'index.html#ux'], ['games', 'Games', 'index.html#games'], ['studio', 'Studio', 'portfolios.html'], ['contact', 'Contact', 'index.html#contact']];
+    const tabs = [['table', 'Home', 'index.html'], ['ux', 'UX', 'index.html#ux'], ['games', 'Games', 'index.html#games'], ['studio', 'Studio', 'portfolios.html'], ['contact', 'Contact', 'index.html#contact'], ['resume', 'Résumé', 'resume/Anish_Goel_Resume.pdf?v=2']];
     const bar = document.createElement('nav'); bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Sections');
-    bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-t="${k}"${k === (isUX ? 'ux' : isX ? '' : 'games') ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I2[k]}</svg><span>${l}</span></a>`).join('');
+    bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-t="${k}"${k === 'resume' ? ' class="tres" target="_blank" rel="noopener"' : ''}${k === (isUX ? 'ux' : isX ? '' : 'games') ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I2[k]}</svg><span>${l}</span>${k === 'resume' ? '<span class="sr"> (PDF, opens in a new tab)</span>' : ''}</a>`).join('');
     document.body.appendChild(bar); }
 
   // interactive pieces (strife.js, cogniva.js, lw-page.js)

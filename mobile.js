@@ -21,6 +21,7 @@
     ['games', 'Games', 'index.html#games'],
     ['studio', 'Studio', 'portfolios.html'],
     ['contact', 'Contact', 'contact.html'],
+    ['resume', 'Résumé', 'resume/Anish_Goel_Resume.pdf?v=2'],
   ];
   // Reuse a page's existing section bar (home and case pages already render one).
   // Creating another nav here caused duplicate, overlapping bars on those pages.
@@ -29,7 +30,7 @@
   const ownsBar = !existingBar;
   if (ownsBar) {
     bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Sections');
-    bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${k === 'portfolios' ? I.ux : I[k]}</svg><span>${l}</span></a>`).join('');
+    bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-k="${k}"${k === 'resume' ? ' class="tres" target="_blank" rel="noopener"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${k === 'portfolios' ? I.ux : I[k]}</svg><span>${l}</span>${k === 'resume' ? '<span class="sr"> (PDF, opens in a new tab)</span>' : ''}</a>`).join('');
     document.body.appendChild(bar);
   }
   // ── the phone landing: the name, big, and the work as a deck of cards you swipe through ──

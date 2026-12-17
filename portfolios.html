@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="canonical" href="https://anish-goel.vercel.app/portfolios.html">
 <meta name="description" content="Anish Goel designs and builds portfolio sites one person at a time, starting from the work they make. A real client, and four openings he could build." />
 <meta property="og:title" content="Portfolios, built by Anish Goel" />
 <meta property="og:description" content="One person at a time, starting from the work they make." />
@@ -347,7 +348,7 @@
 <link rel="stylesheet" href="mobile.css?v=3" />
 <link rel="stylesheet" href="paper-theme.css?v=3" />
 <link rel="stylesheet" href="brand-theme.css?v=6" />
-<link rel="stylesheet" href="navbar.css?v=5" />
+<link rel="stylesheet" href="navbar.css?v=6" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -663,7 +664,7 @@ if (document.getElementById('driveCv')) {   // only where this piece is on the p
     ['Sketchbook', 'Draft Hills. 16 pieces.', 419, 490], ['Environment Design', 'The Vale. 8 pieces.', 615, 514],
     ['Class Work', 'Academy Isle. 7 projects.', 965, 227], ['About Me', 'Hometown. His bio and skills.', 85, 277], ['Contact', 'Lighthouse Point. Say hello.', 920, 580],
   ];
-  const map = new Image(); map.src = 'images/clients/ishan-island.png';
+  const map = new Image(); map.src = 'images/clients/ishan-island.webp';
   const probe = document.createElement('canvas'); probe.width = MW; probe.height = MH; const pc = probe.getContext('2d', { willReadFrequently: true });
   let land = null;
   map.onload = () => { pc.drawImage(map, 0, 0); land = pc.getImageData(0, 0, MW, MH).data; draw(); };
@@ -1118,7 +1119,7 @@ if (document.getElementById('form')) {   // only where this piece is on the page
 })();
 </script>
 <script src="cut.js?v=8"></script>
-<script src="mobile.js?v=5"></script>
+<script src="mobile.js?v=6"></script>
 <script src="portfolios-phone.js?v=4"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>
 <script type="module">
