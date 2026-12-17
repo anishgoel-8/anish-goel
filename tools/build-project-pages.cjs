@@ -6,7 +6,7 @@
        node tools/build-project-pages.cjs
 */
 const fs = require('fs'), path = require('path');
-const SITE = 'https://anishg-portfolio.vercel.app/';
+const SITE = 'https://anish-goel.vercel.app/';
 const ROOT = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const { WORK } = new Function(read('work.js') + '; return { WORK };')();
