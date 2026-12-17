@@ -64,3 +64,6 @@ html.cutin::after{content:"";position:fixed;inset:0;z-index:600;background:#1213
 
 /* the pill already has Résumé, so the old header button would be a second one */
 header.nav .bar > a.btn[href*="Resume.pdf"]{display:none!important}
+
+/* the pill is the nav on every screen size, so the old text links never show */
+.nav ul{display:none!important}
