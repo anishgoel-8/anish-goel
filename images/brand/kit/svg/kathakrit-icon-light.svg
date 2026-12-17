@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200" fill="none">
+  <title>Kathakrit Icon (Light)</title>
+  <rect width="200" height="200" fill="#FFFFFF" />
+  <g transform="translate(106 100) scale(0.65) translate(-100 -100)">
+    <path fill="#E55A24" d="M 28.97 21.37 Q 117.84 46.35 175.69 95.80 L 95.83 95.80 A 13.5 13.5 0 1 0 95.83 104.20 L 175.69 104.20 Q 117.84 153.65 28.97 178.63 Q 24.03 180.02 24.96 175.04 Q 39.04 100.00 24.96 24.96 Q 24.03 19.98 28.97 21.37 Z" />
+  </g>
+</svg>

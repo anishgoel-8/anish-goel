@@ -7,7 +7,7 @@
   const src = s => I + (s.includes('%') ? s : encodeURI(s));
   const UX = ['myon', 'cogniva', 'dishcover', 'heard', 'lyricwave'];
   const GAMES = ['hooker', 'demortuis', 'strife', 'marlowe'];
-  const ACC = { hooker: '#e8562a', demortuis: '#3df2ff', strife: '#ffd34d', marlowe: '#39ffb6' };
+  const ACC = { hooker: '#e55a24', demortuis: '#3df2ff', strife: '#ffd34d', marlowe: '#39ffb6' };
   const id = window.PROJECT_ID || new URLSearchParams(location.search).get('p');
   const p = WORK.find(w => w.id === id), main = $('#main');
   if (!p) { main.innerHTML = '<p style="padding:40px">That project isn\'t here. <a href="index.html">Back to the table</a></p>'; return; }
@@ -15,7 +15,7 @@
   const EXTRAS = ['ecgc', 'forsyth', 'buko'];
   const isUX = p.type === 'ux', isX = EXTRAS.includes(p.id), world = isUX ? 'figma' : isX ? 'paper' : 'arcade';
   const root = document.documentElement; root.dataset.world = world;
-  if (!isUX && !isX) root.style.setProperty('--acc', ACC[p.id] || '#e8562a');
+  if (!isUX && !isX) root.style.setProperty('--acc', ACC[p.id] || '#e55a24');
   const g = PAGES[p.id] || {}, c = (typeof CASES !== 'undefined' && CASES[p.id]) || {};
   const list = isUX ? UX : isX ? EXTRAS : GAMES, home = isUX ? 'index.html#ux' : isX ? 'index.html#extras' : 'index.html#games';
   const next = WORK.find(w => w.id === list[(list.indexOf(p.id) + 1) % list.length]) || p;
@@ -132,7 +132,7 @@
       </div>`;
   } else {
     // ---------------- the arcade cabinet ----------------
-    const full = r && r.full, nAcc = ACC[next.id] || '#e8562a';
+    const full = r && r.full, nAcc = ACC[next.id] || '#e55a24';
     const lvls = beats.map((b, k) => { const x = beatInner(b, k, 'ar-row');
       return `<section class="ar-beat ${x.cls}" id="lv${k + 1}" style="--pr:${Math.round((k + 1) / beats.length * 100)}%"><p class="lv"><b>LEVEL ${k + 1}</b>${esc(b.tag || '')}<i></i>${k + 1}/${beats.length}</p>${x.html}</section>`; }).join('');
     const nc = CASES[next.id] || {}, nr = nc.reel || {}, nImg = nr.poster ? src(nr.poster) : nr.img ? src(nr.img) : next.cover;

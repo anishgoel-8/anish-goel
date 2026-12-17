@@ -18,6 +18,16 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(BG);
   scene.fog = new THREE.Fog(BG, 22, 60);
+  // the canvas behind the file: Figma's dot grid, a vignette and two low warm glows in the brand colours (vermilion, marigold)
+  function paintBg(w, h) {
+    const c = document.createElement('canvas'), W = c.width = Math.max(2, Math.round(w / 2)), H = c.height = Math.max(2, Math.round(h / 2)), x = c.getContext('2d'), M = Math.max(W, H);
+    x.fillStyle = '#1d1d1f'; x.fillRect(0, 0, W, H);
+    const glow = (cx, cy, r, col) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+    glow(W * .06, H * 1.04, M * .62, 'rgba(229,90,36,.26)'); glow(W * .96, -H * .06, M * .55, 'rgba(243,168,59,.16)');
+    const v = x.createRadialGradient(W / 2, H / 2, M * .25, W / 2, H / 2, M * .78); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.36)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+    x.fillStyle = 'rgba(255,255,255,.055)'; for (let yy = 5; yy < H; yy += 11) for (let xx = 5; xx < W; xx += 11) x.fillRect(xx, yy, 1, 1);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
   const camera = new THREE.PerspectiveCamera(42, 1, .1, 120); scene.add(camera);
   scene.add(new THREE.AmbientLight(0xffffff, 1.05));
   const key = new THREE.DirectionalLight(0xffffff, 1.5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 8;
@@ -264,7 +274,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const target = new THREE.Vector3(), goalTarget = new THREE.Vector3();
   let theta = .35, phi = 1.25, radius = 30, goalRadius = 30, vTheta = 0, vPhi = 0, idle = 0, focused = null;
   const R_MIN = 4, R_MAX = 34, R_MAX_T = 70;
-  function size() { const r = { width: canvas.clientWidth, height: canvas.clientHeight }; if (!r.width) return; /* clientWidth ignores CSS transforms, so the opening zoom can't leave it low-res */ renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.fov = camera.aspect < .9 ? 58 : 42; camera.updateProjectionMatrix(); }
+  function size() { const r = { width: canvas.clientWidth, height: canvas.clientHeight }; if (!r.width) return; /* clientWidth ignores CSS transforms, so the opening zoom can't leave it low-res */ renderer.setSize(r.width, r.height, false); if (scene.background && scene.background.isTexture) scene.background.dispose(); scene.background = paintBg(r.width, r.height); camera.aspect = r.width / r.height; camera.fov = camera.aspect < .9 ? 58 : 42; camera.updateProjectionMatrix(); }
   size(); addEventListener('resize', () => { size(); if (tidy && !focused) setTidy(true); });
   { let lw = 0; new ResizeObserver(() => { const w = canvas.clientWidth; if (w && w !== lw) { const first = !lw; lw = w; size(); if (tidy && !focused) { setTidy(true); if (first) { radius = goalRadius; target.copy(goalTarget); } } } }).observe(canvas); }
   function fitRadius(p) { const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max((p.w / 2) / (tan * camera.aspect), (p.h / 2) / tan) * 1.15 + .6; }

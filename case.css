@@ -58,8 +58,8 @@ html[data-world=figma]{--acc:#f3a83b;background:#1e1e1e}
 .fg-file b{color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .fg-file i{font-style:normal;color:#5a5a5a}
 .fg-r{display:flex;align-items:center;gap:8px}
-.fg-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--ui);color:#111216;background:#f24e1e;box-shadow:0 0 0 2px #2c2c2c}
-.fg-share{min-height:34px;padding:0 14px;border-radius:7px;background:#f3a83b;color:#111216;font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.fg-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--ui);color:#121316;background:#f24e1e;box-shadow:0 0 0 2px #2c2c2c}
+.fg-share{min-height:34px;padding:0 14px;border-radius:7px;background:#f3a83b;color:#121316;font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
 .fg-share:hover{background:#0b87e0}
 .fg-shell{display:grid;grid-template-columns:240px minmax(0,1fr) 260px;min-height:calc(100svh - 52px)}
 .fg-panel{position:sticky;top:52px;align-self:start;height:calc(100svh - 52px);overflow:auto;background:#2c2c2c;font-size:13px;color:#cfcfcf;scrollbar-width:thin}
@@ -101,8 +101,8 @@ html[data-world=figma]{--acc:#f3a83b;background:#1e1e1e}
 .fg-hook{font:600 clamp(20px,2vw,26px)/1.3 var(--ui);color:#fff;margin:0 0 10px;text-wrap:balance}
 .fg-sub{color:#b9b9b9;margin:0 0 20px;max-width:46ch}
 .fg-hero .cs-reel{border-radius:6px;aspect-ratio:4/3;background:var(--rb,#141414)}
-.fg-hero .cta .btn{background:#383838;color:#fff}.fg-hero .cta .btn:first-child{background:#f3a83b;color:#111216}
-.fg-hero .cta .btn:hover{background:#4a4a4a}.fg-hero .cta .btn:first-child:hover{background:#ffc46e;color:#111216}
+.fg-hero .cta .btn{background:#383838;color:#fff}.fg-hero .cta .btn:first-child{background:#f3a83b;color:#121316}
+.fg-hero .cta .btn:hover{background:#4a4a4a}.fg-hero .cta .btn:first-child:hover{background:#ffc46e;color:#121316}
 .fg-award{margin-bottom:16px}
 .fg-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .fg-note{position:relative;background:#ffd966;color:#1e1e1e;border-radius:4px;padding:18px 16px 16px;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);transform:rotate(var(--r,-.6deg))}
@@ -137,10 +137,10 @@ html[data-world=figma]{--acc:#f3a83b;background:#1e1e1e}
 .cs-wall{columns:3 220px;column-gap:14px}
 .cs-wall button{display:block;width:100%;margin-bottom:14px;border-radius:6px;overflow:hidden;break-inside:avoid}
 .fg-out p{font:600 clamp(22px,2.2vw,30px)/1.35 var(--ui);color:#fff;margin:0 0 20px;max-width:26ch}
-.fg-out .cta .btn{background:#f3a83b;color:#111216}.fg-out .cta .btn+.btn{background:#383838}
+.fg-out .cta .btn{background:#f3a83b;color:#121316}.fg-out .cta .btn+.btn{background:#383838}
 .people{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .people .card{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px;border-radius:8px;background:#383838;text-decoration:none;min-height:56px}
-.people .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#a259ff;color:#111216;font-weight:700;font-size:12px}
+.people .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#a259ff;color:#121316;font-weight:700;font-size:12px}
 .people .me .av{background:#f24e1e}
 .people .role,.people .in{width:100%;padding-left:42px;margin-top:-4px;color:#bdbdbd;font-size:12px}
 .people .in i{font-style:normal;font-weight:700;color:#f3a83b;margin-right:4px}
@@ -166,7 +166,7 @@ html[data-world=figma]{--acc:#f3a83b;background:#1e1e1e}
   .fg-chips{display:none!important;position:sticky;top:52px;z-index:20;gap:6px;overflow-x:auto;padding:8px 12px;background:rgba(44,44,44,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #3a3a3a;scrollbar-width:none}
   .fg-chips::-webkit-scrollbar{display:none}
   .fg-chips a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:#383838;color:#cfcfcf;font-size:13px;text-decoration:none}
-  .fg-chips a.on{background:#f3a83b;color:#111216}
+  .fg-chips a.on{background:#f3a83b;color:#121316}
   .fg-canvas{padding:22px 12px 60px}
   .fg-frame{margin-bottom:40px;scroll-margin-top:64px}
   .fg-hero,.fg-beat,.fg-next{grid-template-columns:1fr}.fg-beat.flip .t{order:0}
@@ -180,7 +180,7 @@ html[data-world=figma]{--acc:#f3a83b;background:#1e1e1e}
 /* =========================================================================
    ARCADE: you're at the cabinet. Marquee, CRT screen, a HUD, levels.
    ========================================================================= */
-html[data-world=arcade]{--acc:#e8562a;--bg:#0b0c1a;background:var(--bg)}
+html[data-world=arcade]{--acc:#e55a24;--bg:#0b0c1a;background:var(--bg)}
 [data-world=arcade] body{background:var(--bg);color:#e7e6f5}
 [data-world=arcade] body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px)}
 .ar-top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;height:56px;padding:0 var(--gut);background:rgba(11,12,26,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);font:400 13px var(--px);letter-spacing:.04em}
@@ -298,7 +298,7 @@ html[data-world=arcade]{--acc:#e8562a;--bg:#0b0c1a;background:var(--bg)}
 /* =========================================================================
    PAPER: the extras sit on the same desk as the home page.
    ========================================================================= */
-html[data-world=paper]{--acc:#ff7a59;--ink:#ece6d8;--soft:#b8b2a6;--line:rgba(255,255,255,.1);--raise:#1b1c22;background:#111216}
+html[data-world=paper]{--acc:#ff7a59;--ink:#ece6d8;--soft:#b8b2a6;--line:rgba(255,255,255,.1);--raise:#1b1c22;background:#121316}
 [data-world=paper] body{color:#ece6d8}
 .pp-top{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;padding:0 var(--gut);background:rgba(17,18,22,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06);font-weight:500;font-size:15px}
 .pp-top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
@@ -312,11 +312,11 @@ html[data-world=paper]{--acc:#ff7a59;--ink:#ece6d8;--soft:#b8b2a6;--line:rgba(25
 .pp-hook{font:700 clamp(20px,2vw,26px)/1.3 var(--ui);margin:0 0 8px;text-wrap:balance}
 .pp-sub{color:#b8b2a6;max-width:50ch;margin-bottom:20px}
 [data-world=paper] .cta .btn{background:transparent;color:#ece6d8;box-shadow:inset 0 0 0 1.5px #ece6d8;border-radius:12px 9px 11px 8px}
-[data-world=paper] .cta .btn:first-child{background:#ece6d8;color:#111216}
+[data-world=paper] .cta .btn:first-child{background:#ece6d8;color:#121316}
 .pp-photo{position:relative;background:#fbf8f1;padding:14px 14px 18px;box-shadow:0 18px 34px -18px rgba(0,0,0,.7);transform:rotate(1.5deg)}
 .pp-photo .cs-reel{aspect-ratio:4/3;background:#e9e3d4}
 .tape{position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(236,226,190,.7);transform:rotate(-3deg);z-index:3}
-[data-world=paper] .playb span{background:#ece6d8;color:#111216}
+[data-world=paper] .playb span{background:#ece6d8;color:#121316}
 .pp-body{max-width:1240px;margin:0 auto;padding:0 var(--gut) 60px}
 .pp-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;background:#1b1c22;padding:24px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);background-image:repeating-linear-gradient(transparent 0 31px,rgba(255,255,255,.04) 31px 32px)}
 .pp-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -340,7 +340,7 @@ html[data-world=paper]{--acc:#ff7a59;--ink:#ece6d8;--soft:#b8b2a6;--line:rgba(25
 [data-world=paper] .cs-nums div,[data-world=paper] .cs-cards>div,[data-world=paper] .cs-pairs figure,[data-world=paper] .people .card,[data-world=paper] .cs-tools li{background:#1b1c22;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 [data-world=paper] .cs-nums b,[data-world=paper] .cs-cards b{color:#fff}
 [data-world=paper] .cs-nums span,[data-world=paper] .cs-cards span,[data-world=paper] .cs-pairs figcaption{color:#b8b2a6}
-[data-world=paper] .people .av{background:#ece6d8;color:#111216}[data-world=paper] .people .me .av{background:#ff7a59}
+[data-world=paper] .people .av{background:#ece6d8;color:#121316}[data-world=paper] .people .me .av{background:#ff7a59}
 [data-world=paper] .people .role,[data-world=paper] .people .in{color:#8e8a9c}[data-world=paper] .people .in i{color:#fff}
 [data-world=paper] .cs-wall button{background:#fbf8f1;padding:8px;box-shadow:0 12px 22px -16px rgba(0,0,0,.65)}
 .pp-out p{font:600 clamp(22px,2.2vw,30px)/1.35 var(--ui);max-width:30ch;margin:0 0 18px}

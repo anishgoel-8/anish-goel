@@ -2,14 +2,14 @@
    Taken from the lockups: Fraunces semibold for names and headings, Plus Jakarta Sans bold
    for labels in marigold, cream on near-black, pen-tool anchor squares as the accent.
    Everything is scoped under .kb, so the client sites and sample openings are untouched. */
-.kb{--bg:#111216;--ink:#ece6d8;--soft:#a39d91;--line:rgba(236,230,216,.12);--lamp:#f3a83b;--tide:#f3a83b;--kb-orange:#e8562a;--kb-card:#17181d;--kb-ui:"Jakarta","Plus Jakarta Sans",system-ui,sans-serif}
-html.kb{background:#111216!important}
-html.kb #abyss{background-color:#111216!important;background-image:radial-gradient(70% 50% at 100% 0%,rgba(232,86,42,.07),transparent 70%),radial-gradient(60% 45% at 0% 100%,rgba(243,168,59,.05),transparent 70%),radial-gradient(rgba(236,230,216,.06) 1px,transparent 1.4px)!important;background-size:auto,auto,16px 16px!important}
-.kb ::selection{background:#f3a83b;color:#111216}
+.kb{--bg:#121316;--ink:#ece6d8;--soft:#a39d91;--line:rgba(236,230,216,.12);--lamp:#f3a83b;--tide:#f3a83b;--kb-orange:#e55a24;--kb-card:#17181d;--kb-ui:"Jakarta","Plus Jakarta Sans",system-ui,sans-serif}
+html.kb{background:#121316!important}
+html.kb #abyss{background-color:#121316!important;background-image:radial-gradient(70% 50% at 100% 0%,rgba(232,86,42,.07),transparent 70%),radial-gradient(60% 45% at 0% 100%,rgba(243,168,59,.05),transparent 70%),radial-gradient(rgba(236,230,216,.06) 1px,transparent 1.4px)!important;background-size:auto,auto,16px 16px!important}
+.kb ::selection{background:#f3a83b;color:#121316}
 
 /* type */
 .kb h1:not(.alike){font-family:"Fraunces",Georgia,serif!important;font-weight:600!important;letter-spacing:-.025em!important;line-height:.98!important;font-size:clamp(56px,7vw,112px)!important;font-variation-settings:"opsz" 144}
-.kb h1:not(.alike)::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.06em;background:#e8562a;vertical-align:baseline}
+.kb h1:not(.alike)::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.06em;background:#e55a24;vertical-align:baseline}
 .kb .fh,.kb .howgo h2,.kb .say,.kb .done h2,.kb .ask h2,.ask.kb h2{font-family:"Fraunces",Georgia,serif!important;font-weight:600!important;letter-spacing:-.02em!important;font-stretch:normal!important}
 .kb .done h2{color:#f3a83b}
 .kb .card b,.kb .paths b,.kb .steps4 b,.kb .tier .amt b{font-family:"Fraunces",Georgia,serif!important;font-weight:600!important;font-stretch:normal!important;letter-spacing:-.015em!important}
@@ -30,8 +30,8 @@ html.kb #abyss{background-color:#111216!important;background-image:radial-gradie
 
 /* buttons: marigold first, orange on hover, dark text on both so it stays readable */
 .kb .btn{font-weight:700}
-.kb .btn.solid{background:#f3a83b!important;color:#111216!important;box-shadow:none!important}
-.kb .btn.solid:hover{background:#e8562a!important;color:#111216!important}
+.kb .btn.solid{background:#f3a83b!important;color:#121316!important;box-shadow:none!important}
+.kb .btn.solid:hover{background:#e55a24!important;color:#121316!important}
 .kb .btn:not(.solid):hover{box-shadow:inset 0 0 0 1.5px #f3a83b!important}
 .kb .direct .btn:hover span{color:var(--ink)}
 
@@ -39,7 +39,7 @@ html.kb #abyss{background-color:#111216!important;background-image:radial-gradie
 .kb .paths label,.kb .chips label{position:relative}
 .kb .paths input:checked+label,.kb .chips input:checked+label{background:rgba(243,168,59,.12)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px #f3a83b!important}
 .kb .paths input:checked+label span{color:var(--soft)!important}
-.kb .paths input:checked+label::before,.kb .paths input:checked+label::after{content:"";position:absolute;width:8px;height:8px;background:#111216;box-shadow:inset 0 0 0 2px #f3a83b}
+.kb .paths input:checked+label::before,.kb .paths input:checked+label::after{content:"";position:absolute;width:8px;height:8px;background:#121316;box-shadow:inset 0 0 0 2px #f3a83b}
 .kb .paths input:checked+label::before{left:-3px;top:-3px}
 .kb .paths input:checked+label::after{right:-3px;bottom:-3px}
 .kb .paths label:hover,.kb .chips label:hover{box-shadow:inset 0 0 0 1.5px rgba(243,168,59,.55)!important}
@@ -52,8 +52,8 @@ html.kb #abyss{background-color:#111216!important;background-image:radial-gradie
 .kb .ask,.ask.kb{background:var(--kb-card)!important;box-shadow:inset 0 0 0 1px var(--line),0 40px 90px -40px rgba(0,0,0,.8)!important}
 .kb .ask h2,.ask.kb h2{font-weight:600!important;line-height:.98!important}
 .kb .ask .note,.ask.kb .note{color:var(--soft)!important}
-.kb .send .btn{background:#f3a83b!important;color:#111216!important;box-shadow:none!important}
-.kb .send .btn:hover{background:#e8562a!important}
+.kb .send .btn{background:#f3a83b!important;color:#121316!important;box-shadow:none!important}
+.kb .send .btn:hover{background:#e55a24!important}
 @media (max-width:860px){.kb .top{grid-template-columns:1fr!important;gap:16px!important}.kb .top .lede{max-width:none}}
 /* the top bar is always dark on these pages, so its text is always light */
 .nav,.nav .me-link,.nav .btn{color:#ece6d8!important}

@@ -35,19 +35,19 @@ html.gaming nav.tabbar{display:none}
 
 /* the signature: the nib, the brand name and what it means */
 .ksig{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 "Jakarta","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.01em;color:#ece6d8;white-space:nowrap}
-.ksig svg{width:16px;height:16px;fill:#e8562a;flex:none}
+.ksig svg{width:16px;height:16px;fill:#e55a24;flex:none}
 .ksig b{font-weight:700}.ksig i{font-style:normal;font-weight:500;color:#8e8a80}.ksig i::before{content:"· "}
 .kb-kick{margin:0 0 14px;grid-column:1/-1}
 /* the nib is the pointer on a computer; links and buttons keep the usual hand */
-@media (hover:hover) and (pointer:fine){html{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='30 30 180 180'><g transform='rotate(-135 120 120)'><path d='M46 40.18Q133.62 54.74 194.2 120Q133.62 185.26 46 199.3Q61.6 120 46 40.18ZM116.27 116.62H186.92A3.38 3.38 0 0 1 186.92 123.38H116.27A13 13 0 1 1 116.27 116.62Z' fill='%23e8562a' fill-rule='evenodd' stroke='%23111216' stroke-width='7' stroke-linejoin='round'/></g></svg>") 6 6,auto}}
+@media (hover:hover) and (pointer:fine){html{cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='10 10 180 180'><g transform='rotate(-135 100 100)'><path d='M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z' fill='%23e55a24' fill-rule='evenodd' stroke='%23121316' stroke-width='7' stroke-linejoin='round'/></g></svg>") 6 6,auto}}
 /* a project's own buttons, floating once the first screen has scrolled away */
 .fcta{position:fixed;z-index:390;right:18px;bottom:18px;display:flex;gap:6px;padding:5px;border-radius:16px;background:rgba(24,23,34,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
   box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
 .fcta.on{opacity:1;transform:none;pointer-events:auto}
 .fcta-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:12px;font:700 13px/1 "Jakarta","Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;color:#ece6d8;white-space:nowrap;transition:background .2s,transform .15s}
 .fcta-b:hover{background:rgba(255,255,255,.1)}.fcta-b:active{transform:scale(.96)}
-.fcta-b.first{background:#f3a83b;color:#111216}.fcta-b.first:hover{background:#e8562a}
-html[data-world=arcade] .fcta-b.first{background:#e8562a;color:#14001a}html[data-world=arcade] .fcta-b.first:hover{background:#ff7a4d}
+.fcta-b.first{background:#f3a83b;color:#121316}.fcta-b.first:hover{background:#e55a24}
+html[data-world=arcade] .fcta-b.first{background:#e55a24;color:#14001a}html[data-world=arcade] .fcta-b.first:hover{background:#ff7a4d}
 /* buttons that leave the site say so */
 .cta a[target=_blank]::after,.fcta-b[target=_blank]::after{content:"\2197";font-size:.9em;opacity:.7;margin-left:2px}
 @media (max-width:820px){
@@ -60,7 +60,7 @@ html[data-world=arcade] .fcta-b.first{background:#e8562a;color:#14001a}html[data
 @media (max-width:820px){.fcta:has(.fcta-b:only-child){left:auto}.fcta:has(.fcta-b:only-child) .fcta-b{flex:none;padding:0 16px}}
 
 /* the transition cover, before the page has drawn */
-html.cutin::after{content:"";position:fixed;inset:0;z-index:600;background:#111216}
+html.cutin::after{content:"";position:fixed;inset:0;z-index:600;background:#121316}
 
 /* the pill already has Résumé, so the old header button would be a second one */
 header.nav .bar > a.btn[href*="Resume.pdf"]{display:none!important}

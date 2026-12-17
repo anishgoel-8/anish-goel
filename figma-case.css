@@ -4,7 +4,7 @@
 :root{--bg:#1e1e1e;--ink:#e6e6e6;--soft:#9a9a9a;--line:#3a3a3a;--raise:#2c2c2c;--lamp:#f3a83b;--tide:#f3a83b;
   --font:"Jakarta",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--hand:"Anish Hand","Comic Sans MS",cursive}
 html{background:#1e1e1e}
-::selection{background:#f3a83b;color:#111216}
+::selection{background:#f3a83b;color:#121316}
 #abyss{background:#1e1e1e!important;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.3px)!important;background-size:18px 18px!important}
 :focus-visible{outline:2px solid #f3a83b}
 /* panels are flat Figma panels, not glass */
@@ -19,7 +19,7 @@ h1,.cs-top h1,.cs-top h1.long{font-family:var(--hand)!important;font-weight:400!
 .award::before{display:none}
 /* buttons: Figma blue */
 .btn{border-radius:8px!important;border-color:#3a3a3a!important}
-.btn.solid{background:#f3a83b!important;color:#111216!important;border-color:#f3a83b!important}
+.btn.solid{background:#f3a83b!important;color:#121316!important;border-color:#f3a83b!important}
 .btn.solid:hover{background:#0b85dc!important}
 /* pictures are frames: nothing gets cropped, and they select on hover */
 .pic img,.cs-reel img,.wall img,.cs-full img,.cover img,.cs-fig img{object-fit:contain!important}

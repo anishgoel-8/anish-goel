@@ -92,7 +92,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   // wainscot and a neon line all round the room at hip height
   [[0, FZ - D + .17, W, 0], [-W / 2 + .17, FZ - D / 2, D, Math.PI / 2], [W / 2 - .17, FZ - D / 2, D, Math.PI / 2]].forEach(([x, z, l, ry], k) => {
     const ws = new THREE.Mesh(new THREE.BoxGeometry(l, 1.1, .04), std(0x0e0b18, { r: .4, m: .3 })); ws.rotation.y = ry; add(ws, x, .55, z);
-    const tube = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, l, 8), neon(k === 1 ? 0x3df2ff : k === 2 ? 0xe8562a : 0x7a5cff, 4)); tube.rotation.z = Math.PI / 2; tube.rotation.y = ry; add(tube, x, 1.12, z);
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, l, 8), neon(k === 1 ? 0x3df2ff : k === 2 ? 0xe55a24 : 0x7a5cff, 4)); tube.rotation.z = Math.PI / 2; tube.rotation.y = ry; add(tube, x, 1.12, z);
   });
   // door frame and sliding glass
   const frameM = std(0x2b2a33, { r: .3, m: .8 });
@@ -116,13 +116,13 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   // the big sign
   const sign = new THREE.Group(); sign.position.set(0, H + .55, FZ + .3); scene.add(sign);
   add(new THREE.Mesh(new THREE.BoxGeometry(10.4, 1.9, .25), std(0x0d0b16, { r: .5, m: .4 })), 0, 0, 0, sign);
-  const signT = txt(HAND, "Anish's Arcade", 1.08, neon(0xe8562a, 6), { depth: .14 }); add(signT, 0, -.38, .14, sign);
-  const signLight = new THREE.PointLight(0xe8562a, 26, 15, 1.5); add(signLight, 0, H + .1, FZ + 2.2);
+  const signT = txt(HAND, "Anish's Arcade", 1.08, neon(0xe55a24, 6), { depth: .14 }); add(signT, 0, -.38, .14, sign);
+  const signLight = new THREE.PointLight(0xe55a24, 26, 15, 1.5); add(signLight, 0, H + .1, FZ + 2.2);
   add(new THREE.Mesh(new THREE.BoxGeometry(W + .4, .05, .05), neon(0x3df2ff, 4)), 0, H + 1.65, FZ + .25);
 
   // ---------- inside: ceiling lights, light shafts, dust ----------
   const shaftM = new THREE.MeshBasicMaterial({ color: 0x9a7cff, transparent: true, opacity: .022, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
-  [[-4.5, -1.5, 0xe8562a], [4.5, -1.5, 0x3df2ff], [-4.5, -8, 0x7a5cff], [4.5, -8, 0x39ffb6], [0, -5, 0xffffff]].forEach(([x, z, c]) => {
+  [[-4.5, -1.5, 0xe55a24], [4.5, -1.5, 0x3df2ff], [-4.5, -8, 0x7a5cff], [4.5, -8, 0x39ffb6], [0, -5, 0xffffff]].forEach(([x, z, c]) => {
     add(new THREE.Mesh(new THREE.BoxGeometry(2.2, .06, .5), neon(c, 1.5)), x, H - .25, z);
     [-1.1, 1.1].forEach(dx => add(new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .25, 4), std(0x333333)), x + dx, H - .12, z));
     add(new THREE.PointLight(c, 18, 10, 1.4), x, H - .6, z);
@@ -135,7 +135,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   // neon signs on the walls
   const coin = txt(HAND, 'insert coin', .75, neon(0xffd34d, 5), { depth: .08 }); add(coin, 2.6, 3.1, FZ - D + .2);
   const hi = txt(HAND, 'high score: you', .38, neon(0x3df2ff, 4), { depth: .05 }); hi.rotation.y = -Math.PI / 2; add(hi, W / 2 - .2, 3.3, -4.5);
-  const play = txt(HAND, 'press start', .38, neon(0xe8562a, 4), { depth: .05 }); play.rotation.y = Math.PI / 2; add(play, -W / 2 + .2, 3.3, -4.5);
+  const play = txt(HAND, 'press start', .38, neon(0xe55a24, 4), { depth: .05 }); play.rotation.y = Math.PI / 2; add(play, -W / 2 + .2, 3.3, -4.5);
   const exitT = txt(UI, 'EXIT', .22, neon(0xff3344, 4), { depth: .03 }); exitT.rotation.y = Math.PI; add(exitT, 0, 3.15, FZ - .25);
   add(new THREE.Mesh(new THREE.BoxGeometry(.7, .34, .06), std(0x0a0a0f)), 0, 3.24, FZ - .2);
   // the doodled photo, framed
@@ -146,7 +146,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
     const cap = txt(HAND, 'player 1', .26, neon(0xffffff, 3), { depth: .03 }); add(cap, -5.4, 1.08, FZ - D + .24); }
 
   // ---------- cabinets ----------
-  const colors = [0xe8562a, 0x3df2ff, 0xffd34d, 0x39ffb6, 0x7a5cff, 0xff7a3d];
+  const colors = [0xe55a24, 0x3df2ff, 0xffd34d, 0x39ffb6, 0x7a5cff, 0xff7a3d];
   // the side silhouette of a classic upright, in (depth, height); front is +depth
   const prof = [[-.42, 0], [.4, 0], [.4, .92], [.6, 1.0], [.6, 1.1], [.28, 1.2], [.16, 1.92], [.3, 1.98], [.3, 2.3], [-.42, 2.3]];
   const sideShape = new THREE.Shape(prof.map(([a, b]) => new THREE.Vector2(a, b)));

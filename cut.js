@@ -5,21 +5,21 @@
    window.pixelCut(fn, { keep }) runs fn once the screen is covered; keep leaves it covered (for leaving). */
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NIB = 'M46 40.18Q133.62 54.74 194.2 120Q133.62 185.26 46 199.3Q61.6 120 46 40.18ZM116.27 116.62H186.92A3.38 3.38 0 0 1 186.92 123.38H116.27A13 13 0 1 1 116.27 116.62Z';
+  const NIB = 'M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z';
   const cv = document.createElement('div'); cv.id = 'cut'; cv.setAttribute('aria-hidden', 'true');
-  cv.innerHTML = `<svg viewBox="30 30 180 180" class="kt">
-    <circle class="kt-r" cx="120" cy="120" r="70"/>
-    <path class="kt-n" fill="#e8562a" d="M46 40.18Q133.62 54.74 194.2 120Q133.62 185.26 46 199.3Q61.6 120 46 40.18Z"/>
-    <path class="kt-s" pathLength="1" d="M116.27 120H190.3"/>
-    <circle class="kt-c" cx="116.27" cy="120" r="13"/>
+  cv.innerHTML = `<svg viewBox="10 10 180 180" class="kt">
+    <circle class="kt-r" cx="100" cy="100" r="70"/>
+    <path class="kt-n" fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8Q180.6 100 175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/>
+    <path class="kt-s" pathLength="1" d="M83 100H184"/>
+    <circle class="kt-c" cx="83" cy="100" r="13.5"/>
   </svg>`;
   const st = document.createElement('style');
-  st.textContent = `#cut{position:fixed;inset:0;z-index:500;pointer-events:none;background:#111216;display:grid;place-items:center;opacity:0;clip-path:inset(0 0 0 0);transition:opacity .22s ease}
+  st.textContent = `#cut{position:fixed;inset:0;z-index:500;pointer-events:none;background:#121316;display:grid;place-items:center;opacity:0;clip-path:inset(0 0 0 0);transition:opacity .22s ease}
   #cut .kt{width:76px;height:76px;overflow:visible}
   #cut .kt-n{transform-box:fill-box;transform-origin:35% 50%;transform:scale(.4) rotate(-20deg);opacity:0}
-  #cut .kt-s{fill:none;stroke:#111216;stroke-width:6.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-  #cut .kt-c{fill:#111216;transform-box:fill-box;transform-origin:center;transform:scale(0)}
-  #cut .kt-r{fill:none;stroke:#e8562a;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+  #cut .kt-s{fill:none;stroke:#121316;stroke-width:8.4;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:1}
+  #cut .kt-c{fill:#121316;transform-box:fill-box;transform-origin:center;transform:scale(0)}
+  #cut .kt-r{fill:none;stroke:#e55a24;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
   /* leaving: the nib pops in, then the pen slit cuts through it */
   #cut.on{opacity:1}
   #cut.on .kt-n{opacity:1;transform:none;transition:opacity .22s,transform .48s cubic-bezier(.22,.72,.24,1)}

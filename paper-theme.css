@@ -3,9 +3,9 @@
 @font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-fe3a28.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:"Jakarta";src:url(fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--font:"Fraunces",Georgia,serif;--hand:"Anish Hand",cursive;--bg:#111216}
-html{background:#111216!important}
-#abyss{background:#111216!important}
+:root{--font:"Fraunces",Georgia,serif;--hand:"Anish Hand",cursive;--bg:#121316}
+html{background:#121316!important}
+#abyss{background:#121316!important}
 h1:not(.alike){font-family:var(--hand)!important;font-weight:400!important;letter-spacing:0!important;line-height:1.02!important;font-size:clamp(56px,7vw,112px)!important}
 @media (max-width:760px){h1:not(.alike){font-size:clamp(48px,14vw,64px)!important}}
 .nav{position:fixed!important;transform:none!important;background:rgba(17,18,22,.85)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)!important}

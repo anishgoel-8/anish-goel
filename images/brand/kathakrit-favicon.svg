@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 30 180 180" width="180" height="180"><path d="M46.00 40.18 Q133.62 54.74 194.20 120.00 Q133.62 185.26 46.00 199.30 Q61.60 120.00 46.00 40.18Z M116.27 116.62 H186.92 A3.38 3.38 0 0 1 186.92 123.38 H116.27 A13.00 13.00 0 1 1 116.27 116.62Z" fill="#e8562a" fill-rule="evenodd"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 200 200" fill="none">
+  <title>Kathakrit Favicon (Micro Optical Variant)</title>
+  <rect width="200" height="200" rx="44" fill="#121316" />
+  <g transform="translate(106 100) scale(0.72) translate(-100 -100)">
+    <path fill="#E55A24" d="M 28.97 21.37 Q 116.78 46.05 175.17 94.60 L 96.00 94.60 A 15.0 15.0 0 1 0 96.00 105.40 L 175.17 105.40 Q 116.78 153.95 28.97 178.63 Q 24.03 180.02 24.96 175.04 Q 39.04 100.00 24.96 24.96 Q 24.03 19.98 28.97 21.37 Z" />
+  </g>
+</svg>
