@@ -4,6 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="canonical" href="https://anish-goel.vercel.app/portfolios.html">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-fbdbf8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-latin-06f2e4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-52a6c2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-2d243d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dela-gothic-one-latin-41f77d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-4a7cdd.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Anish Goel designs and builds portfolio sites one person at a time, starting from the work they make. A real client, and four openings he could build." />
 <meta property="og:title" content="Portfolios, built by Anish Goel" />
 <meta property="og:description" content="One person at a time, starting from the work they make." />
@@ -59,7 +65,7 @@
 
   /* ── opening: every letter is a different hand ── */
   .top { padding-top: 132px; padding-bottom: 72px; }
-  h1.alike { font-size: clamp(64px, 15.5vw, 270px); line-height: .86; letter-spacing: -.02em; font-weight: 400; margin-left: -.04em; white-space: nowrap; user-select: none; }
+  h1.alike { font-size: clamp(64px, 12.9vw, 270px); line-height: .86; letter-spacing: -.02em; font-weight: 400; margin-left: -.04em; white-space: nowrap; user-select: none; }
   h1.alike .w { display: inline-block; white-space: nowrap; }
   h1.alike .c { display: inline-block; transition: color .4s var(--ease); will-change: transform; }
   .top .row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 56px; margin-top: 34px; align-items: start; }
@@ -349,7 +355,7 @@
 <link rel="stylesheet" href="mobile.css?v=3" />
 <link rel="stylesheet" href="paper-theme.css?v=4" />
 <link rel="stylesheet" href="brand-theme.css?v=7" />
-<link rel="stylesheet" href="navbar.css?v=9" />
+<link rel="stylesheet" href="navbar.css?v=10" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -641,8 +647,9 @@ if (document.getElementById('alike')) {   // only where this piece is on the pag
   };
   cs.forEach(dress);
   // keep the line inside the page whatever fonts land
-  const fit = () => { h.style.fontSize = ''; const over = h.scrollWidth / h.clientWidth; if (over > .84) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * .84 / over) + 'px'; };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => fit()); addEventListener('resize', () => fit());
+  // first fit keeps the line's original height as a floor, so the sections below don't jump when the fonts land
+  const fit = (first) => { const h0 = h.offsetHeight; h.style.minHeight = ''; h.style.fontSize = ''; const over = h.scrollWidth / h.clientWidth; if (over > .84) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * .84 / over) + 'px'; if (first === true) h.style.minHeight = h0 + 'px'; };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => fit(true)); addEventListener('resize', () => fit());
   const swap = (c, i) => {
     dress(c, i);
     if (!still) c.animate([{ transform: 'translateY(-.12em) rotate(-6deg) scale(1.08)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,1.6,.5,1)' });
