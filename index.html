@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#121316">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anish-goel.vercel.app/">
-<meta property="og:image" content="https://anish-goel.vercel.app/images/share/home.jpg">
+<meta property="og:image" content="https://anish-goel.vercel.app/images/share/home.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -279,7 +279,7 @@ html.gaming{overflow:hidden}
 .x h3{font:600 19px/1.3 var(--ui);margin-top:16px}
 .x p{font-size:15px;line-height:1.45;color:var(--ink-soft);margin:6px 0 0}
 .x .tag{color:var(--red);font-size:13px;font-weight:600}
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,7vw,120px);align-items:center;min-height:90vh;padding-top:60px;padding-bottom:60px}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,7vw,120px);align-items:center;min-height:0;padding-top:110px;padding-bottom:90px}
 .polaroid{background:#fff;padding:14px 14px 64px;box-shadow:0 18px 40px rgba(50,38,14,.16);transform:rotate(-3deg);position:relative;max-width:400px;transition:transform .5s var(--spring)}
 .polaroid:hover{transform:rotate(-1deg) translateY(-4px)}
 .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
@@ -295,7 +295,7 @@ html.gaming{overflow:hidden}
 .kname .kn-def{margin:0 0 8px;font-size:15.5px;line-height:1.55;color:var(--ink-soft)}.kn-def i{font-style:italic;color:var(--ink)}
 .kn-go{color:#f3a83b;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.kn-go:hover{color:#ffc46e}
 @media (prefers-reduced-motion:reduce){.kn-cut,.kn-mk{transition:none}}.about .links{display:flex;gap:28px;flex-wrap:wrap}
-.contact{min-height:90vh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(30px,6vw,100px);align-items:center}
+.contact{min-height:70vh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(30px,6vw,100px);align-items:center}
 .contact .cmain{display:flex;flex-direction:column}
 .cside{padding:28px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(236,230,216,.12);position:relative}
 .cside::before,.cside::after{content:"";position:absolute;width:10px;height:10px;background:var(--paper);box-shadow:inset 0 0 0 2px #f3a83b}.cside::before{left:-4px;top:-4px}.cside::after{right:-4px;bottom:-4px}
@@ -449,6 +449,12 @@ html.gaming{overflow:hidden}
   .uxm-inst{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .uxm-inst span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--btn,#f3a83b);color:#fff;font-weight:600;font-size:14px;transition:background .3s}
   .uxm-inst .main{outline:1.5px dashed #c084fc;outline-offset:3px}
+  /* compact cards: picture, name, type, one short line, open. The full story lives on the case page */
+  .uxm-list{gap:22px}.uxm-panel{margin-top:10px;padding:14px 14px 14px}.uxm-tabs,.uxm-k{display:none}
+  .uxm-name{font:600 24px/1.1 "Fraunces",Georgia,serif;margin:0 0 8px}
+  .uxm-meta{margin-bottom:8px}
+  .uxm-line{font-size:14.5px;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .uxm-open{min-height:44px}
   .uxm-backtbl{display:flex;align-items:center;justify-content:center;min-height:48px;margin:26px 18px 0;border:1px solid #3a3a3a;border-radius:10px;color:#cfcfcf;text-decoration:none;font-size:15px}
   /* the arcade on a phone */
   .ahud button{min-height:44px;padding:0 18px;font-size:14px}
@@ -687,6 +693,7 @@ html.gaming{overflow:hidden}
 <footer class="foot wrap"><span class="ksig"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill-rule="evenodd" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg><b>Kathakrit</b><i>stories, crafted</i></span><span>My name is in my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
 
 <script src="work.js"></script>
+<script src="webp.js?v=2"></script>
 <script type="module">
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
@@ -792,7 +799,7 @@ async function bootArcade(){ if (arcadeBooting) return; arcadeBooting = true;
   arcade = await startArcade({ canvas: $('#gamegl'), games: GAMES,
     onNear: g => $('#aplay').classList.toggle('on', !!g),
     onExit: () => { if (gcard.hidden) enterArcade(false); },
-    onPlay: g => { $('#gcImg').src = g.cover; $('#gcImg').alt = g.name + ' cover art'; $('#gcName').textContent = g.name; $('#gcType').textContent = `${g.label}, ${g.year}`; $('#gcLine').textContent = g.line;
+    onPlay: g => { $('#gcImg').src = toWebp(g.cover); $('#gcImg').alt = g.name + ' cover art'; $('#gcName').textContent = g.name; $('#gcType').textContent = `${g.label}, ${g.year}`; $('#gcLine').textContent = g.line;
       $('#gcOpen').href = `work-${g.id}.html`; gcard.hidden = false; arcade.setActive(false); $('#gcOpen').focus(); } });
   arcade.setPaused(!arcadeVisible); window.__arcade = arcade;
   document.addEventListener('visibilitychange', () => arcade.setPaused(document.hidden || !arcadeVisible)); }
@@ -876,7 +883,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
 /* games: walk the arcade, or just see the games */
 { const ACC2 = { hooker: '#e55a24', demortuis: '#3df2ff', strife: '#ffd34d', marlowe: '#39ffb6' };
   const esc2 = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $('#gcards').innerHTML = GAMES.map(g => `<a class="gcard2" href="work-${esc2(g.id)}.html" style="--c:${ACC2[g.id] || '#e55a24'}"><img src="${esc2(g.cover)}" alt="${esc2(g.name)} cover art" loading="lazy"><div><b>${esc2(g.name)}</b><span>${esc2(g.label)}, ${esc2(g.year)}</span><em>Open the case study &#8594;</em></div></a>`).join('');
+  $('#gcards').innerHTML = GAMES.map(g => `<a class="gcard2" href="work-${esc2(g.id)}.html" style="--c:${ACC2[g.id] || '#e55a24'}"><img src="${esc2(toWebp(g.cover))}" alt="${esc2(g.name)} cover art" loading="lazy"><div><b>${esc2(g.name)}</b><span>${esc2(g.label)}, ${esc2(g.year)}</span><em>Open the case study &#8594;</em></div></a>`).join('');
   const arc = document.querySelector('.arcade'); arc.after($('#gcards'));
   const view = list => { $('#gvArc').setAttribute('aria-pressed', !list); $('#gvList').setAttribute('aria-pressed', list); $('#gcards').hidden = !list; arc.classList.toggle('off', list);
     try { localStorage.setItem('gview', list ? 'list' : 'arcade'); } catch (e) {} if (typeof arcade !== 'undefined' && arcade) arcade.setPaused(list); };
@@ -922,7 +929,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
 { const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   $('#uxmn').textContent = projects.length + ' frames';
   $('#uxmlist').innerHTML = projects.map((p, i) => `<li class="uxm-card"><div class="uxm-lbl"><span>${esc(p.name)}</span><span>Frame ${i + 1}</span></div>
-    <button class="uxm-frame" type="button" aria-label="Select the ${esc(p.name)} frame" style="background:${esc(p.bg || '#141414')}"><img src="${esc(p.cover)}" alt="${esc(p.name)}, ${esc(p.label)}" loading="lazy"><span class="uxm-sel"><i></i><i></i><i></i><i></i>${p.size ? `<em>${esc(p.size)}</em>` : ''}</span></button>
+    <button class="uxm-frame" type="button" aria-label="Select the ${esc(p.name)} frame" style="background:${esc(p.bg || '#141414')}"><img src="${esc(toWebp(p.cover))}" alt="${esc(p.name)}, ${esc(p.label)}" loading="lazy"><span class="uxm-sel"><i></i><i></i><i></i><i></i>${p.size ? `<em>${esc(p.size)}</em>` : ''}</span></button>
     <div class="uxm-panel"><div class="uxm-tabs" aria-hidden="true"><span>Design</span><span>Prototype</span></div>
       <p class="uxm-k">Frame</p><h3 class="uxm-name">${esc(p.name)}</h3>
       <p class="uxm-k">Type</p><div class="uxm-meta"><span>${esc(p.label)}, ${esc(p.year)}</span>${p.award ? `<span class="uxm-aw">${esc(p.award)}</span>` : ''}</div>
@@ -939,7 +946,9 @@ function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 onScroll();
-setTimeout(() => { if (!world) bootWorld(); }, 1800);
+/* warm the 3D file up once someone is actually here (first move, key or touch), not on every page load */
+{ const warm = () => { ['pointermove','keydown','touchstart','wheel'].forEach(t => removeEventListener(t, warm)); setTimeout(() => { if (!world) bootWorld(); }, 600); };
+  ['pointermove','keydown','touchstart','wheel'].forEach(t => addEventListener(t, warm, { passive: true })); }
 </script>
 <script src="cut.js?v=9" data-intro="1"></script>
 <script>(()=>{const k=document.getElementById('kname');if(!k)return;

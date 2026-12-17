@@ -4,7 +4,8 @@
 (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const src = s => I + (s.includes('%') ? s : encodeURI(s));
+  const W = s => (window.toWebp ? toWebp(s) : s);   // smaller .webp twin when there is one (webp.js)
+  const src = s => { s = W(s); return I + (s.includes('%') ? s : encodeURI(s)); };
   const UX = ['myon', 'cogniva', 'dishcover', 'heard', 'lyricwave'];
   const GAMES = ['hooker', 'demortuis', 'strife', 'marlowe'];
   const ACC = { hooker: '#e55a24', demortuis: '#3df2ff', strife: '#ffd34d', marlowe: '#39ffb6' };
@@ -44,7 +45,7 @@
   if (r && r.video) reel = `<div class="cs-reel poster" id="reel"><img src="${src(r.poster)}" alt="" /><button type="button" class="playb" data-video="${src(r.video)}"><span>${esc(r.label || 'Play')}</span></button></div>`;
   else if (r && r.game) reel = `<div class="cs-reel poster game" id="reel"><img src="${src(r.poster)}" alt="" /><button type="button" class="playb" data-game="${esc(r.game)}"><span>${esc(r.label || 'Play it here')}</span></button></div>`;
   else if (r && r.youtube) reel = `<div class="cs-reel poster" id="reel"><img src="${src(r.poster)}" alt="" /><button type="button" class="playb" data-yt="${esc(r.youtube)}"><span>${esc(r.label || 'Watch')}</span></button></div>`;
-  else if (r && !r.full) reel = `<div class="cs-reel" style="--rb:${esc(r.bg || p.bg || '#141414')}"><img src="${r.img ? src(r.img) : esc(p.cover)}" alt="${esc(p.name)}" fetchpriority="high" /></div>`;
+  else if (r && !r.full) reel = `<div class="cs-reel" style="--rb:${esc(r.bg || p.bg || '#141414')}"><img src="${r.img ? src(r.img) : esc(W(p.cover))}" alt="${esc(p.name)}" fetchpriority="high" /></div>`;
   const playable = r && (r.video || r.game || r.youtube);
 
   // one beat of the case: the same pieces in both worlds, dressed differently around them
@@ -109,7 +110,7 @@
   } else if (isX) {
     // ---------------- paper: the extras live on the same desk as the home page ----------------
     const nc = CASES[next.id] || {}, nr = nc.reel || {}, nImg = nr.poster ? src(nr.poster) : nr.img ? src(nr.img) : next.cover;
-    const heroPic = reel || (p.cover ? `<div class="cs-reel"><img src="${esc(p.cover)}" alt="${esc(p.name)}" fetchpriority="high" /></div>` : '');
+    const heroPic = reel || (p.cover ? `<div class="cs-reel"><img src="${esc(W(p.cover))}" alt="${esc(p.name)}" fetchpriority="high" /></div>` : '');
     const rule = '<svg class="pp-rule" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6 C220 4 470 9 720 5 S950 7 997 6"/></svg>';
     main.innerHTML = `
       <header class="pp-top"><a class="pp-me" href="index.html">Anish Goel</a></header>
