@@ -73,7 +73,7 @@
         ${p.award ? `<p class="fg-award"><span class="fg-chip">${esc(g.award || p.award)}</span></p>` : ''}
         <h1 class="${p.name.length > 12 ? 'long' : ''}">${esc(p.name)}</h1>
         <p class="fg-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="fg-sub">${esc(c.sub)}</p>` : ''}${cta}</div>${reel}</div></div>`, `${p.name} / Cover`);
-    frame('brief', 'Brief', `<div class="fg-props-inline"><div class="fg-box"><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${did.length ? `<div><dt>My part</dt><ul class="fg-did">${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div></div>
+    frame('brief', 'Brief', `<div class="fg-props-inline"><div class="fg-box"><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${did.length ? `<div><p class="fg-dt">My part</p><ul class="fg-did">${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div></div>
       ${g.stats ? `<div class="fg-stats">${g.stats.map(([a, b]) => `<div class="fg-note"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}`, g.stats ? 'Brief' : 'Brief', !g.stats);
     beats.forEach((b, k) => { const x = beatInner(b, k, 'fg-beat'); frame('f' + (k + 1), b.claim, `<div class="fg-box ${x.cls}">${x.html}</div>`, b.tag); });
     frame('outcome', 'Outcome', `<div class="fg-box fg-out"><p class="fg-tag">Outcome</p><p>${esc(c.outcome || p.result || '')}</p></div>`);

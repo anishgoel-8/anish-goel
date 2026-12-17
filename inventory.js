@@ -20,8 +20,8 @@
 ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}-${i + 1}.jpg`).concat(KS.includes(o.w) ? [`${I}ks-a${o.w}.jpg`] : []); o.model = o.glb === 0 ? null : `${M}a${o.w}.glb`; });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  host.innerHTML = ITEMS.map((o, i) => `<button class="slot" data-i="${i}" data-r="${o.r}" style="--rc:${R[o.r][1]}" aria-label="${esc(o.name)}, ${R[o.r][0].toLowerCase()}, week ${o.w}. Inspect it.">
-    <img src="${I}icon-${o.w}.jpg" alt="" loading="lazy" /><span class="wk" aria-hidden="true">W${o.w}</span><span class="gem" aria-hidden="true"></span></button>`).join('');
+  host.innerHTML = ITEMS.map((o, i) => `<button class="slot" data-i="${i}" data-r="${o.r}" style="--rc:${R[o.r][1]}" >
+    <img src="${I}icon-${o.w}.jpg" alt="" loading="lazy" /><span class="wk">W${o.w}</span><span class="sr"> ${esc(o.name)}, ${R[o.r][0].toLowerCase()}, week ${o.w}. Inspect it.</span><span class="gem" aria-hidden="true"></span></button>`).join('');
 
 
   // the quest log: the whole list, written out, under the bag
