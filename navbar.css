@@ -61,3 +61,6 @@ html[data-world=arcade] .fcta-b.first{background:#e8562a;color:#14001a}html[data
 
 /* the transition cover, before the page has drawn */
 html.cutin::after{content:"";position:fixed;inset:0;z-index:600;background:#111216}
+
+/* the pill already has Résumé, so the old header button would be a second one */
+header.nav .bar > a.btn[href*="Resume.pdf"]{display:none!important}
