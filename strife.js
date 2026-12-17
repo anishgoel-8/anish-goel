@@ -35,7 +35,7 @@ const css = `
 /* 2. the hand: a fan of face-down cards. Hover lifts, click turns */
 .sx-hand { margin-top: 30px; }
 .sx-fan { position: relative; height: clamp(300px, 34vw, 470px); margin-bottom: clamp(40px, 5vw, 80px); }
-.sx-card { --w: clamp(120px, 15vw, 210px); position: absolute; left: 50%; bottom: 0; width: var(--w); aspect-ratio: 472 / 672; margin-left: calc(var(--w) / -2); border: 0; padding: 0; background: none; cursor: pointer;
+.sx-card { --w: clamp(110px, 15vw, 210px); position: absolute; left: 50%; bottom: 0; width: var(--w); aspect-ratio: 472 / 672; margin-left: calc(var(--w) / -2); border: 0; padding: 0; background: none; cursor: pointer;
   transform-origin: 50% 160%; transform: rotate(var(--r)) translateY(var(--y, 0)); transition: transform .6s cubic-bezier(.2, .9, .25, 1.15); z-index: var(--z); }
 .sx-card .in { position: absolute; inset: 0; }
 .sx-card img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 9%/6.5%; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .85); user-select: none; -webkit-user-drag: none; }
@@ -186,7 +186,7 @@ function hand(el) {
   const fan = el.querySelector('.sx-fan'), say = el.querySelector('.sx-say');
   let order = HAND.map((_, i) => i);
   const lay = () => {
-    const n = order.length, spread = innerWidth < 700 ? 9 : 11;
+    const n = order.length, spread = innerWidth < 700 ? 13 : 11;
     fan.innerHTML = order.map((ci, k) => { const c = HAND[ci]; const r = (k - (n - 1) / 2) * spread;
       return `<button type="button" class="sx-card${still ? '' : ' deck'}" style="--r:${r}deg;--z:${k + 1}" aria-label="Turn over a card"><span class="in"><img class="back" src="${I}${c[1]}.png" alt="" draggable="false" /><img class="front" src="${I}${c[0]}.png" alt="${esc(c[2])}" draggable="false" /></span></button>`; }).join('');
     [...fan.children].forEach((b, k) => b.addEventListener('click', () => {
