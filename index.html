@@ -183,9 +183,10 @@ body.mode-pick .landwrap,body.mode-game .landwrap,body.mode-extras .landwrap{hei
 .selbox i:nth-child(5){left:100%;top:100%}.selbox i:nth-child(6){left:50%;top:100%}.selbox i:nth-child(7){left:0;top:100%}.selbox i:nth-child(8){left:0;top:50%}
 .selbox .sl{position:absolute;left:0;top:-26px;font:600 12px var(--ui);color:#f3a83b;white-space:nowrap}
 .selbox .sz{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);background:#f3a83b;color:#121316;font:600 12px var(--ui);padding:3px 9px;border-radius:5px;white-space:nowrap}
-.uxlayer{position:fixed;inset:0;z-index:4;background:radial-gradient(70% 80% at 4% 104%,rgba(229,90,36,.2),transparent 70%),radial-gradient(60% 70% at 96% -6%,rgba(243,168,59,.12),transparent 70%),#1d1d1f;visibility:hidden;clip-path:inset(50% 50% 50% 50%)}
+.uxlayer{position:fixed;inset:0;z-index:4;background:linear-gradient(rgba(236,230,216,.075) 1px,transparent 1px) 0 0/128px 128px,linear-gradient(90deg,rgba(236,230,216,.075) 1px,transparent 1px) 0 0/128px 128px,linear-gradient(rgba(236,230,216,.03) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(236,230,216,.03) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(70% 80% at 4% 104%,rgba(229,90,36,.16),transparent 70%),radial-gradient(60% 70% at 96% -6%,rgba(243,168,59,.1),transparent 70%),#1a1a1c;visibility:hidden;clip-path:inset(50% 50% 50% 50%)}
 .uxlayer.on{visibility:visible}
 #uxgl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;transform-origin:0 0}
+#uxanchors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .uxlayer .mhead,.uxlayer .sheet{opacity:0;transition:opacity .35s}
 .uxlayer.full .mhead,.uxlayer.full .sheet{opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -709,6 +710,7 @@ body.kl-wait .w3-top .wname{visibility:hidden}
 <div class="selbox" id="selbox" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="sl">&#9634; UX</span><span class="sz">1440 &times; 900</span></div>
 <section class="uxw" id="ux" aria-label="UX work, as a 3D Figma file"></section>
 <div class="uxlayer" id="uxlayer" aria-hidden="false">
+  <canvas id="uxanchors" aria-hidden="true"></canvas>
   <canvas id="uxgl" aria-hidden="true"></canvas>
   <a class="skipux" href="#top" data-mode="pick">&#8592; Back to the table</a>
   <div class="uxhint" id="uxhint">Drag to pan · scroll to zoom where you point · click a project</div>
@@ -885,7 +887,7 @@ let world = null, booting = false;
 const phone = () => matchMedia('(max-width:900px)').matches;
 async function bootWorld(){ if (booting || PHONE.matches) return; booting = true;
   try { await document.fonts.load('40px "Anish Hand"');
-    const { startSpace } = await import('./ux-space.js?v=5');
+    const { startSpace } = await import('./ux-space.js?v=6');
     world = await startSpace({ canvas: $('#uxgl'), projects, onOpen: p => (window.ktGo || (u => location.href = u))(`work-${p.id}.html`),
       onFocus: name => { $('#uxback').classList.toggle('on', !!name); } });
     { let on = false; const sync = () => world.setPaused(!on || document.hidden);
@@ -1121,5 +1123,31 @@ onScroll();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){k.classList.add('on');return}
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){k.classList.add('on');io.disconnect()}},{threshold:.6});io.observe(k);
 k.addEventListener('pointerenter',()=>{if(!k.classList.contains('on'))return;k.classList.remove('on');requestAnimationFrame(()=>requestAnimationFrame(()=>k.classList.add('on')))});})();</script>
+<script>
+/* UX file background: the blueprint grid wakes up under the pointer. Grid crossings near the cursor become marigold
+   pen-tool anchor squares, the closest ones joined by a thin path, then fade. Nothing runs until you move. Computers only. */
+(() => { const L = document.getElementById('uxlayer'), cv = document.getElementById('uxanchors'); if (!L || !cv) return;
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const x = cv.getContext('2d'), C = 32, R = 150; let W, H, cols, rows, lit, px = -1e4, py = -1e4, raf = 0, moved = false;
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = L.clientWidth; H = L.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+    cols = Math.ceil(W / C) + 1; rows = Math.ceil(H / C) + 1; lit = new Float32Array(cols * rows); };
+  const frame = () => { raf = 0; x.clearRect(0, 0, W, H); let busy = false;
+    if (moved) { moved = false;
+      for (let r = Math.max(0, Math.floor((py - R) / C)); r <= Math.min(rows - 1, Math.ceil((py + R) / C)); r++)
+        for (let c = Math.max(0, Math.floor((px - R) / C)); c <= Math.min(cols - 1, Math.ceil((px + R) / C)); c++) {
+          const d = Math.hypot(c * C - px, r * C - py); if (d < R) { const v = (1 - d / R) ** 2; if (v > lit[r * cols + c]) lit[r * cols + c] = v; } } }
+    // the nearest crossing gets a bezier handle toward the pointer, like grabbing a point with the pen tool
+    const nc = Math.round(px / C), nr = Math.round(py / C), ni = nr * cols + nc;
+    for (let i = 0; i < lit.length; i++) { const l = lit[i]; if (l < .012) { lit[i] = 0; continue; } lit[i] = l * .95; busy = true;
+      const gx = (i % cols) * C, gy = Math.floor(i / cols) * C, s = 2.5 + l * 3.5;
+      x.lineWidth = 1.3; x.strokeStyle = `rgba(243,168,59,${(l * .55).toFixed(3)})`; x.strokeRect(gx - s, gy - s, s * 2, s * 2);
+      if (i === ni && l > .3) { x.strokeStyle = `rgba(243,168,59,${(l * .5).toFixed(3)})`; x.beginPath(); x.moveTo(gx, gy); x.lineTo(px, py); x.stroke();
+        x.fillStyle = `rgba(243,168,59,${(l * .7).toFixed(3)})`; x.beginPath(); x.arc(px, py, 3.2, 0, Math.PI * 2); x.fill(); } }
+    if (busy) raf = requestAnimationFrame(frame); };
+  size(); new ResizeObserver(size).observe(L);
+  L.addEventListener('pointermove', e => { const b = L.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top; moved = true; if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  L.addEventListener('pointerleave', () => { px = py = -1e4; });
+})();
+</script>
 </body>
 </html>

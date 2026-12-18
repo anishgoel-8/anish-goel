@@ -11,12 +11,12 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [UI, HAND] = await Promise.all([loadFont('fonts/hand/inter-glyphs.json'), loadFont('fonts/hand/hand-glyphs.json')]);
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.35));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = false;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(BG);
+  scene.background = null;   // the blueprint grid and its anchors live behind the canvas (index.html), in Grid and Free space alike
   scene.fog = new THREE.Fog(BG, 22, 60);
   // the canvas behind the file: Figma's dot grid, a vignette and two low warm glows in the brand colours (vermilion, marigold)
   function paintBg(w, h) {
@@ -291,7 +291,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const target = new THREE.Vector3(), goalTarget = new THREE.Vector3();
   let theta = .35, phi = 1.25, radius = 30, goalRadius = 30, vTheta = 0, vPhi = 0, idle = 0, focused = null;
   const R_MIN = 4, R_MAX = 34, R_MAX_T = 70;
-  function size() { const r = { width: canvas.clientWidth, height: canvas.clientHeight }; if (!r.width) return; /* clientWidth ignores CSS transforms, so the opening zoom can't leave it low-res */ renderer.setSize(r.width, r.height, false); if (scene.background && scene.background.isTexture) scene.background.dispose(); scene.background = paintBg(r.width, r.height); camera.aspect = r.width / r.height; camera.fov = camera.aspect < .9 ? 58 : 42; camera.updateProjectionMatrix(); }
+  function size() { const r = { width: canvas.clientWidth, height: canvas.clientHeight }; if (!r.width) return; /* clientWidth ignores CSS transforms, so the opening zoom can't leave it low-res */ renderer.setSize(r.width, r.height, false);  camera.aspect = r.width / r.height; camera.fov = camera.aspect < .9 ? 58 : 42; camera.updateProjectionMatrix(); }
   size(); addEventListener('resize', () => { size(); if (tidy && !focused) setTidy(true); });
   { let lw = 0; new ResizeObserver(() => { const w = canvas.clientWidth; if (w && w !== lw) { const first = !lw; lw = w; size(); if (tidy && !focused) { setTidy(true); if (first) { radius = goalRadius; target.copy(goalTarget); } } } }).observe(canvas); }
   function fitRadius(p) { const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max((p.w / 2) / (tan * camera.aspect), (p.h / 2) / tan) * 1.15 + .6; }
@@ -367,7 +367,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     if (aimTheta !== null) { let d = aimTheta - theta; d = Math.atan2(Math.sin(d), Math.cos(d)); theta += d * .08; if (Math.abs(d) < .002) aimTheta = null; }
     if (aimPhi !== null) { phi += (aimPhi - phi) * .08; if (Math.abs(aimPhi - phi) < .002) aimPhi = null; }
     target.lerp(goalTarget, RM ? 1 : .07);
-    board.material.opacity += ((tidy ? .9 : 0) - board.material.opacity) * .08; board.visible = board.material.opacity > .01;
+    board.visible = false;
     scene.fog.near = tidy ? 400 : Math.max(22, radius * .9); scene.fog.far = tidy ? 500 : Math.max(60, radius * 2.2); radius += (goalRadius - radius) * (RM ? 1 : .07);
     camera.position.set(target.x + radius * Math.sin(phi) * Math.sin(theta), target.y + radius * Math.cos(phi), target.z + radius * Math.sin(phi) * Math.cos(theta));
     camera.lookAt(target);
