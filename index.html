@@ -607,9 +607,12 @@ html.gaming{overflow:hidden}
 .kloader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#121316;transition:opacity .35s,visibility 0s .35s}
 .kloader.done{opacity:0;visibility:hidden}
 .kl-in{display:grid;justify-items:center;gap:18px}
-.kl-mk{width:84px;height:84px}.kl-mk path{fill:#e55a24}
-.kl-mk{background:none;filter:none}
-.kl-mk::before{content:""}
+.kl-name{width:min(520px,60vw);color:#ece6d8}.kl-name svg{display:block;width:100%;height:auto}
+.kl-in{gap:26px}
+body.kl-wait .w3-top .wname{visibility:hidden}
+.wname.kl-written .wo path{animation:none;stroke-dashoffset:0;opacity:1}
+.kl-n,.kl-bar{transition:opacity .25s}
+.kl-name svg{transform-origin:0 0}
 .kl-n{font:600 15px/1 "Jakarta","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.08em;color:#a9a397;font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}
 .kl-bar{display:block;width:140px;height:2px;background:rgba(236,230,216,.12);border-radius:2px;overflow:hidden}.kl-bar b{display:block;height:100%;width:var(--p,0%);background:#e55a24}
 .w3-slab.intro{animation:slab-in .4s var(--out) both}
@@ -641,7 +644,7 @@ html.gaming{overflow:hidden}
   </ul></nav>
 </header>
 
-<div class="kloader" id="kloader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-in"><svg class="kl-mk" viewBox="10 10 180 180" aria-hidden="true"><path d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg><span class="kl-n" id="klN">0</span><i class="kl-bar"><b id="klBar"></b></i></div></div>
+<div class="kloader" id="kloader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-in"><div class="kl-name" id="klName"></div><span class="kl-n" id="klN">0</span><i class="kl-bar"><b id="klBar"></b></i></div></div>
 <main id="top">
 <div class="landwrap" id="landwrap">
   <section class="land wrap" id="land" aria-label="Pick a side">
@@ -1060,16 +1063,25 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
   function updateSun(){ sunT = Number(sunSlider.value) / 100; const mins = Math.round(8 * 60 + sunT * 12 * 60), hr24 = Math.floor(mins / 60), min = mins % 60;
     sunTime.textContent = `${hr24 % 12 || 12}:${String(min).padStart(2, '0')} ${hr24 >= 12 ? 'PM' : 'AM'}`; renderFrame(); }
   sunSlider.addEventListener('input', updateSun); updateSun();
-  // loading screen: the Kathakrit nib with a counter 0 to 100 while the page loads (at least 0.6 s, at most 2 s); it holds on 100 for a beat
-  { const L = $('#kloader'); if (RM || !L || matchMedia('(max-width:720px)').matches) { L && L.remove(); } else { slab.style.opacity = '0';
-      const N = $('#klN'), t0 = performance.now(); let done = false, shown = 0;
-      addEventListener('load', () => { done = true; }, { once: true }); if (document.readyState === 'complete') done = true;
-      const tick = now => { const el = now - t0, goal = done && el > 600 || el > 2000 ? 100 : Math.min(90, el / 18);
-        shown += (goal - shown) * (goal === 100 ? .25 : .12); const v = goal === 100 && shown > 98.5 ? 100 : Math.min(99, Math.round(shown));
+  // loading screen: Anish's name writes itself in his hand while a counter runs 0 to 100, holds on 100, then the name glides up into its place on the page
+  { const L = $('#kloader'); if (RM || !L || matchMedia('(max-width:720px)').matches) { L && L.remove(); } else { slab.style.opacity = '0'; document.body.classList.add('kl-wait');
+      const real = document.querySelector('.w3-top .wname'), copy = real.cloneNode(true);
+      copy.innerHTML = copy.innerHTML.replace(/wo-name/g, 'wo-name-l'); copy.style.setProperty('--at', '0s');
+      let span = 0; copy.querySelectorAll('.wo path').forEach(pt => { const d = parseFloat(pt.style.getPropertyValue('--d')) || 0, t = parseFloat(pt.style.getPropertyValue('--t')) || 0; span = Math.max(span, d + t); });
+      const WRITE = 1.25, sp = span ? WRITE / span : 1; copy.style.setProperty('--sp', sp); $('#klName').appendChild(copy);
+      const N = $('#klN'), t0 = performance.now(); let done = document.readyState === 'complete', shown = 0;
+      addEventListener('load', () => { done = true; }, { once: true });
+      const tick = now => { const el = now - t0, goal = (done && el > WRITE * 1000) || el > 2600 ? 100 : Math.min(95, el / (WRITE * 10));
+        shown += (goal - shown) * (goal === 100 ? .3 : .2); const v = goal === 100 && shown > 98.5 ? 100 : Math.min(99, Math.round(shown));
         N.textContent = v; L.style.setProperty('--p', v + '%'); L.setAttribute('aria-valuenow', v);
         if (v < 100) return requestAnimationFrame(tick);
-        setTimeout(() => { L.classList.add('done'); slab.style.opacity = ''; slab.classList.add('intro');
-          setTimeout(() => { slab.classList.remove('intro'); L.remove(); renderFrame(); }, 450); }, 320); };
+        setTimeout(() => {   // the written name flies to the page's name, then the page shows through
+          const a = copy.getBoundingClientRect(), b = real.getBoundingClientRect();
+          copy.animate([{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})` }], { duration: 520, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished.then(() => {
+            real.classList.add('kl-written'); document.body.classList.remove('kl-wait');
+            L.classList.add('done'); slab.style.opacity = ''; slab.classList.add('intro');
+            setTimeout(() => { slab.classList.remove('intro'); L.remove(); renderFrame(); }, 450); });
+          N.style.opacity = 0; L.querySelector('.kl-bar').style.opacity = 0; }, 320); };
       requestAnimationFrame(tick); } }
 }
 /* the phone UX file */
