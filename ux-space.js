@@ -284,7 +284,14 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     if (cols === 1) return { w: cw * .92, h: 3.6 + ch * 1.4, cy: totalH / 2 - (3.6 + ch * 1.4) / 2 + .6 };   // phone: fill the width, pan down for more
     return { w: cols * cw, h: topH + 2.4, cy: totalH / 2 - topH / 2 + 1.3 };
   }
+  // zoomed in on a project in Grid, every project lines up in one row so you can slide side to side through all of them
+  let strip = false, sliding = false;
+  const projList = () => pieces.filter(p => p.kind === 'project');
+  function toStrip() { if (strip) return; strip = true; const L = projList(), y = L[0].tidy ? L[0].tidy.y : 0, gap = 9.4;
+    L.forEach((p, i) => { p.strip = new THREE.Vector3((i - (L.length - 1) / 2) * gap, y, 0); p.home = p.strip.clone(); }); }
+  function unStrip() { if (!strip) return; strip = false; sliding = false; if (tidy) pieces.forEach(p => { if (p.tidy) p.home = p.tidy.clone(); }); }
   function setTidy(on) {
+    strip = false; sliding = false;
     tidy = on; focused = null; onFocus && onFocus(null);
     if (on) { const box = tidyHomes(); pieces.forEach(p => p.home = p.tidy.clone()); aimTheta = 0; aimPhi = Math.PI / 2;
       const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); goalRadius = Math.min(R_MAX_T, Math.max((box.w / 2) / (tan * camera.aspect), (box.h / 2 + .8) / tan) * 1.02);
@@ -303,7 +310,9 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   function focus(p) {
     focused = p; idle = 0;
     if (!p) { if (tidy) { setTidy(true); } else { goalTarget.set(0, 0, 0); goalRadius = 30; } onFocus && onFocus(null); return; }
-    goalTarget.copy(p.group.position); goalRadius = fitRadius(p);
+    sliding = false;
+    if (tidy && p.kind === 'project') { toStrip(); goalTarget.copy(p.strip); } else { unStrip(); goalTarget.copy(p.group.position); }
+    goalRadius = fitRadius(p);
     // swing round so we face the piece from outside the shell
     const dir = p.group.position.clone().setY(0); if (!tidy && dir.lengthSq() > .1) { const want = Math.atan2(dir.x, dir.z); let d = want - theta; d = Math.atan2(Math.sin(d), Math.cos(d)); theta += d; }
     if (!tidy) phi = 1.45; onFocus && onFocus(p.title);
@@ -348,7 +357,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     const out = e.deltaY > 0, maxR = tidy ? R_MAX_T : R_MAX;
     if (out && goalRadius >= maxR - .01 && !focused) return;
     e.preventDefault(); idle = 0;
-    if (focused && out) { focused = null; onFocus && onFocus(null); }
+    if (focused && out) { focused = null; unStrip(); onFocus && onFocus(null); }
     ptr(e);
     const hit = ray.intersectObjects(pieces.map(p => p.hit), false)[0];
     let point = hit ? hit.point : null;
@@ -393,7 +402,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
       const e = new THREE.Euler().setFromQuaternion(q, 'YXZ'); e.z += tilt; q.setFromEuler(e);
       p.group.quaternion.slerp(q, still ? .2 : .06);
     });
-    if (focused) { goalTarget.copy(focused.cur || focused.home); }
+    if (focused && !sliding) { goalTarget.copy(focused.cur || focused.home); }
     ticks.forEach(fn => fn(dt, t));
     const moving = Math.abs(goalRadius - radius) > .002 || target.distanceToSquared(goalTarget) > 1e-6 || Math.abs(vTheta) > 1e-5 || Math.abs(vPhi) > 1e-5 || aimTheta !== null || aimPhi !== null;
     if (moving || !tidy || down || focused || wake > 0) { renderer.render(scene, camera); wake = Math.max(0, wake - 1); }
@@ -404,5 +413,11 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   // step to the previous or next project while one is focused
   const step = dir => { const list = pieces.filter(p => p.kind === 'project'); if (!focused || !list.length) return false;
     const i = list.indexOf(focused); if (i < 0) return false; focus(list[(i + dir + list.length) % list.length]); wake = 90; return true; };
-  return { step, get focusedTitle() { return focused ? focused.title : null; }, setPaused: v => { paused = v; wake = 45; }, relayout: () => { size(); wake = 45; }, back: () => focus(null), setProgress: () => {}, tidy: on => { setTidy(on); wake = 120; }, get isTidy() { return tidy; } };
+  // a trackpad swipe slides the row freely; when the fingers stop it settles on the nearest project
+  const slide = dx => { if (!focused || !strip) return false; const L = projList(), u = radius * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2 / (canvas.getBoundingClientRect().height || 800);
+    sliding = true; idle = 0; goalTarget.x = Math.max(L[0].strip.x - 2, Math.min(L[L.length - 1].strip.x + 2, goalTarget.x + dx * u)); wake = 60; return true; };
+  // a short, deliberate swipe is enough to move on: past a fifth of the gap it goes to the next project in that direction
+  const snap = () => { if (!sliding || !focused) return; const L = projList(), i = L.indexOf(focused), gap = L.length > 1 ? L[1].strip.x - L[0].strip.x : 1, d = goalTarget.x - focused.strip.x;
+    const n = Math.abs(d) < gap * .2 ? 0 : Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / gap)); focus(L[Math.max(0, Math.min(L.length - 1, i + n))]); wake = 90; };
+  return { step, slide, snap, get focusedTitle() { return focused ? focused.title : null; }, setPaused: v => { paused = v; wake = 45; }, relayout: () => { size(); wake = 45; }, back: () => focus(null), setProgress: () => {}, tidy: on => { setTidy(on); wake = 120; }, get isTidy() { return tidy; } };
 }

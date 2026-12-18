@@ -903,7 +903,7 @@ let world = null, booting = false;
 const phone = () => matchMedia('(max-width:900px)').matches;
 async function bootWorld(){ if (booting || PHONE.matches) return; booting = true;
   try { await document.fonts.load('40px "Anish Hand"');
-    const { startSpace } = await import('./ux-space.js?v=9');
+    const { startSpace } = await import('./ux-space.js?v=10');
     world = await startSpace({ canvas: $('#uxgl'), projects, onOpen: p => (window.ktGo || (u => location.href = u))(`work-${p.id}.html`),
       onFocus: name => { $('#uxback').classList.toggle('on', !!name); $('#uxprev').classList.toggle('on', !!name); $('#uxnext').classList.toggle('on', !!name); } });
     window.uxWorld = world;
@@ -1184,9 +1184,10 @@ k.addEventListener('pointerenter',()=>{if(!k.classList.contains('on'))return;k.c
   const go = d => { const w = W(); return !!(w && w.step && w.step(d)); };
   document.getElementById('uxprev').addEventListener('click', () => go(-1)); document.getElementById('uxnext').addEventListener('click', () => go(1));
   addEventListener('keydown', e => { if (!document.getElementById('uxback').classList.contains('on')) return; if (e.key === 'ArrowRight') { if (go(1)) e.preventDefault(); } else if (e.key === 'ArrowLeft') { if (go(-1)) e.preventDefault(); } });
-  /* one swipe = one step: horizontal wheel events are kept from the 3D world (so it doesn't pan or let go of the project), and trackpad momentum is ignored until the fingers have been still for a moment */
+  /* sideways trackpad swipes slide the row of projects freely and settle on the nearest one when the fingers stop; the 3D world never sees them */
   let acc = 0, used = false, quiet = 0; L.addEventListener('wheel', e => { if (!document.getElementById('uxback').classList.contains('on')) return; if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault(); e.stopPropagation(); clearTimeout(quiet); quiet = setTimeout(() => { acc = 0; used = false; }, 220);
+    const w = W(); if (w && w.slide) { w.slide(e.deltaX); quiet = setTimeout(() => { acc = 0; used = false; w.snap(); }, 140); return; }
     if (used) return; acc += e.deltaX; if (Math.abs(acc) > 50) { used = true; go(acc > 0 ? 1 : -1); } }, { passive: false, capture: true }); })();
 </script>
 </body>
