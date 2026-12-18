@@ -1184,8 +1184,10 @@ k.addEventListener('pointerenter',()=>{if(!k.classList.contains('on'))return;k.c
   const go = d => { const w = W(); return !!(w && w.step && w.step(d)); };
   document.getElementById('uxprev').addEventListener('click', () => go(-1)); document.getElementById('uxnext').addEventListener('click', () => go(1));
   addEventListener('keydown', e => { if (!document.getElementById('uxback').classList.contains('on')) return; if (e.key === 'ArrowRight') { if (go(1)) e.preventDefault(); } else if (e.key === 'ArrowLeft') { if (go(-1)) e.preventDefault(); } });
-  let acc = 0, lock = 0; L.addEventListener('wheel', e => { if (!document.getElementById('uxback').classList.contains('on')) return; if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
-    e.preventDefault(); const now = performance.now(); if (now < lock) return; acc += e.deltaX; if (Math.abs(acc) > 60) { go(acc > 0 ? 1 : -1); acc = 0; lock = now + 450; } }, { passive: false }); })();
+  /* one swipe = one step: horizontal wheel events are kept from the 3D world (so it doesn't pan or let go of the project), and trackpad momentum is ignored until the fingers have been still for a moment */
+  let acc = 0, used = false, quiet = 0; L.addEventListener('wheel', e => { if (!document.getElementById('uxback').classList.contains('on')) return; if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); e.stopPropagation(); clearTimeout(quiet); quiet = setTimeout(() => { acc = 0; used = false; }, 220);
+    if (used) return; acc += e.deltaX; if (Math.abs(acc) > 50) { used = true; go(acc > 0 ? 1 : -1); } }, { passive: false, capture: true }); })();
 </script>
 </body>
 </html>
