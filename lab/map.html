@@ -43,29 +43,26 @@ function layout() {
   const start = tall ? [300,150] : [60,470];
   const all = [start, ...pts];
   let d = `M${all[0]}`; for (let i = 1; i < all.length; i++) { const [x0,y0] = all[i-1], [x1,y1] = all[i]; d += tall ? ` C${x0},${(y0+y1)/2} ${x1},${(y0+y1)/2} ${x1},${y1}` : ` C${(x0+x1)/2},${y0} ${(x0+x1)/2},${y1} ${x1},${y1}`; }
-  // terrain blobs, contour rings, compass, the path and the level nodes
+  // terrain blobs, contour rings, the path and the level nodes
   let s = `<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#3a3226"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#dots)"/>`;
   G.forEach((g, i) => { const [x,y] = pts[i]; for (let r = 3; r >= 1; r--) s += `<ellipse cx="${x}" cy="${y}" rx="${50 + r*26}" ry="${36 + r*20}" fill="none" stroke="${g.hue}" stroke-opacity="${.08 * r}" stroke-width="2" transform="rotate(${i*23-20} ${x} ${y})"/>`; });
-  const cx = tall ? W - 80 : W - 90, cy = tall ? H - 220 : H - 90;
-  s += `<g transform="translate(${cx} ${cy})" opacity=".5" stroke="#cdb98f" fill="none"><circle r="30"/><path d="M0-42L6 0 0 42-6 0Z" fill="#cdb98f"/><path d="M-42 0L0 5 42 0 0-5Z"/></g><text x="${cx}" y="${cy-50}" fill="#cdb98f" opacity=".6" font-family="Dela" font-size="14" text-anchor="middle">N</text>`;
   s += `<path d="${d}" fill="none" stroke="#5a4c36" stroke-width="12" stroke-linecap="round"/><path id="pth" d="${d}" fill="none" stroke="#cdb98f" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>`;
   s += `<circle cx="${start[0]}" cy="${start[1]}" r="9" fill="#cdb98f"/><text x="${start[0]}" y="${start[1] + (tall ? -22 : 28)}" fill="#a39478" font-family="Jakarta" font-weight="700" font-size="12" text-anchor="middle">START</text>`;
   G.forEach((g, i) => { const [x,y] = pts[i], ly = y + 58;
     s += `<g class="node" data-i="${i}" style="--h:${g.hue}" tabindex="0" role="button" aria-label="Level ${i+1}: ${g.name}"><circle class="halo" cx="${x}" cy="${y}" r="52"/><circle class="ring" cx="${x}" cy="${y}" r="30"/><text x="${x}" y="${y}">${i+1}</text><text class="lab" x="${x}" y="${ly}" text-anchor="middle">${g.name.length > 18 ? g.name.split(' ').slice(0,2).join(' ') + '…' : g.name}</text></g>`; });
-  s += `<g id="duck"><ellipse cx="0" cy="8" rx="16" ry="5" fill="#000" opacity=".3"/><ellipse cx="0" cy="-6" rx="15" ry="11" fill="#f3c33b"/><circle cx="9" cy="-20" r="8" fill="#f3c33b"/><path d="M16-21l9 2-9 3z" fill="#e55a24"/><circle cx="11" cy="-22" r="1.6" fill="#121316"/><path d="M-10-8q-6-2-8 3" stroke="#c99a22" stroke-width="2" fill="none"/></g>`;
+  s += `<g id="duck"><ellipse cx="0" cy="30" rx="14" ry="4" fill="#000" opacity=".35"/><g class="tok"><circle r="17" fill="#e55a24"/><path d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z" fill="#121316" transform="translate(-10.5 -10.5) scale(.115)"/></g></g>`;
   svg.innerHTML = s; pathEl = svg.querySelector('#pth'); duck = svg.querySelector('#duck');
   // the length along the path where each level sits
   const L = pathEl.getTotalLength(); lens = pts.map(([x,y]) => { let best = 0, bd = 1e9; for (let l = 0; l <= L; l += 2) { const p = pathEl.getPointAtLength(l), dd = (p.x-x)**2 + (p.y-y)**2; if (dd < bd) { bd = dd; best = l; } } return best; });
   pos = lens[cur]; place(); mark();
 }
-function place() { const p = pathEl.getPointAtLength(pos), q = pathEl.getPointAtLength(Math.min(pathEl.getTotalLength(), pos + 1)); const flip = q.x < p.x - .01 ? -1 : 1;
-  duck.setAttribute('transform', `translate(${p.x} ${p.y - 34}) scale(${flip} 1)`); }
+function place() { const p = pathEl.getPointAtLength(pos), q = pathEl.getPointAtLength(Math.min(pathEl.getTotalLength(), pos + 1)); duck.setAttribute('transform', `translate(${p.x} ${p.y - 52})`); }
 function mark() { svg.querySelectorAll('.node').forEach((n, j) => n.classList.toggle('on', j === cur)); const g = G[cur];
   card.innerHTML = `<img src="${g.shot}" alt=""><div class="b"><small>Level ${cur+1} · ${g.kind}</small><h2>${g.name}</h2><p>${g.line}</p><div class="row"><span class="meta">${g.engine} · ${g.made}</span><a href="${G.url(g)}">Enter level &rarr;</a></div></div>`;
   card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
 function go(i) { i = Math.max(0, Math.min(G.length - 1, i)); if (i === cur) return; cur = i; mark(); const from = pos, to = lens[i], dur = Math.min(1400, 300 + Math.abs(to - from) * 1.4), t0 = performance.now();
   cancelAnimationFrame(raf); const step = t => { const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2*k*k : 1 - (-2*k + 2)**2 / 2; pos = from + (to - from) * e; place();
-    duck.firstElementChild.nextElementSibling.setAttribute('cy', -6 - Math.abs(Math.sin(k * 18)) * 3); if (k < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+    duck.querySelector('.tok').setAttribute('transform', `translate(0 ${-Math.abs(Math.sin(k * 14)) * 5})`); if (k < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
 svg.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) { const i = +n.dataset.i; if (i === cur) location.href = G.url(G[i]); else go(i); } });
 svg.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(+n.dataset.i); } });
 G.lr(d => go(cur + d), { vert: true });

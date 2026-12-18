@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Concept: Card table · Anish Goel</title><script src="g.js"></script>
 <style>
-.felt{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#1f5a40 0%,#143a2a 55%,#0c2219 100%);overflow:hidden}
-.felt::before{content:"";position:absolute;inset:4vmin;border:2px solid rgba(243,168,59,.18);border-radius:46% / 40%;pointer-events:none}
+.felt{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#24262c 0%,#17181c 55%,#0e0f11 100%);overflow:hidden}
+.felt::before{content:"";position:absolute;inset:4vmin;border:2px solid rgba(229,90,36,.22);border-radius:46% / 40%;pointer-events:none}
 .tag{position:absolute;left:50%;top:13%;transform:translateX(-50%);text-align:center;color:rgba(239,226,196,.55);pointer-events:none}
 .tag small{font:700 11px var(--ui);letter-spacing:.2em;text-transform:uppercase}.tag h1{margin:4px 0 0;font:400 clamp(22px,3vw,36px) var(--game);color:rgba(239,226,196,.8)}
 .hand{position:absolute;left:50%;bottom:-6vh;width:0;height:0}
@@ -27,14 +27,14 @@
 @media (max-width:760px){.card{--cw:clamp(96px,26vw,130px)}.card.play{--cw:min(72vw,280px)}.tag{top:9%}.hint{display:none}}
 </style></head><body>
 <main class="felt" aria-label="Game design: card table">
-  <div class="tag"><small>Your hand</small><h1>Play a card</h1></div>
+  <div class="tag"><small>Anish's games</small><h1>Pick one up</h1></div>
   <div class="hand" id="hand"></div>
   <p class="hint">Click a card to play it, or &larr; &rarr; · click it again to return</p>
 </main>
 <script>
 G.nav('table');
-const hand = document.getElementById('hand'), suits = ['♠','♥','♦','♣'];
-hand.innerHTML = G.map((g, i) => `<button class="card" style="--h:${g.hue}" aria-label="Play ${g.name}"><span class="in"><span class="f" style="background-image:url(${g.art})"><i>${suits[i]}</i><em>${g.name}</em></span>
+const hand = document.getElementById('hand');
+hand.innerHTML = G.map((g, i) => `<button class="card" style="--h:${g.hue}" aria-label="Play ${g.name}"><span class="in"><span class="f" style="background-image:url(${g.art})"><i>${String(i+1).padStart(2,'0')}</i><em>${g.name}</em></span>
   <span class="bk"><img src="${g.shot}" alt=""><small>${g.kind}</small><b>${g.name}</b><p>${g.line}</p><span>${g.engine} · ${g.made}</span><a href="${G.url(g)}" tabindex="-1">Open case study &rarr;</a></span></span></button>`).join('');
 const cards = [...hand.children]; let cur = -1;
 function lay() { const ph = innerWidth < 760, n = cards.length, sp = ph ? 13 : 10, gap = ph ? 52 : Math.min(120, innerWidth * .09), H = innerHeight;
