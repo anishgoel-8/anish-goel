@@ -1064,7 +1064,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
     sunTime.textContent = `${hr24 % 12 || 12}:${String(min).padStart(2, '0')} ${hr24 >= 12 ? 'PM' : 'AM'}`; renderFrame(); }
   sunSlider.addEventListener('input', updateSun); updateSun();
   // loading screen: Anish's name writes itself in his hand while a counter runs 0 to 100, holds on 100, then the name glides up into its place on the page
-  { const L = $('#kloader'); if (RM || !L || matchMedia('(max-width:720px)').matches) { L && L.remove(); } else { slab.style.opacity = '0'; document.body.classList.add('kl-wait');
+  { const L = $('#kloader'); let seen = false; try { seen = !!sessionStorage.getItem('klSeen'); sessionStorage.setItem('klSeen', '1'); } catch (_) {}
+    if (RM || !L || seen || matchMedia('(max-width:720px)').matches) { L && L.remove(); } else { slab.style.opacity = '0'; document.body.classList.add('kl-wait');
       const real = document.querySelector('.w3-top .wname'), copy = real.cloneNode(true);
       copy.innerHTML = copy.innerHTML.replace(/wo-name/g, 'wo-name-l'); copy.style.setProperty('--at', '0s');
       let span = 0; copy.querySelectorAll('.wo path').forEach(pt => { const d = parseFloat(pt.style.getPropertyValue('--d')) || 0, t = parseFloat(pt.style.getPropertyValue('--t')) || 0; span = Math.max(span, d + t); });
