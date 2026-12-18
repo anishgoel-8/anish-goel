@@ -235,6 +235,6 @@ const PAGES = {
     after: [{ h: 'Made with', tools: ['Photoshop', 'Collage', 'Concept development', 'Visual communication'] }],
   },
   lyricwave: {
-    after: [{ h: 'Made with', tools: ['Electron', 'Capacitor', 'JavaScript', 'Spotify Web API', 'LRCLIB', 'Web Audio'] }],
+    after: [{ h: 'Made with', tools: ['Electron', 'Capacitor', 'JavaScript', 'Spotify Web API', 'LRCLIB', 'Genius', 'Web Audio', 'Canvas', 'Equalizer APO', 'IndexedDB'] }],
   },
 };
