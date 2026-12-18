@@ -588,6 +588,15 @@ html.gaming{overflow:hidden}
   .w3-action-row{justify-content:space-between}
   .w3-sun-wrap{justify-content:space-between}.w3-sun-wrap input{flex:1}
   .w3-h{font-size:clamp(30px,8.6vw,42px)}
+  /* phone card: one clear action, no slider; the card follows the phone's tilt */
+  .w3-sun-wrap,.w3-dna{display:none}
+  .w3-stage{padding-bottom:104px}
+  .w3-bottom{gap:16px}
+  .w3-action-row{gap:10px}
+  .w3-spin-btn{width:52px;height:52px;padding:0;border-radius:50%;font-size:0;flex:none;display:grid;place-items:center}
+  .w3-spin-btn::before{content:"\21BB";font-size:22px;line-height:1}
+  .w3-cta{flex:1;justify-content:center;min-height:52px;font-size:15px}
+  .w3-face-link{width:46px;height:46px}
   .w3-watermark{font-size:58vw;align-items:flex-start;padding-top:22svh}
 }
 
@@ -1041,6 +1050,13 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
     sunTime.textContent = `${hr24 % 12 || 12}:${String(min).padStart(2, '0')} ${hr24 >= 12 ? 'PM' : 'AM'}`; renderFrame(); }
   sunSlider.addEventListener('input', updateSun); updateSun();
   // the intro: deck shuffle, top card picked; the slab takes over when that card turns edge-on
+  // phones: the card leans with the phone (gyroscope); iPhone asks once, on the first tap
+  if (matchMedia('(hover:none)').matches && 'DeviceOrientationEvent' in window && !RM) {
+    const onTilt = e => { if (e.beta == null) return; if (dragging) return; tiltX = Math.max(-14, Math.min(14, (e.beta - 40) * -.35)); lean = Math.max(-16, Math.min(16, e.gamma * .5)); renderFrame(); };
+    const start = () => addEventListener('deviceorientation', onTilt, { passive: true });
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') arena.addEventListener('pointerup', () => DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') start(); }).catch(() => {}), { once: true });
+    else start(); }
+  $('#w3SpinBtn').setAttribute('aria-label', 'Spin 180°');
   if (!RM) { slab.classList.add('intro'); setTimeout(() => { slab.classList.remove('intro'); $('#deck').classList.add('gone'); renderFrame(); }, 2400); } else $('#deck').classList.add('gone');
 }
 /* the phone UX file */
