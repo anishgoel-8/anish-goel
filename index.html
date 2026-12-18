@@ -620,7 +620,7 @@ html.gaming{overflow:hidden}
 @keyframes dk-pick{0%{transform:none}45%{transform:translateY(-10%) scale(1.05)}100%{transform:translateY(-4%) scale(1.03) rotateY(90deg);opacity:0}}
 .w3-slab.intro{animation:slab-in .24s var(--out) both}
 @keyframes slab-in{0%{opacity:0;transform:rotateY(-90deg)}100%{opacity:1}}
-@media(max-width:720px){.deck{width:min(60vw,260px)}}
+@media(max-width:720px){.kloader{display:none}}
 @media (prefers-reduced-motion:reduce){.kloader{display:none}}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
@@ -1060,7 +1060,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
     sunTime.textContent = `${hr24 % 12 || 12}:${String(min).padStart(2, '0')} ${hr24 >= 12 ? 'PM' : 'AM'}`; renderFrame(); }
   sunSlider.addEventListener('input', updateSun); updateSun();
   // loading screen: shuffle until the page has loaded (at least a beat, at most 2.5 s), then pick the top card; the card turns into the real one
-  { const L = $('#kloader'); if (RM || !L) { L && L.remove(); } else { slab.style.opacity = '0';
+  { const L = $('#kloader'); if (RM || !L || matchMedia('(max-width:720px)').matches) { L && L.remove(); } else { slab.style.opacity = '0';
       const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
       const wait = ms => new Promise(r => setTimeout(r, ms));
       Promise.race([Promise.all([loaded, wait(450)]), wait(1600)]).then(() => { L.classList.add('done');
