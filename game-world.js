@@ -20,7 +20,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, LOW ? 1 : 1.25));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x070814);
   scene.fog = new THREE.FogExp2(0x0a0b1a, .016);
@@ -31,7 +31,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   // ---------- helpers ----------
   const M = {};
   const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? .6, metalness: o.m ?? .05, emissive: o.e ?? 0x000000, emissiveIntensity: o.ei ?? 1, map: o.map || null, roughnessMap: o.rmap || null, transparent: !!o.op, opacity: o.op ?? 1 });
-  const neon = (c, k = 3) => M['n' + c + k] || (M['n' + c + k] = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k, roughness: .3, toneMapped: true }));
+  const neon = (c, k = 3) => M['n' + c + k] || (M['n' + c + k] = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k * .55, roughness: .3, toneMapped: true }));
   const cnv = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   const noise = (x, w, h, a) => { const d = x.getImageData(0, 0, w, h), p = d.data; for (let i = 0; i < p.length; i += 4) { const n = (Math.random() - .5) * a; p[i] += n; p[i + 1] += n; p[i + 2] += n; } x.putImageData(d, 0, 0); };
   const txt = (font, s, size, mat, o = {}) => text3D(font, s, mat, { size, depth: o.depth ?? size * .2, curve: font === HAND ? 2 : 4, align: o.align || 'center' });
@@ -102,7 +102,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   // shop windows glowing from inside
   [-1, 1].forEach(sd => {
     add(new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.3, .1), frameM), sd * 5.4, 1.75, FZ + .21);
-    add(new THREE.Mesh(new THREE.PlaneGeometry(4, 2.1), new THREE.MeshStandardMaterial({ color: 0x1a0c2a, emissive: sd < 0 ? 0x6a2aa8 : 0x2a5ab0, emissiveIntensity: .35, roughness: .05, metalness: .5 })), sd * 5.4, 1.75, FZ + .27);
+    add(new THREE.Mesh(new THREE.PlaneGeometry(4, 2.1), new THREE.MeshStandardMaterial({ color: 0x1a0c2a, emissive: sd < 0 ? 0x6a2aa8 : 0x2a5ab0, emissiveIntensity: .2, roughness: .05, metalness: .5 })), sd * 5.4, 1.75, FZ + .27);
   });
   const openT = txt(UI, 'OPEN', .4, neon(0x39ffb6, 5)); add(openT, 5.4, 1.55, FZ + .3);
   // awning lamps over the door
@@ -134,8 +134,8 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   const dustP = new THREE.Points(dustG, new THREE.PointsMaterial({ color: 0xd8ccff, size: .018, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(dustP);
   // neon signs on the walls
   const coin = txt(HAND, 'insert coin', .75, neon(0xffd34d, 5), { depth: .08 }); add(coin, 2.6, 3.1, FZ - D + .2);
-  const hi = txt(HAND, 'high score: you', .38, neon(0x3df2ff, 4), { depth: .05 }); hi.rotation.y = -Math.PI / 2; add(hi, W / 2 - .2, 3.3, -4.5);
-  const play = txt(HAND, 'press start', .38, neon(0xe55a24, 4), { depth: .05 }); play.rotation.y = Math.PI / 2; add(play, -W / 2 + .2, 3.3, -4.5);
+  
+  
   const exitT = txt(UI, 'EXIT', .22, neon(0xff3344, 4), { depth: .03 }); exitT.rotation.y = Math.PI; add(exitT, 0, 3.15, FZ - .25);
   add(new THREE.Mesh(new THREE.BoxGeometry(.7, .34, .06), std(0x0a0a0f)), 0, 3.24, FZ - .2);
   // the doodled photo, framed
@@ -223,10 +223,12 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
   add(new THREE.Mesh(new THREE.PlaneGeometry(.4, .2), neon(0x39ffb6, 2)), -8.04, 1.3, .9).rotation.y = Math.PI / 2;
   box(-8.8, -8, .6, 1.2);
 
+  // a calmer room: every lamp at about 60%
+  scene.traverse(o => { if (o.isPointLight) o.intensity *= .62; });
   // ---------- post: bloom, a little grain, vignette and fringing ----------
   const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: LOW ? 0 : 4 }));
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .42, .4, .92); composer.addPass(bloom);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .24, .35, .95); composer.addPass(bloom);
   const lens = new ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value: 0 }, amt: { value: .0016 } }, vertexShader: crtVS,
     fragmentShader: `uniform sampler2D tDiffuse; uniform float t, amt; varying vec2 vUv;
       float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -313,7 +315,7 @@ export async function startArcade({ canvas, games, onPlay, onNear, onExit }) {
     if (best !== near) { near = best; hud.classList.toggle('aim', near >= 0); if (near >= 0) promptName.textContent = 'Play ' + games[near].name; onNear && onNear(near >= 0 ? games[near] : null); }
       cabinets.forEach((c, i) => { c.screenM.uniforms.on.value += ((i === near ? 1 : 0) - c.screenM.uniforms.on.value) * Math.min(1, dt * 6); });
     scene.children.forEach(o => { if (o.isGroup) o.children.forEach(m => { if (m.material && m.material.uniforms && m.material.uniforms.t) m.material.uniforms.t.value = t; }); });
-    if (!RM) { const f = Math.random() < .012 ? .3 : 1; signT.material.emissiveIntensity = 6 * f; signLight.intensity = 26 * f;
+    if (!RM) { 
       const p = dustG.attributes.position.array; for (let i = 1; i < p.length; i += 3) { p[i] += dt * .05; if (p[i] > H) p[i] = 0; } dustG.attributes.position.needsUpdate = true; }
     lens.uniforms.t.value = t;
     composer.render(dt);

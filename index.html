@@ -924,7 +924,7 @@ let arcade = null, arcadeBooting = false;
 const abox = $('#arcadebox'), gcard = $('#gcard');
 async function bootArcade(){ if (arcadeBooting) return; arcadeBooting = true;
   await document.fonts.load('40px "Anish Hand"');
-  const { startArcade } = await import('./game-world.js');
+  const { startArcade } = await import('./game-world.js?v=2');
   arcade = await startArcade({ canvas: $('#gamegl'), games: GAMES,
     onNear: g => $('#aplay').classList.toggle('on', !!g),
     onExit: () => { if (gcard.hidden) enterArcade(false); },
