@@ -549,6 +549,7 @@ html.gaming{overflow:hidden}
 .land.s-gm .wm .wm-ux{opacity:0;transform:translateX(-4%)}.land.s-gm .wm .wm-gm{opacity:.05;transform:none}
 .stage{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .flip{position:relative;cursor:grab}.flip.grab{cursor:grabbing}
+.fcard{will-change:transform}
 .fcard{transition:none}
 .face.front{transform:translateZ(9px)}
 .face.back{transform:rotateY(180deg) translateZ(9px)}
@@ -921,7 +922,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
 /* the card is a monolith: drag or flick it to spin, it settles on a face; tap (phone) or the arrow keys flip it; the button opens whichever side is up */
 { const stage = $('#stage'), flip = $('#flip'), fc = $('#fcard'), front = fc.querySelector('.front'), back = fc.querySelector('.back'), btn = $('#gobtn'), shadow = $('#fshadow'), land = $('#land');
   const sheens = fc.querySelectorAll('.sheen'), TOUCH = matchMedia('(hover:none)').matches;
-  let side = null, touched = false, angle = 0, vel = 0, target = null, dragging = false, moved = 0, lastX = 0, rx = 0, lean = 0, raf = 0;
+  let side = null, touched = false, angle = 0, vel = 0, target = null, dragging = false, moved = 0, lastX = 0, pend = 0, rx = 0, lean = 0, rxT = 0, leanT = 0, raf = 0;
   const setSide = s => { if (s === side) return; side = s;
     stage.classList.toggle('on-ux', s === 'ux'); stage.classList.toggle('on-gm', s === 'gm'); land.classList.toggle('s-gm', s === 'gm');
     front.style.pointerEvents = s === 'ux' ? '' : 'none'; back.style.pointerEvents = s === 'gm' ? '' : 'none';
@@ -933,26 +934,30 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
     const sx = (Math.sin(rad) * 70).toFixed(1); sheens[0].style.setProperty('--shx', sx + '%'); sheens[1].style.setProperty('--shx', (-sx) + '%');
     const n = ((angle % 360) + 360) % 360; setSide(n > 90 && n < 270 ? 'gm' : 'ux'); };
   const snap = () => { target = Math.round(angle / 180) * 180; vel = 0; };
-  const loop = () => { raf = 0; let more = false;
-    if (!dragging) {
-      if (target !== null) { const d = target - angle; angle += d * .12; if (Math.abs(d) < .05) { angle = target; target = null; } else more = true; }
-      else if (Math.abs(vel) > .05) { angle += vel; vel *= .94; if (Math.abs(vel) < .4) snap(); more = true; } }
-    draw(); if (more) raf = requestAnimationFrame(loop); };
+  // one frame-synced loop: drag input, momentum, settling and the pointer tilt all ease here, so nothing steps
+  const loop = () => { raf = 0;
+    if (dragging) { if (pend) { vel = pend * .6; angle += vel; pend = 0; } else vel *= .8; }
+    else if (target !== null) { const d = target - angle; angle += d * .14; if (Math.abs(d) < .04) { angle = target; target = null; } }
+    else if (Math.abs(vel) > .02) { angle += vel; vel *= .935; if (Math.abs(vel) < .35) snap(); }
+    rx += (rxT - rx) * .14; lean += (leanT - lean) * .14;
+    draw();
+    if (dragging || target !== null || Math.abs(vel) > .02 || Math.abs(rxT - rx) > .02 || Math.abs(leanT - lean) > .02) raf = requestAnimationFrame(loop); };
   const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
   window.flipTo = s => { const k = Math.round(angle / 180), here = ((k % 2) + 2) % 2 === 0 ? 'ux' : 'gm';
-    target = (here === s ? k : k + 1) * 180; if (RM) { angle = target; target = null; } wake(); };
+    target = (here === s ? k : k + 1) * 180; vel = 0; if (RM) { angle = target; target = null; } wake(); };
   draw();
   $('#fhint').innerHTML = TOUCH ? 'Swipe to spin it <i>·</i> open it below' : 'Drag to spin it <i>·</i> click to open it';
-  flip.addEventListener('pointerdown', e => { if (e.button) return; dragging = true; moved = 0; target = null; vel = 0; lastX = e.clientX; touched = true; flip.classList.add('grab'); });
+  flip.addEventListener('pointerdown', e => { if (e.button) return; dragging = true; moved = 0; pend = 0; target = null; vel = 0; lastX = e.clientX; touched = true; leanT = 0; flip.classList.add('grab');
+    wake(); });
   addEventListener('pointermove', e => {
-    if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
-      if (moved > 6) { if (!flip.hasPointerCapture?.(e.pointerId)) try { flip.setPointerCapture(e.pointerId); } catch (_) {} vel = dx * .55; angle += vel; draw(); } return; }
-    if (TOUCH) return; const r = flip.getBoundingClientRect(); if (e.clientY < r.top - 120 || e.clientY > r.bottom + 120) return;
-    rx = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height)) * -8;
-    lean = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width)) * 7; if (!raf) draw(); });
+    if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); pend += dx;
+      if (moved > 4 && !flip.hasPointerCapture?.(e.pointerId)) try { flip.setPointerCapture(e.pointerId); } catch (_) {} wake(); return; }
+    if (TOUCH) return; const r = flip.getBoundingClientRect(); if (e.clientY < r.top - 140 || e.clientY > r.bottom + 140) { rxT = 0; leanT = 0; wake(); return; }
+    rxT = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height)) * -9;
+    leanT = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width)) * 8; wake(); }, { passive: true });
   const release = () => { if (!dragging) return; dragging = false; flip.classList.remove('grab'); if (Math.abs(vel) < .5) snap(); wake(); };
   addEventListener('pointerup', release); addEventListener('pointercancel', release);
-  flip.addEventListener('pointerleave', () => { if (dragging) return; rx = 0; lean = 0; wake(); });
+  flip.addEventListener('pointerleave', () => { if (dragging) return; rxT = 0; leanT = 0; wake(); });
   // a drag is not a click; on phones a plain tap spins it half a turn
   fc.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; return; }
     if (TOUCH) { e.preventDefault(); e.stopPropagation(); flipTo(side === 'ux' ? 'gm' : 'ux'); } }, true);
@@ -960,7 +965,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
     if (e.key === 'ArrowLeft' || e.key === 'Home') next = 'ux'; if (e.key === 'ArrowRight' || e.key === 'End') next = 'gm';
     if (!next || next === side) return; e.preventDefault(); touched = true; flipTo(next); (next === 'ux' ? front : back).focus(); });
   // one turn on its own so people see there are two sides
-  if (!RM) setTimeout(() => { if (touched || scrollY > 10) return; vel = 9; wake(); }, 1900);
+  if (!RM) setTimeout(() => { if (touched || scrollY > 10) return; vel = 9.5; wake(); }, 1900);
 }
 /* the phone UX file */
 { const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
