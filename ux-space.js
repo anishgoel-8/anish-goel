@@ -38,7 +38,9 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   // ---------- kit ----------
   const MC = {};
   const mat = (c, e = .25, r = .55) => MC[c + '|' + e] || (MC[c + '|' + e] = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: e, roughness: r, metalness: .05 }));
-  const TXT = mat(0xe6e6e6, .35), WHITE = mat(0xffffff, .5), MUTED = mat(0x9a9a9a, .25), PANEL = mat(0x2c2c2c, 0, .85), FIELD = mat(0x383838, .05, .8),
+  const TXT = mat(0xe6e6e6, .35), WHITE = mat(0xffffff, .5), MUTED = mat(0x9a9a9a, .25),
+    // text that sits straight on the canvas (not on a panel) gets its own materials, so a light canvas can turn it dark
+    CVT = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: .5, roughness: .55 }), CVM = new THREE.MeshStandardMaterial({ color: 0x9a9a9a, emissive: 0x9a9a9a, emissiveIntensity: .25, roughness: .55 }), PANEL = mat(0x2c2c2c, 0, .85), FIELD = mat(0x383838, .05, .8),
     LINE = mat(0x3d3d3d, .05), BLU = mat(BLUE, .45, .4), ORANGE = mat(0xff8a65, .4), PNK = mat(PINK, .5), PUR = mat(PURPLE, .45);
   const glass = (c, o) => new THREE.MeshStandardMaterial({ color: c, transparent: true, opacity: o, roughness: .6 });
   function rbox(w, h, d, r, m) {
@@ -50,6 +52,8 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     g.translate(0, 0, -d / 2 + bev);
     const mesh = new THREE.Mesh(g, m); mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
   }
+  const inkFor = light => { CVT.color.set(light ? 0x1a1a1c : 0xffffff); CVT.emissive.set(light ? 0x000000 : 0xffffff); CVM.color.set(light ? 0x4a4640 : 0xc2bcb0); CVM.emissive.set(light ? 0x000000 : 0xc2bcb0); };
+  inkFor(document.documentElement.dataset.cvlight === '1'); addEventListener('uxcanvas', () => inkFor(document.documentElement.dataset.cvlight === '1'));
   function put(group, font, str, size, m, x, y, z, opts = {}) {
     const t = text3D(font, str, m, { size, depth: opts.depth ?? size * .22, curve: font === HAND ? 2 : 4, align: opts.align || 'left' });
     t.position.set(x, y - size * .78, z); group.add(t); return t;
@@ -110,7 +114,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     img.position.z = .04; g.add(img);
     const hit = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH), new THREE.MeshBasicMaterial({ visible: false })); hit.position.z = .05; g.add(hit);
     g.add(rbox(FW + .02, FH + .02, .07, .03, mat(new THREE.Color(p.bg || '#141414').getHex(), 0, .8)));
-    put(g, UI, p.name, .16, MUTED, -FW / 2, FH / 2 + .36, 0);
+    put(g, UI, p.name, .16, CVM, -FW / 2, FH / 2 + .36, 0);
     const sel = new THREE.Group(); sel.visible = false;
     sel.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(FW + .06, FH + .06)), new THREE.LineBasicMaterial({ color: BLUE })));
     for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]]) { const h = rbox(.14, .14, .05, .02, WHITE); h.position.set(a * (FW / 2 + .03), b * (FH / 2 + .03), .07); sel.add(h); }
@@ -127,8 +131,8 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   // the title piece at the centre
   {
     const g = new THREE.Group();
-    put(g, HAND, 'UX', 1.9, WHITE, 0, 2.1, 0, { align: 'center', depth: .3 });
-    put(g, UI, "Anish's files  /  UX", .24, MUTED, 0, -.05, 0, { align: 'center' });
+    put(g, HAND, 'UX', 1.9, CVT, 0, 2.1, 0, { align: 'center', depth: .3 });
+    put(g, UI, "Anish's files  /  UX", .24, CVM, 0, -.05, 0, { align: 'center' });
         makePiece(g, 6.5, 3.4, { title: 'UX', kind: 'title' });
   }
   // project pieces: a frame and its Design panel
@@ -145,8 +149,8 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   function autoLayout() {
     const g = new THREE.Group(), W = 6.2, H = 2.6;
     const fr = rbox(W, H, .08, .08, mat(0x262626, 0, .8)); g.add(fr);
-    put(g, UI, 'Auto layout', .2, WHITE, -W / 2, H / 2 + .55, 0);
-    put(g, UI, 'Drag the pink handle to change the gap', .13, MUTED, -W / 2, H / 2 + .25, 0);
+    put(g, UI, 'Auto layout', .2, CVT, -W / 2, H / 2 + .55, 0);
+    put(g, UI, 'Drag the pink handle to change the gap', .13, CVM, -W / 2, H / 2 + .25, 0);
     const cards = [0, 1, 2].map(k => { const c = rbox(1.4, 1.5, .14, .12, mat([0x3a3a3a, 0x3a3a3a, 0x3a3a3a][k], .05, .7)); g.add(c); const bar = rbox(.9, .14, .03, .05, k === 1 ? BLU : FIELD); bar.position.set(0, .45, .08); c.add(bar); const l1 = rbox(1, .08, .02, .03, LINE); l1.position.set(0, .1, .08); c.add(l1); const l2 = rbox(.7, .08, .02, .03, LINE); l2.position.set(-.15, -.08, .08); c.add(l2); return c; });
     const gapMarks = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(1, .5, .02), glass(PINK, .35)); g.add(m); return m; });
     const gapLabel = new THREE.Group(); g.add(gapLabel);
@@ -171,8 +175,8 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   // ---------- feature: components ----------
   function components() {
     const g = new THREE.Group();
-    put(g, UI, 'Components', .2, WHITE, -3.1, 2.15, 0);
-    put(g, UI, 'Recolor the main component. Every instance follows.', .13, MUTED, -3.1, 1.85, 0);
+    put(g, UI, 'Components', .2, CVT, -3.1, 2.15, 0);
+    put(g, UI, 'Recolor the main component. Every instance follows.', .13, CVM, -3.1, 1.85, 0);
     const mkBtn = (main) => { const b = new THREE.Group(); const body = rbox(2, .62, .12, .16, mat(BLUE, .45, .4)); b.add(body); put(b, UI, 'Hire Anish', .17, WHITE, 0, .1, .08, { align: 'center' }); b.userData.body = body; return b; };
     const main = mkBtn(true); main.position.set(-1.6, .75, 0); g.add(main);
     const dia = new THREE.Mesh(new THREE.OctahedronGeometry(.14, 0), PUR); dia.position.set(-2.75, 1.25, .1); g.add(dia);
@@ -193,8 +197,8 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   function penTool() {
     const g = new THREE.Group(), W = 6, H = 3.2;
     const board = rbox(W, H, .06, .1, mat(0x242424, 0, .9)); g.add(board);
-    put(g, UI, 'Pen tool', .2, WHITE, -W / 2, H / 2 + .55, 0);
-    put(g, UI, 'Click the board to place anchor points', .13, MUTED, -W / 2, H / 2 + .25, 0);
+    put(g, UI, 'Pen tool', .2, CVT, -W / 2, H / 2 + .55, 0);
+    put(g, UI, 'Click the board to place anchor points', .13, CVM, -W / 2, H / 2 + .25, 0);
     const pts = [new THREE.Vector3(-2.2, -.6, .06), new THREE.Vector3(-.8, .8, .06), new THREE.Vector3(.6, -.5, .06)];
     const anchors = new THREE.Group(), pathG = new THREE.Group(); g.add(anchors, pathG);
     function redraw() {
@@ -215,8 +219,8 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   function comments() {
     const g = new THREE.Group(), W = 6, H = 3.2;
     const zone = rbox(W, H, .05, .1, mat(0x242424, 0, .9)); g.add(zone);
-    put(g, UI, 'Comments', .2, WHITE, -W / 2, H / 2 + .55, 0);
-    put(g, UI, 'Click anywhere on the board to leave a comment', .13, MUTED, -W / 2, H / 2 + .25, 0);
+    put(g, UI, 'Comments', .2, CVT, -W / 2, H / 2 + .55, 0);
+    put(g, UI, 'Click anywhere on the board to leave a comment', .13, CVM, -W / 2, H / 2 + .25, 0);
     const notes = ['love this', 'ship it', 'hire him', 'nice spacing', 'more of this', 'clean', 'ok this is good'];
     const pins = new THREE.Group(); g.add(pins); let n = 0;
     function pin(x, y, who, txt, col) {
