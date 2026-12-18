@@ -412,7 +412,7 @@ html.gaming{overflow:hidden}
   .pickrow .gobtn,.pickrow .allbtn{padding:0 12px;font-size:14px;text-align:center;line-height:1.25}
   /* UX file */
   .uxm{position:relative;z-index:5;background:#1e1e1e;color:#e6e6e6;font-family:var(--ui);padding:0 0 calc(28px + env(safe-area-inset-bottom));min-height:100svh;
-    background-image:radial-gradient(90% 420px at 0% 100%,rgba(229,90,36,.16),transparent 70%),radial-gradient(80% 380px at 100% 0%,rgba(243,168,59,.1),transparent 70%),radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px);background-size:100% 1100px,100% 1100px,18px 18px;background-repeat:repeat-y,repeat-y,repeat}
+    background-image:linear-gradient(rgba(236,230,216,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(236,230,216,.07) 1px,transparent 1px),linear-gradient(rgba(236,230,216,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(236,230,216,.025) 1px,transparent 1px);background-size:96px 96px,96px 96px,12px 12px,12px 12px}
   .uxm-bar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;height:52px;padding:0 6px;background:rgba(44,44,44,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #3a3a3a;font-size:14px}
   .uxm-bar a{display:grid;place-items:center;width:44px;height:44px;color:#cfcfcf;font-size:20px;text-decoration:none;border-radius:10px}
   .uxm-bar a:active{background:#383838}
@@ -885,7 +885,7 @@ let world = null, booting = false;
 const phone = () => matchMedia('(max-width:900px)').matches;
 async function bootWorld(){ if (booting || PHONE.matches) return; booting = true;
   try { await document.fonts.load('40px "Anish Hand"');
-    const { startSpace } = await import('./ux-space.js?v=4');
+    const { startSpace } = await import('./ux-space.js?v=5');
     world = await startSpace({ canvas: $('#uxgl'), projects, onOpen: p => (window.ktGo || (u => location.href = u))(`work-${p.id}.html`),
       onFocus: name => { $('#uxback').classList.toggle('on', !!name); } });
     { let on = false; const sync = () => world.setPaused(!on || document.hidden);
