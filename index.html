@@ -545,6 +545,7 @@ html.gaming{overflow:hidden}
 .w3-top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .w3-top .head{margin:0}
 .w3-hint{font:600 11px "Jakarta","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.w3-stage{cursor:pointer}
 .w3-arena{position:relative;z-index:4;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1600px;cursor:grab;margin:10px 0}
 .w3-arena:active{cursor:grabbing}
 .w3-slab{position:relative;width:clamp(250px,26vw,360px);aspect-ratio:5/7;transform-style:preserve-3d;will-change:transform}
@@ -1058,6 +1059,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
   arena.addEventListener('pointerup', release); arena.addEventListener('pointercancel', release);
   const spin = () => { touched = true; const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake(); };
   $('#w3SpinBtn').addEventListener('click', spin);
+  // anywhere on the landing opens the side that is up (buttons and links keep their own job; a drag or flick is not a click; on phones a tap on the card flips it)
+  { let sx = 0, sy = 0; stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener('click', e => { if (e.target.closest('a,button,input,nav,h1')) return; if (Math.hypot(e.clientX - sx, e.clientY - sy) > 6) return;
+      if (e.target.closest('#w3Arena') && e.pointerType !== 'mouse' && matchMedia('(hover:none)').matches) return;
+      cta.click(); }); }
   window.flipTo = s => { if ((s === 'gm') !== (side === 'gm')) spin(); };
   slab.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); spin(); } });
   function updateSun(){ sunT = Number(sunSlider.value) / 100; const mins = Math.round(8 * 60 + sunT * 12 * 60), hr24 = Math.floor(mins / 60), min = mins % 60;
