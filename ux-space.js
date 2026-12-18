@@ -18,6 +18,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const scene = new THREE.Scene();
   scene.background = null;   // the blueprint grid and its anchors live behind the canvas (index.html), in Grid and Free space alike
   scene.fog = new THREE.Fog(BG, 22, 60);
+  { const cv = getComputedStyle(document.documentElement).getPropertyValue('--cv').trim(); if (cv) scene.fog.color.set(cv); addEventListener('uxcanvas', e => scene.fog.color.set(e.detail)); }
   // the canvas behind the file: Figma's dot grid, a vignette and two low warm glows in the brand colours (vermilion, marigold)
   function paintBg(w, h) {
     const c = document.createElement('canvas'), W = c.width = Math.max(2, Math.round(w / 2)), H = c.height = Math.max(2, Math.round(h / 2)), x = c.getContext('2d'), M = Math.max(W, H);
