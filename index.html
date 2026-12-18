@@ -604,13 +604,13 @@ html.gaming{overflow:hidden}
 .deck{position:absolute;left:50%;top:50%;width:clamp(250px,26vw,360px);aspect-ratio:5/7;transform:translate(-50%,-56%);pointer-events:none;z-index:6}
 .deck .dk{position:absolute;inset:0;border-radius:16px;background:repeating-linear-gradient(45deg,rgba(229,90,36,.08) 0 2px,transparent 2px 12px),#1b1714;box-shadow:0 0 0 8px #ece6d8,0 20px 40px -18px rgba(0,0,0,.8);display:grid;place-items:center}
 .deck .dk svg{width:34%}
-.deck .dk:nth-child(1){animation:dk-l 1.25s var(--out) both}.deck .dk:nth-child(2){animation:dk-r 1.25s var(--out) .06s both}
-.deck .dk:nth-child(3){animation:dk-l 1.25s var(--out) .12s both}.deck .dk:nth-child(4){animation:dk-r 1.25s var(--out) .18s both}
-.deck .dk:nth-child(5){animation:dk-top 1.9s var(--out) both}
+.deck .dk:nth-child(1){animation:dk-l .7s var(--out) both}.deck .dk:nth-child(2){animation:dk-r .7s var(--out) .04s both}
+.deck .dk:nth-child(3){animation:dk-l .7s var(--out) .08s both}.deck .dk:nth-child(4){animation:dk-r .7s var(--out) .12s both}
+.deck .dk:nth-child(5){animation:dk-top 1.05s var(--out) both}
 @keyframes dk-l{0%{transform:translateY(4px);opacity:1}35%{transform:translateX(-62%) rotate(-9deg);opacity:1}70%{transform:translateX(0) rotate(0);opacity:1}100%{transform:translateY(40px);opacity:0}}
 @keyframes dk-r{0%{transform:translateY(2px);opacity:1}35%{transform:translateX(62%) rotate(9deg);opacity:1}70%{transform:translateX(0) rotate(0);opacity:1}100%{transform:translateY(40px);opacity:0}}
 @keyframes dk-top{0%,55%{transform:none;opacity:1}75%{transform:translateY(-12%) scale(1.04);opacity:1}97%{opacity:1}100%{transform:translateY(-6%) scale(1.02) rotateY(90deg);opacity:0}}
-.w3-slab.intro{animation:slab-in .45s var(--out) 1.85s both}
+.w3-slab.intro{animation:slab-in .3s var(--out) 1.02s both}
 @keyframes slab-in{0%{opacity:0;transform:rotateY(-90deg)}100%{opacity:1}}
 .deck.gone{display:none}
 @media(max-width:720px){.deck{width:min(66vw,280px)}}
@@ -1057,7 +1057,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
     if (typeof DeviceOrientationEvent.requestPermission === 'function') arena.addEventListener('pointerup', () => DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') start(); }).catch(() => {}), { once: true });
     else start(); }
   $('#w3SpinBtn').setAttribute('aria-label', 'Spin 180°');
-  if (!RM) { slab.classList.add('intro'); setTimeout(() => { slab.classList.remove('intro'); $('#deck').classList.add('gone'); renderFrame(); }, 2400); } else $('#deck').classList.add('gone');
+  if (!RM) { slab.classList.add('intro'); setTimeout(() => { slab.classList.remove('intro'); $('#deck').classList.add('gone'); renderFrame(); }, 1400); } else $('#deck').classList.add('gone');
 }
 /* the phone UX file */
 { const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
