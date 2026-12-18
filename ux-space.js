@@ -247,6 +247,45 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   arrange();
   // Tidy up, like Figma's: every piece snaps into a neat grid facing you
   let tidy = false, aimTheta = null, aimPhi = null;
+  // ---------- the file behind the frames: what a real working file looks like around the finished screens ----------
+  // section boxes, low-fi wireframes, flow arrows, sticky notes in Anish's hand, redlines and comment pins, all faint
+  const board = (() => {
+    const S = 2048, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d');
+    let seed = 11; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const rr = (X, Y, W, H, r) => { x.beginPath(); x.roundRect ? x.roundRect(X, Y, W, H, r) : x.rect(X, Y, W, H); };
+    const HAND = '"Anish Hand", "Jakarta", sans-serif', UIF = '600 22px "Jakarta","Plus Jakarta Sans",system-ui,sans-serif';
+    // section frames
+    [['01  Research', 80, 90, 860, 620], ['02  Flows', 1040, 110, 900, 520], ['03  Wireframes', 120, 1060, 820, 760], ['04  Explorations', 1080, 1120, 860, 700]].forEach(([t, X, Y, W, H]) => {
+      x.setLineDash([14, 12]); x.strokeStyle = 'rgba(236,230,216,.16)'; x.lineWidth = 3; rr(X, Y, W, H, 18); x.stroke(); x.setLineDash([]);
+      x.fillStyle = 'rgba(236,230,216,.28)'; x.font = UIF; x.fillText(t, X + 6, Y - 16); });
+    // low-fi phone wireframes
+    const wire = (X, Y, s) => { x.strokeStyle = 'rgba(236,230,216,.2)'; x.lineWidth = 3; rr(X, Y, 150 * s, 300 * s, 22 * s); x.stroke();
+      x.fillStyle = 'rgba(236,230,216,.09)'; x.fillRect(X + 18 * s, Y + 30 * s, 114 * s, 70 * s);
+      for (let k = 0; k < 4; k++) x.fillRect(X + 18 * s, Y + (118 + k * 26) * s, (60 + R() * 54) * s, 10 * s);
+      rr(X + 18 * s, Y + 240 * s, 114 * s, 34 * s, 10 * s); x.fillStyle = 'rgba(245,185,90,.18)'; x.fill(); };
+    const wires = [[170, 1150], [400, 1170], [640, 1150], [210, 1490], [470, 1510], [1150, 230], [1420, 200], [1690, 230]];
+    wires.forEach(([X, Y], i) => wire(X, Y, i > 4 ? .95 : 1));
+    // flow arrows between screens
+    const arrow = (a, b, bend) => { x.strokeStyle = 'rgba(245,185,90,.32)'; x.lineWidth = 4; x.beginPath(); x.moveTo(a[0], a[1]);
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - bend; x.quadraticCurveTo(mx, my, b[0], b[1]); x.stroke();
+      const ang = Math.atan2(b[1] - my, b[0] - mx); x.fillStyle = 'rgba(245,185,90,.38)'; x.beginPath(); x.moveTo(b[0], b[1]);
+      x.lineTo(b[0] - 18 * Math.cos(ang - .45), b[1] - 18 * Math.sin(ang - .45)); x.lineTo(b[0] - 18 * Math.cos(ang + .45), b[1] - 18 * Math.sin(ang + .45)); x.fill(); };
+    arrow([1300, 380], [1415, 380], 60); arrow([1570, 380], [1685, 380], 60); arrow([325, 1300], [395, 1300], 40); arrow([555, 1300], [635, 1300], 40); arrow([700, 1460], [500, 1500], -50);
+    // sticky notes in his hand
+    const notes = [['where is the back button??', 140, 200, '#f3a83b'], ['5 users, 3 got lost here', 470, 180, '#ece6d8'], ['fewer taps.', 700, 420, '#e55a24'], ['v2 > v1 ?', 300, 470, '#f3a83b'],
+      ['make the goal obvious', 1180, 1220, '#ece6d8'], ['feel > features', 1500, 1300, '#f3a83b'], ['try a card?', 1300, 1560, '#e55a24'], ['ship it', 1700, 1640, '#ece6d8']];
+    notes.forEach(([t, X, Y, col], i) => { x.save(); x.translate(X, Y); x.rotate((R() - .5) * .14);
+      x.globalAlpha = .2; x.fillStyle = col; x.fillRect(0, 0, 210, 170); x.globalAlpha = .55; x.fillStyle = '#ece6d8'; x.font = '30px ' + HAND;
+      const words = t.split(' '); let line = '', ly = 50; for (const w of words) { if (x.measureText(line + w).width > 180) { x.fillText(line, 16, ly); line = ''; ly += 36; } line += w + ' '; } x.fillText(line, 16, ly); x.restore(); });
+    // redlines
+    x.strokeStyle = 'rgba(242,78,30,.35)'; x.fillStyle = 'rgba(242,78,30,.45)'; x.lineWidth = 2; x.font = '600 18px "Jakarta",system-ui,sans-serif';
+    [[1150, 560, 1300, 560, '24'], [1450, 160, 1450, 200, '16'], [180, 1840, 320, 1840, '8']].forEach(([a, b, c2, d, t]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.stroke(); x.fillText(t, (a + c2) / 2 - 8, (b + d) / 2 - 8); });
+    // comment pins
+    [[880, 260], [1860, 760], [880, 1660], [1960, 1980]].forEach(([X, Y]) => { x.fillStyle = 'rgba(229,90,36,.4)'; x.beginPath(); x.arc(X, Y, 16, 0, Math.PI * 2); x.fill(); x.beginPath(); x.moveTo(X - 10, Y + 10); x.lineTo(X - 16, Y + 24); x.lineTo(X + 2, Y + 14); x.fill(); });
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(7, 7); tex.anisotropy = 4;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(128, 128), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, fog: false }));
+    m.position.set(0, 0, -2.5); m.renderOrder = -1; scene.add(m); return m; })();
+
   function tidyHomes() {
     const proj = pieces.filter(p => p.kind === 'project'), feat = pieces.filter(p => p.kind === 'feature'), title = pieces.find(p => p.kind === 'title');
     const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 8.9, ch = 5.4, rows = Math.ceil(proj.length / cols);
@@ -350,6 +389,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     if (aimTheta !== null) { let d = aimTheta - theta; d = Math.atan2(Math.sin(d), Math.cos(d)); theta += d * .08; if (Math.abs(d) < .002) aimTheta = null; }
     if (aimPhi !== null) { phi += (aimPhi - phi) * .08; if (Math.abs(aimPhi - phi) < .002) aimPhi = null; }
     target.lerp(goalTarget, RM ? 1 : .07);
+    board.material.opacity += ((tidy ? .5 : 0) - board.material.opacity) * .08; board.visible = board.material.opacity > .01;
     scene.fog.near = tidy ? 400 : Math.max(22, radius * .9); scene.fog.far = tidy ? 500 : Math.max(60, radius * 2.2); radius += (goalRadius - radius) * (RM ? 1 : .07);
     camera.position.set(target.x + radius * Math.sin(phi) * Math.sin(theta), target.y + radius * Math.cos(phi), target.z + radius * Math.sin(phi) * Math.cos(theta));
     camera.lookAt(target);
