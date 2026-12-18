@@ -603,21 +603,25 @@ html.gaming{overflow:hidden}
   .w3-watermark{font-size:58vw;align-items:flex-start;padding-top:22svh}
 }
 
-/* intro: a deck shuffles, the top card is picked out and becomes the card */
-.deck{position:absolute;left:50%;top:50%;width:clamp(250px,26vw,360px);aspect-ratio:5/7;transform:translate(-50%,-56%);pointer-events:none;z-index:6}
+/* loading screen: the deck shuffles while the page loads, then the top card is picked and becomes the card */
+.kloader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#121316;transition:background .45s .25s,visibility 0s .8s}
+.kloader.done{background:transparent;visibility:hidden}
+.deck{position:relative;width:clamp(220px,24vw,330px);aspect-ratio:5/7;pointer-events:none}
 .deck .dk{position:absolute;inset:0;border-radius:16px;background:repeating-linear-gradient(45deg,rgba(229,90,36,.08) 0 2px,transparent 2px 12px),#1b1714;box-shadow:0 0 0 8px #ece6d8,0 20px 40px -18px rgba(0,0,0,.8);display:grid;place-items:center}
 .deck .dk svg{width:34%}
-.deck .dk:nth-child(1){animation:dk-l .7s var(--out) both}.deck .dk:nth-child(2){animation:dk-r .7s var(--out) .04s both}
-.deck .dk:nth-child(3){animation:dk-l .7s var(--out) .08s both}.deck .dk:nth-child(4){animation:dk-r .7s var(--out) .12s both}
-.deck .dk:nth-child(5){animation:dk-top 1.05s var(--out) both}
-@keyframes dk-l{0%{transform:translateY(4px);opacity:1}35%{transform:translateX(-62%) rotate(-9deg);opacity:1}70%{transform:translateX(0) rotate(0);opacity:1}100%{transform:translateY(40px);opacity:0}}
-@keyframes dk-r{0%{transform:translateY(2px);opacity:1}35%{transform:translateX(62%) rotate(9deg);opacity:1}70%{transform:translateX(0) rotate(0);opacity:1}100%{transform:translateY(40px);opacity:0}}
-@keyframes dk-top{0%,55%{transform:none;opacity:1}75%{transform:translateY(-12%) scale(1.04);opacity:1}97%{opacity:1}100%{transform:translateY(-6%) scale(1.02) rotateY(90deg);opacity:0}}
-.w3-slab.intro{animation:slab-in .3s var(--out) 1.02s both}
+.deck .dk:nth-child(odd){animation:shuf-l .9s var(--out) infinite}.deck .dk:nth-child(even){animation:shuf-r .9s var(--out) infinite}
+.deck .dk:nth-child(2){animation-delay:.05s}.deck .dk:nth-child(3){animation-delay:.1s}.deck .dk:nth-child(4){animation-delay:.15s}
+.deck .dk:nth-child(5){animation:none}
+@keyframes shuf-l{0%,100%{transform:none}40%{transform:translateX(-64%) rotate(-9deg)}}
+@keyframes shuf-r{0%,100%{transform:none}40%{transform:translateX(64%) rotate(9deg)}}
+.kloader.done .dk:not(:nth-child(5)){animation:dk-out .4s var(--out) forwards}
+.kloader.done .dk:nth-child(5){animation:dk-pick .6s var(--out) forwards}
+@keyframes dk-out{to{transform:translateY(60px);opacity:0}}
+@keyframes dk-pick{0%{transform:none}45%{transform:translateY(-10%) scale(1.05)}100%{transform:translateY(-4%) scale(1.03) rotateY(90deg);opacity:0}}
+.w3-slab.intro{animation:slab-in .32s var(--out) both}
 @keyframes slab-in{0%{opacity:0;transform:rotateY(-90deg)}100%{opacity:1}}
-.deck.gone{display:none}
-@media(max-width:720px){.deck{width:min(66vw,280px)}}
-@media (prefers-reduced-motion:reduce){.deck{display:none}.w3-slab.intro{animation:none}}
+@media(max-width:720px){.deck{width:min(60vw,260px)}}
+@media (prefers-reduced-motion:reduce){.kloader{display:none}}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
 <link rel="stylesheet" href="navbar.css?v=10" />
@@ -636,6 +640,7 @@ html.gaming{overflow:hidden}
   </ul></nav>
 </header>
 
+<div class="kloader" id="kloader" role="status" aria-label="Loading"><span class="sr">Loading</span><div class="deck" id="deck"><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i></div></div>
 <main id="top">
 <div class="landwrap" id="landwrap">
   <section class="land wrap" id="land" aria-label="Pick a side">
@@ -665,7 +670,6 @@ html.gaming{overflow:hidden}
         </div>
         <div class="w3-floor-shadow" id="w3Shadow" aria-hidden="true"></div>
         <p class="w3-phint" aria-hidden="true">Swipe to spin · tap to flip · tilt your phone</p>
-        <div class="deck" id="deck" aria-hidden="true"><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i></div>
       </div>
       <div class="w3-bottom">
         <div class="w3-title-block">
@@ -1055,15 +1059,13 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
   function updateSun(){ sunT = Number(sunSlider.value) / 100; const mins = Math.round(8 * 60 + sunT * 12 * 60), hr24 = Math.floor(mins / 60), min = mins % 60;
     sunTime.textContent = `${hr24 % 12 || 12}:${String(min).padStart(2, '0')} ${hr24 >= 12 ? 'PM' : 'AM'}`; renderFrame(); }
   sunSlider.addEventListener('input', updateSun); updateSun();
-  // the intro: deck shuffle, top card picked; the slab takes over when that card turns edge-on
-  // phones: the card leans with the phone (gyroscope); iPhone asks once, on the first tap
-  if (matchMedia('(hover:none)').matches && 'DeviceOrientationEvent' in window && !RM) {
-    const onTilt = e => { if (e.beta == null) return; if (dragging) return; tiltX = Math.max(-14, Math.min(14, (e.beta - 40) * -.35)); lean = Math.max(-16, Math.min(16, e.gamma * .5)); renderFrame(); };
-    const start = () => addEventListener('deviceorientation', onTilt, { passive: true });
-    if (typeof DeviceOrientationEvent.requestPermission === 'function') arena.addEventListener('pointerup', () => DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') start(); }).catch(() => {}), { once: true });
-    else start(); }
-  $('#w3SpinBtn').setAttribute('aria-label', 'Spin 180°');
-  if (!RM) { slab.classList.add('intro'); setTimeout(() => { slab.classList.remove('intro'); $('#deck').classList.add('gone'); renderFrame(); }, 1400); } else $('#deck').classList.add('gone');
+  // loading screen: shuffle until the page has loaded (at least a beat, at most 2.5 s), then pick the top card; the card turns into the real one
+  { const L = $('#kloader'); if (RM || !L) { L && L.remove(); } else { slab.style.opacity = '0';
+      const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      Promise.race([Promise.all([loaded, wait(900)]), wait(2500)]).then(() => { L.classList.add('done');
+        setTimeout(() => { slab.style.opacity = ''; slab.classList.add('intro'); }, 380);
+        setTimeout(() => { slab.classList.remove('intro'); L.remove(); renderFrame(); }, 900); }); } }
 }
 /* the phone UX file */
 { const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
