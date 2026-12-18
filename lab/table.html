@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Concept: Card table · Anish Goel</title><script src="g.js"></script>
+<style>
+.felt{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#1f5a40 0%,#143a2a 55%,#0c2219 100%);overflow:hidden}
+.felt::before{content:"";position:absolute;inset:4vmin;border:2px solid rgba(243,168,59,.18);border-radius:46% / 40%;pointer-events:none}
+.tag{position:absolute;left:50%;top:13%;transform:translateX(-50%);text-align:center;color:rgba(239,226,196,.55);pointer-events:none}
+.tag small{font:700 11px var(--ui);letter-spacing:.2em;text-transform:uppercase}.tag h1{margin:4px 0 0;font:400 clamp(22px,3vw,36px) var(--game);color:rgba(239,226,196,.8)}
+.hand{position:absolute;left:50%;bottom:-6vh;width:0;height:0}
+.card{position:absolute;left:0;top:0;width:var(--cw);aspect-ratio:5/7;margin-left:calc(var(--cw) / -2);border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 120%;transition:transform .5s cubic-bezier(.3,1.25,.5,1);perspective:1200px;--cw:clamp(130px,15vw,190px)}
+.card .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card .f,.card .bk{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;overflow:hidden;box-shadow:0 18px 40px -16px #000}
+.card .f{background:#efe2c4 center/cover no-repeat;border:6px solid #efe2c4}
+.card .f::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 55%)}
+.card .f em{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;font:400 14px/1.1 var(--game);font-style:normal;color:#fff;text-align:left}
+.card .f i{position:absolute;left:8px;top:6px;z-index:1;font:400 15px var(--game);font-style:normal;color:var(--h);text-shadow:0 1px 3px #000}
+.card .bk{transform:rotateY(180deg);background:#efe2c4;color:#1c1712;padding:14px;text-align:left;display:flex;flex-direction:column;border:6px solid var(--h)}
+.card .bk img{width:calc(100% + 28px);margin:-14px -14px 10px;aspect-ratio:16/9;object-fit:cover;display:block}
+.card .bk small{font:700 10px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:#7b6a4d}
+.card .bk b{font:400 19px/1.05 var(--game);margin:4px 0 6px}
+.card .bk p{font:400 13px/1.45 var(--serif);margin:0 0 8px;color:#4a3f30;flex:1;overflow:hidden}
+.card .bk span{font:600 11px var(--ui);color:#7b6a4d;margin-bottom:10px}
+.card .bk a{align-self:flex-start;background:#1c1712;color:#efe2c4;text-decoration:none;font:400 13px var(--game);padding:8px 12px;border-radius:8px}
+.card:not(.play):hover{transform:var(--t) translateY(-26px)!important}
+.card.play{z-index:5;--cw:clamp(230px,24vw,300px)}
+.card.play .in{transform:rotateY(180deg)}
+.hint{position:absolute;left:50%;transform:translateX(-50%);top:calc(13% + 64px);font:600 12px var(--ui);color:rgba(239,226,196,.5);white-space:nowrap}
+@media (max-width:760px){.card{--cw:clamp(96px,26vw,130px)}.card.play{--cw:min(72vw,280px)}.tag{top:9%}.hint{display:none}}
+</style></head><body>
+<main class="felt" aria-label="Game design: card table">
+  <div class="tag"><small>Your hand</small><h1>Play a card</h1></div>
+  <div class="hand" id="hand"></div>
+  <p class="hint">Click a card to play it, or &larr; &rarr; · click it again to return</p>
+</main>
+<script>
+G.nav('table');
+const hand = document.getElementById('hand'), suits = ['♠','♥','♦','♣'];
+hand.innerHTML = G.map((g, i) => `<button class="card" style="--h:${g.hue}" aria-label="Play ${g.name}"><span class="in"><span class="f" style="background-image:url(${g.art})"><i>${suits[i]}</i><em>${g.name}</em></span>
+  <span class="bk"><img src="${g.shot}" alt=""><small>${g.kind}</small><b>${g.name}</b><p>${g.line}</p><span>${g.engine} · ${g.made}</span><a href="${G.url(g)}" tabindex="-1">Open case study &rarr;</a></span></span></button>`).join('');
+const cards = [...hand.children]; let cur = -1;
+function lay() { const ph = innerWidth < 760, n = cards.length, sp = ph ? 13 : 10, gap = ph ? 52 : Math.min(120, innerWidth * .09), H = innerHeight;
+  cards.forEach((c, i) => { let t;
+    if (i === cur) { t = `translate(0px,${-H * (ph ? .78 : .74)}px) rotate(0deg)`; }
+    else { const k = i - (n - 1) / 2; t = `translate(${k * gap}px,${-(ph ? 150 : 210) + Math.abs(k) * 10}px) rotate(${k * sp}deg)`; }
+    c.style.setProperty('--t', t); c.style.transform = t; c.classList.toggle('play', i === cur); c.querySelector('a').tabIndex = i === cur ? 0 : -1; }); }
+function play(i) { cur = i === cur ? -1 : (i + G.length) % G.length; lay(); }
+hand.addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.card'); if (c) play(cards.indexOf(c)); });
+G.lr(d => play(cur < 0 ? (d > 0 ? 0 : G.length - 1) : cur + d));
+addEventListener('keydown', e => { if (e.key === 'Escape') { cur = -1; lay(); } });
+addEventListener('resize', lay); lay();
+</script></body></html>

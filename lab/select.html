@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Concept: Character select · Anish Goel</title><script src="g.js"></script>
+<style>
+.stage{position:fixed;inset:0;overflow:hidden;background:#0b0b0d}
+.art{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.06);transition:opacity .5s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.art.on{opacity:1;transform:scale(1)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,13,.96) 0%,rgba(11,11,13,.82) 34%,rgba(11,11,13,.15) 70%),linear-gradient(0deg,rgba(11,11,13,.95) 0%,transparent 42%);pointer-events:none}
+.info{position:absolute;left:clamp(22px,6vw,90px);top:clamp(90px,15vh,150px);z-index:2;max-width:min(560px,86vw)}
+.k{font:700 12px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--h)}
+.k b{display:inline-block;background:var(--h);color:#121316;padding:2px 7px;border-radius:4px;margin-right:8px;letter-spacing:.06em}
+h1{font:400 clamp(38px,6.4vw,86px)/.95 var(--game);margin:14px 0 14px;letter-spacing:-.01em}
+.line{color:var(--soft);font:400 clamp(15px,1.4vw,18px)/1.55 var(--serif);margin:0 0 22px;max-width:460px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin:0 0 28px;max-width:470px}
+.stats div{border-top:1px solid rgba(236,230,216,.16);padding-top:8px}
+.stats dt{font:600 11px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:#8f897e}
+.stats dd{margin:2px 0 0;font:600 15px var(--ui)}
+.start{display:inline-flex;align-items:center;gap:12px;background:var(--h);color:#121316;text-decoration:none;font:400 18px var(--game);padding:14px 22px;border-radius:12px;box-shadow:0 10px 30px -8px var(--h)}
+.start i{font:700 11px var(--ui);font-style:normal;background:rgba(18,19,22,.18);padding:3px 7px;border-radius:5px}
+.start span{animation:blink 1.1s steps(2,start) infinite}@keyframes blink{50%{opacity:.35}}
+.swap .info>*{animation:in .5s cubic-bezier(.2,.8,.2,1) both}.swap .info>*:nth-child(2){animation-delay:.04s}.swap .info>*:nth-child(3){animation-delay:.08s}.swap .info>*:nth-child(4){animation-delay:.12s}.swap .info>*:nth-child(5){animation-delay:.16s}
+@keyframes in{from{opacity:0;transform:translateX(-18px)}}
+.roster{position:absolute;right:clamp(22px,5vw,80px);bottom:clamp(22px,5vh,48px);z-index:3;display:flex;gap:12px}
+.slot{width:clamp(84px,9vw,128px);aspect-ratio:3/4;border-radius:12px;border:2px solid rgba(236,230,216,.18);background:center/cover no-repeat;cursor:pointer;position:relative;filter:grayscale(.85) brightness(.6);transition:transform .25s cubic-bezier(.3,1.45,.5,1),filter .25s,border-color .25s;padding:0}
+.slot:hover{filter:grayscale(.3) brightness(.85)}
+.slot.on{filter:none;border-color:var(--h);transform:translateY(-10px) scale(1.06);box-shadow:0 16px 40px -10px var(--h)}
+.slot.on::before{content:"P1";position:absolute;top:-26px;left:50%;transform:translateX(-50%);font:400 12px var(--game);color:var(--h);animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translate(-50%,-4px)}}
+.slot em{position:absolute;left:6px;right:6px;bottom:6px;font:700 10px/1.2 var(--ui);font-style:normal;text-align:left;text-shadow:0 1px 4px #000}
+.hint{position:absolute;left:clamp(22px,6vw,90px);bottom:clamp(22px,5vh,48px);z-index:3;font:600 12px var(--ui);color:#8f897e}
+.hint kbd{font:700 11px var(--ui);border:1px solid #4a4640;border-radius:5px;padding:1px 6px;margin:0 2px;color:var(--ink)}
+@media (max-width:760px){
+  .stage::after{background:linear-gradient(0deg,rgba(11,11,13,1) 38%,rgba(11,11,13,.7) 62%,rgba(11,11,13,.1) 100%)}
+  .info{top:auto;bottom:150px;left:20px;right:20px}
+  h1{font-size:clamp(32px,10vw,46px);margin:10px 0}.line{font-size:15px;margin-bottom:14px}
+  .stats{gap:8px 18px;margin-bottom:18px}.stats dd{font-size:13px}
+  .roster{left:20px;right:20px;bottom:24px;justify-content:space-between;gap:8px}.slot{width:auto;flex:1;aspect-ratio:1}
+  .slot em{display:none}.hint{display:none}.start{font-size:15px;padding:12px 18px}
+}
+</style></head><body>
+<main class="stage" id="st" aria-label="Game design: character select">
+  <div id="arts"></div>
+  <div class="info" id="info"></div>
+  <div class="roster" id="ro" role="tablist" aria-label="Choose a game"></div>
+  <p class="hint"><kbd>&larr;</kbd><kbd>&rarr;</kbd> choose · <kbd>Enter</kbd> start · or swipe</p>
+</main>
+<script>
+G.nav('select');
+const st = document.getElementById('st'), arts = document.getElementById('arts'), info = document.getElementById('info'), ro = document.getElementById('ro');
+arts.innerHTML = G.map(g => `<div class="art" style="background-image:url(${g.art})"></div>`).join('');
+ro.innerHTML = G.map((g, i) => `<button class="slot" role="tab" style="--h:${g.hue};background-image:url(${g.art})" aria-label="${g.name}"><em>${g.name}</em></button>`).join('');
+let cur = -1;
+function pick(i) { i = (i + G.length) % G.length; if (i === cur) return; cur = i; const g = G[i];
+  st.style.setProperty('--h', g.hue);
+  [...arts.children].forEach((a, j) => a.classList.toggle('on', j === i));
+  [...ro.children].forEach((s, j) => { s.classList.toggle('on', j === i); s.setAttribute('aria-selected', j === i); });
+  info.innerHTML = `<div class="k"><b>${String(i + 1).padStart(2, '0')}</b>${g.kind}</div><h1>${g.name}</h1><p class="line">${g.line}</p>
+    <dl class="stats"><div><dt>Engine</dt><dd>${g.engine}</dd></div><div><dt>Team</dt><dd>${g.team}</dd></div><div><dt>My role</dt><dd>${g.role}</dd></div><div><dt>Built</dt><dd>${g.made}</dd></div></dl>
+    <a class="start" href="${G.url(g)}"><span>Press start</span><i>Enter</i></a>`;
+  st.classList.remove('swap'); void st.offsetWidth; st.classList.add('swap'); }
+ro.addEventListener('click', e => { const b = e.target.closest('.slot'); if (b) pick([...ro.children].indexOf(b)); });
+ro.addEventListener('mouseover', e => { const b = e.target.closest('.slot'); if (b && matchMedia('(hover:hover)').matches) pick([...ro.children].indexOf(b)); });
+G.lr(d => pick(cur + d), { wheelY: true });
+addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.closest('a,button')) location.href = G.url(G[cur]); });
+pick(0);
+</script></body></html>

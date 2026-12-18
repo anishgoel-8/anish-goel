@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Concept: Save slots · Anish Goel</title><script src="g.js"></script>
+<style>
+.bg{position:fixed;inset:-40px;background:center/cover no-repeat;filter:blur(18px) brightness(.32) saturate(1.2);transition:background-image .4s}
+.menu{position:fixed;inset:0;display:grid;grid-template-columns:minmax(320px,460px) 1fr;gap:clamp(24px,4vw,64px);padding:90px clamp(20px,5vw,80px) 40px;align-items:center}
+.head small{font:700 11px var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--h)}
+.head h1{margin:2px 0 18px;font:400 clamp(34px,4vw,54px)/1 var(--game);letter-spacing:.02em}
+.slots{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.slot{display:grid;grid-template-columns:auto 84px 1fr;gap:14px;align-items:center;width:100%;text-align:left;padding:10px 14px 10px 10px;border-radius:14px;border:1px solid rgba(236,230,216,.1);background:rgba(18,19,22,.55);cursor:pointer;transition:background .2s,border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.slot:hover{background:rgba(36,37,42,.7)}
+.slot.on{border-color:var(--h);background:rgba(18,19,22,.85);transform:translateX(8px);box-shadow:-4px 0 0 var(--h)}
+.slot .n{font:400 13px var(--game);color:#7d776c;width:22px;text-align:center}.slot.on .n{color:var(--h)}
+.slot img{width:84px;height:54px;object-fit:cover;border-radius:8px}
+.slot b{display:block;font:700 15px/1.2 var(--ui)}.slot span{display:block;font:500 12px var(--ui);color:#a39d91;margin-top:3px}
+.prev{position:relative;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 40px 80px -30px #000;max-height:calc(100vh - 140px)}
+.prev img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.prev .b{position:absolute;left:0;right:0;bottom:0;padding:24px clamp(18px,3vw,34px) 26px;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent)}
+.prev small{font:700 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--h)}
+.prev h2{margin:6px 0 6px;font:400 clamp(24px,2.6vw,36px)/1.05 var(--game)}
+.prev p{margin:0 0 16px;max-width:560px;font:400 15px/1.5 var(--serif);color:#d8d1c3}
+.prev .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.prev a{background:var(--h);color:#121316;text-decoration:none;font:400 15px var(--game);padding:11px 16px;border-radius:10px}
+.prev .chip{font:600 12px var(--ui);padding:6px 10px;border-radius:999px;background:rgba(236,230,216,.12)}
+.prev.swap{animation:sw .45s cubic-bezier(.2,.8,.2,1)}@keyframes sw{from{opacity:.3;transform:translateY(8px)}}
+.foot{position:fixed;right:clamp(20px,5vw,80px);bottom:16px;font:600 12px var(--ui);color:#7d776c}
+.foot kbd{font:700 11px var(--ui);border:1px solid #4a4640;border-radius:5px;padding:1px 6px;color:var(--ink)}
+@media (max-width:860px){body{overflow:auto}.menu{position:static;grid-template-columns:1fr;padding:64px 16px 30px;gap:18px}.prev{order:-1}.prev p{display:none}.foot{display:none}.slot{grid-template-columns:auto 64px 1fr}.slot img{width:64px;height:44px}.slot.on{transform:none}}
+</style></head><body>
+<div class="bg" id="bg"></div>
+<main class="menu" aria-label="Game design: save slots">
+  <div><div class="head"><small>Paused</small><h1>Load game</h1></div><ul class="slots" id="slots" role="listbox" aria-label="Save slots"></ul></div>
+  <section class="prev" id="prev" aria-live="polite"></section>
+</main>
+<p class="foot"><kbd>&uarr;</kbd><kbd>&darr;</kbd> choose · <kbd>Enter</kbd> continue</p>
+<script>
+G.nav('saves');
+const ul = document.getElementById('slots'), prev = document.getElementById('prev'), bg = document.getElementById('bg');
+ul.innerHTML = G.map((g, i) => `<li><button class="slot" role="option" style="--h:${g.hue}"><span class="n">${String(i+1).padStart(2,'0')}</span><img src="${g.art}" alt=""><span><b>${g.name}</b><span>Ch. ${g.chapter} · ${g.engine} · 2026</span></span></button></li>`).join('');
+const btns = [...ul.querySelectorAll('.slot')]; let cur = -1;
+function pick(i) { i = (i + G.length) % G.length; if (i === cur) return; cur = i; const g = G[i];
+  document.body.style.setProperty('--h', g.hue); bg.style.backgroundImage = `url(${g.art})`;
+  btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); });
+  prev.innerHTML = `<img src="${g.shot}" alt=""><div class="b"><small>Chapter: ${g.chapter}</small><h2>${g.name}</h2><p>${g.line}</p><div class="row"><a href="${G.url(g)}">Continue &rarr;</a><span class="chip">${g.kind}</span><span class="chip">${g.team}</span><span class="chip">${g.made}</span></div></div>`;
+  prev.classList.remove('swap'); void prev.offsetWidth; prev.classList.add('swap'); }
+ul.addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b) return; const i = btns.indexOf(b); if (i === cur && matchMedia('(hover:hover)').matches) location.href = G.url(G[i]); else pick(i); });
+ul.addEventListener('mouseover', e => { const b = e.target.closest('.slot'); if (b && matchMedia('(hover:hover)').matches) pick(btns.indexOf(b)); });
+G.lr(d => pick(cur + d), { vert: innerWidth > 860 });
+addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.closest('a,button')) location.href = G.url(G[cur]); });
+pick(0);
+</script></body></html>

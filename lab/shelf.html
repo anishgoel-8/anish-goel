@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Concept: Cartridges · Anish Goel</title><script src="g.js"></script>
+<style>
+body{background:#17130f}
+.room{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:end;padding:70px 16px 0;background:radial-gradient(ellipse at 50% 30%,#2a2219 0%,#17130f 65%)}
+.tvwrap{display:flex;flex-direction:column;align-items:center;align-self:center}
+.tv{width:min(620px,88vw);aspect-ratio:4/3;background:#2b2621;border-radius:28px;padding:22px 22px 46px;box-shadow:inset 0 -6px 0 #1d1915,0 30px 60px -20px #000;position:relative}
+.tv::after{content:"";position:absolute;right:26px;bottom:16px;width:14px;height:14px;border-radius:50%;background:var(--led,#3a332b);box-shadow:0 0 10px var(--led,transparent);transition:background .3s}
+.scr{position:relative;width:100%;height:100%;border-radius:18px/22px;background:#0a0c0b;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
+.scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none;border-radius:inherit}
+.boot{position:absolute;inset:0;background:center/cover no-repeat;opacity:0}
+.boot.on{animation:crt .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes crt{0%{opacity:1;transform:scale(1,.004);filter:brightness(4)}40%{transform:scale(1,.004)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+.boot::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.1) 60%)}
+.title{position:absolute;left:0;right:0;bottom:8%;text-align:center;padding:0 16px;opacity:0;transition:opacity .4s .6s}
+.boot.on+.title{opacity:1}
+.title h1{margin:0;font:400 clamp(20px,3.6vw,38px)/1 var(--game);text-shadow:0 3px 0 rgba(0,0,0,.6)}
+.title p{margin:6px 0 12px;font:600 12px var(--ui);color:#cfc8ba;letter-spacing:.08em;text-transform:uppercase}
+.title a{display:inline-block;font:400 15px var(--game);color:#121316;background:var(--h,#f3a83b);padding:8px 14px;border-radius:8px;text-decoration:none;animation:blink 1.1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.4}}
+.idle{position:absolute;inset:0;display:grid;place-items:center;font:600 13px var(--ui);color:#5f5a52;letter-spacing:.1em;text-transform:uppercase}
+.console{margin-top:16px;width:min(300px,60vw);height:44px;background:linear-gradient(#cfc8ba,#a9a296);border-radius:10px 10px 6px 6px;position:relative;box-shadow:0 14px 30px -12px #000}
+.console .slot{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:120px;height:10px;background:#1e1b17;border-radius:3px}
+.console b{position:absolute;right:14px;top:14px;width:22px;height:14px;border-radius:4px;background:#e55a24}
+.shelf{width:min(980px,100%);display:flex;justify-content:center;gap:clamp(12px,2.4vw,28px);padding:20px 10px 26px;border-top:12px solid #5a4330;background:linear-gradient(#3a2c20,#2a1f17);box-shadow:0 -2px 0 #6d543d inset}
+.cart{position:relative;width:clamp(120px,15vw,170px);aspect-ratio:5/6;background:linear-gradient(#45434a,#2f2e33);border-radius:10px 10px 6px 6px;padding:22px 12px 12px;cursor:pointer;border:0;transition:transform .35s cubic-bezier(.3,1.45,.5,1),opacity .3s;box-shadow:0 14px 26px -12px #000;transform:translateY(-18px)}
+.cart::before{content:"";position:absolute;top:7px;left:14px;right:14px;height:8px;background:repeating-linear-gradient(90deg,#26252a 0 4px,transparent 4px 8px);border-radius:2px}
+.cart:hover{transform:translateY(-30px) rotate(-1.5deg)}
+.cart .lab{display:block;height:100%;border-radius:6px;background:center/cover no-repeat;position:relative;overflow:hidden;border:2px solid var(--h)}
+.cart .lab::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 60%)}
+.cart em{position:absolute;left:8px;right:8px;bottom:8px;z-index:1;font:400 12px/1.1 var(--game);font-style:normal;text-align:left;color:#fff}
+.cart.gone{opacity:0;pointer-events:none}
+.flyer{position:fixed;z-index:20;pointer-events:none;transition:transform .55s cubic-bezier(.6,0,.3,1),opacity .2s .5s}
+.hint{position:fixed;right:18px;top:74px;font:600 12px var(--ui);color:#8a7d64}
+@media (max-width:760px){.room{padding-top:60px}.shelf{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:16px 14px 22px}.cart{flex:0 0 112px}.hint{display:none}.tv{padding:14px 14px 34px;border-radius:20px}}
+</style></head><body>
+<main class="room" aria-label="Game design: cartridge shelf">
+  <div class="tvwrap"><div class="tv" id="tv"><div class="scr"><div class="idle" id="idle">Pick a cartridge</div><div class="boot" id="boot"></div><div class="title" id="title"></div></div></div>
+  <div class="console" id="console"><div class="slot" id="slot"></div><b></b></div></div>
+  <div class="shelf" id="shelf"></div>
+  <p class="hint">Click a cartridge, or &larr; &rarr; · Enter to start</p>
+</main>
+<script>
+G.nav('shelf');
+const shelf = document.getElementById('shelf'), boot = document.getElementById('boot'), title = document.getElementById('title'), tv = document.getElementById('tv'), idle = document.getElementById('idle'), slot = document.getElementById('slot');
+shelf.innerHTML = G.map(g => `<button class="cart" style="--h:${g.hue}" aria-label="Insert ${g.name}"><span class="lab" style="background-image:url(${g.art})"><em>${g.name}</em></span></button>`).join('');
+const carts = [...shelf.children]; let cur = -1, busy = false;
+function insert(i) { i = (i + G.length) % G.length; if (i === cur || busy) return; busy = true;
+  carts.forEach(c => c.classList.remove('gone'));
+  const c = carts[i], r = c.getBoundingClientRect(), s = slot.getBoundingClientRect(), f = c.cloneNode(true); f.className = 'cart flyer'; f.removeAttribute('aria-label');
+  Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'none', margin: 0 }); document.body.appendChild(f);
+  c.classList.add('gone'); boot.classList.remove('on'); title.innerHTML = ''; tv.style.setProperty('--led', 'transparent');
+  const k = .7, dx = s.left + s.width / 2 - (r.left + r.width / 2), dy = s.top - (r.top + r.height * k / 2) - r.height * k * .1;
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transform = `translate(${dx}px,${dy - 40}px) scale(${k})`; }));
+  setTimeout(() => { f.style.transition = 'transform .25s ease-in,opacity .15s .2s'; f.style.transform = `translate(${dx}px,${dy + 10}px) scale(${k})`; f.style.opacity = 0; }, 560);
+  setTimeout(() => { f.remove(); cur = i; const g = G[i]; idle.hidden = true; tv.style.setProperty('--led', g.hue); tv.style.setProperty('--h', g.hue);
+    boot.style.backgroundImage = `url(${g.art})`; void boot.offsetWidth; boot.classList.add('on');
+    title.innerHTML = `<h1>${g.name}</h1><p>${g.kind} · ${g.engine}</p><a href="${G.url(g)}">Press start</a>`; busy = false; }, 850); }
+shelf.addEventListener('click', e => { const c = e.target.closest('.cart'); if (c) insert(carts.indexOf(c)); });
+G.lr(d => insert(cur < 0 ? (d > 0 ? 0 : G.length - 1) : cur + d));
+addEventListener('keydown', e => { if (e.key === 'Enter' && cur >= 0 && !e.target.closest('a,button')) location.href = G.url(G[cur]); });
+</script></body></html>
