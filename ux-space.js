@@ -401,5 +401,8 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   setTidy(true); radius = goalRadius; theta = 0; phi = Math.PI / 2; aimTheta = aimPhi = null; target.copy(goalTarget);
   pieces.forEach(p => { p.cur = p.home.clone(); p.group.position.copy(p.home); p.group.scale.setScalar(p.tscale || 1); });
   requestAnimationFrame(frame);
-  return { setPaused: v => { paused = v; wake = 45; }, relayout: () => { size(); wake = 45; }, back: () => focus(null), setProgress: () => {}, tidy: on => { setTidy(on); wake = 120; }, get isTidy() { return tidy; } };
+  // step to the previous or next project while one is focused
+  const step = dir => { const list = pieces.filter(p => p.kind === 'project'); if (!focused || !list.length) return false;
+    const i = list.indexOf(focused); if (i < 0) return false; focus(list[(i + dir + list.length) % list.length]); wake = 90; return true; };
+  return { step, get focusedTitle() { return focused ? focused.title : null; }, setPaused: v => { paused = v; wake = 45; }, relayout: () => { size(); wake = 45; }, back: () => focus(null), setProgress: () => {}, tidy: on => { setTidy(on); wake = 120; }, get isTidy() { return tidy; } };
 }

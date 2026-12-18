@@ -639,6 +639,10 @@ html[data-cvlight="1"]{--gl:18,19,22}
 html[data-cvlight="1"] .uxlayer{--gl:18,19,22}
 html[data-cvlight="1"] .uxm{background-color:#13223d}
 html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
+
+.uxstep{position:absolute;top:50%;z-index:3;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid #3d3d3d;background:#2c2c2c;color:#e6e6e6;font:400 30px/1 var(--ui);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,background .2s}
+.uxstep.prev{left:22px}.uxstep.next{right:22px}.uxstep.on{opacity:1;pointer-events:auto}.uxstep:hover{background:#383838}
+.uxstep:focus-visible{outline:3px solid #f3a83b;outline-offset:2px}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
 <link rel="stylesheet" href="navbar.css?v=10" />
@@ -726,6 +730,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
   <a class="skipux" href="#top" data-mode="pick">&#8592; Back to the table</a>
   <div class="uxhint" id="uxhint">Drag to pan · scroll to zoom where you point · click a project</div>
   <button class="uxback" id="uxback">&#8592; Back to the overview</button>
+  <button class="uxstep prev" id="uxprev" type="button" aria-label="Previous project">&#8249;</button><button class="uxstep next" id="uxnext" type="button" aria-label="Next project">&#8250;</button>
   <div class="uxbar" role="group" aria-label="View"><button id="vgrid" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>Grid</button><button id="vspace" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><ellipse cx="8" cy="8" rx="6" ry="2.4"/></svg>Free space</button><button id="vdown" type="button" aria-label="Go down the page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Go down</button><span class="uxsep" aria-hidden="true"></span><span class="uxcv" role="group" aria-label="Canvas colour"><button class="sw" data-cv="#13223d" data-light="0" aria-label="Blueprint canvas" aria-pressed="true" style="--c:#13223d"></button><button class="sw" data-cv="#1a1a1c" data-light="0" aria-label="Charcoal canvas" aria-pressed="false" style="--c:#1a1a1c"></button><button class="sw" data-cv="#21182b" data-light="0" aria-label="Plum canvas" aria-pressed="false" style="--c:#21182b"></button><button class="sw" data-cv="#0f4846" data-light="0" aria-label="Teal canvas" aria-pressed="false" style="--c:#0f4846"></button><button class="sw" data-cv="#4a5468" data-light="0" aria-label="Fog canvas" aria-pressed="false" style="--c:#4a5468"></button></span></div>
   <nav class="sr" aria-label="UX projects" id="srlist"></nav>
 </div>
@@ -898,9 +903,10 @@ let world = null, booting = false;
 const phone = () => matchMedia('(max-width:900px)').matches;
 async function bootWorld(){ if (booting || PHONE.matches) return; booting = true;
   try { await document.fonts.load('40px "Anish Hand"');
-    const { startSpace } = await import('./ux-space.js?v=8');
+    const { startSpace } = await import('./ux-space.js?v=9');
     world = await startSpace({ canvas: $('#uxgl'), projects, onOpen: p => (window.ktGo || (u => location.href = u))(`work-${p.id}.html`),
-      onFocus: name => { $('#uxback').classList.toggle('on', !!name); } });
+      onFocus: name => { $('#uxback').classList.toggle('on', !!name); $('#uxprev').classList.toggle('on', !!name); $('#uxnext').classList.toggle('on', !!name); } });
+    window.uxWorld = world;
     { let on = false; const sync = () => world.setPaused(!on || document.hidden);
       new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; sync(); }, { rootMargin: '100px 0px' }).observe($('#uxgl'));
       document.addEventListener('visibilitychange', sync); }
@@ -1171,6 +1177,15 @@ k.addEventListener('pointerenter',()=>{if(!k.classList.contains('on'))return;k.c
 (() => { const L = document.getElementById('uxlayer'), sp = document.getElementById('vspace'), dn = document.getElementById('vdown'); if (!L || !sp) return;
   L.addEventListener('wheel', e => { if (sp.getAttribute('aria-pressed') === 'true') e.preventDefault(); }, { passive: false });
   dn && dn.addEventListener('click', () => { const x = document.getElementById('extras'); if (x) x.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }); })();
+</script>
+<script>
+/* a focused project can slide to the next or previous one: arrow buttons, arrow keys, or a sideways trackpad swipe */
+(() => { const L = document.getElementById('uxlayer'); if (!L) return; const W = () => window.uxWorld;
+  const go = d => { const w = W(); return !!(w && w.step && w.step(d)); };
+  document.getElementById('uxprev').addEventListener('click', () => go(-1)); document.getElementById('uxnext').addEventListener('click', () => go(1));
+  addEventListener('keydown', e => { if (!document.getElementById('uxback').classList.contains('on')) return; if (e.key === 'ArrowRight') { if (go(1)) e.preventDefault(); } else if (e.key === 'ArrowLeft') { if (go(-1)) e.preventDefault(); } });
+  let acc = 0, lock = 0; L.addEventListener('wheel', e => { if (!document.getElementById('uxback').classList.contains('on')) return; if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+    e.preventDefault(); const now = performance.now(); if (now < lock) return; acc += e.deltaX; if (Math.abs(acc) > 60) { go(acc > 0 ? 1 : -1); acc = 0; lock = now + 450; } }, { passive: false }); })();
 </script>
 </body>
 </html>
