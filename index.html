@@ -603,24 +603,25 @@ html.gaming{overflow:hidden}
   .w3-watermark{font-size:58vw;align-items:flex-start;padding-top:22svh}
 }
 
-/* loading screen: the deck shuffles while the page loads, then the top card is picked and becomes the card */
-.kloader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#121316;transition:background .3s .12s,visibility 0s .5s}
-.kloader.done{background:transparent;visibility:hidden}
-.deck{position:relative;width:clamp(220px,24vw,330px);aspect-ratio:5/7;pointer-events:none}
-.deck .dk{position:absolute;inset:0;border-radius:16px;background:repeating-linear-gradient(45deg,rgba(229,90,36,.08) 0 2px,transparent 2px 12px),#1b1714;box-shadow:0 0 0 8px #ece6d8,0 20px 40px -18px rgba(0,0,0,.8);display:grid;place-items:center}
-.deck .dk svg{width:34%}
-.deck .dk:nth-child(odd){animation:shuf-l .55s var(--out) infinite}.deck .dk:nth-child(even){animation:shuf-r .55s var(--out) infinite}
-.deck .dk:nth-child(2){animation-delay:.03s}.deck .dk:nth-child(3){animation-delay:.06s}.deck .dk:nth-child(4){animation-delay:.09s}
-.deck .dk:nth-child(5){animation:none}
-@keyframes shuf-l{0%,100%{transform:none}40%{transform:translateX(-64%) rotate(-9deg)}}
-@keyframes shuf-r{0%,100%{transform:none}40%{transform:translateX(64%) rotate(9deg)}}
-.kloader.done .dk:not(:nth-child(5)){animation:dk-out .28s var(--out) forwards}
-.kloader.done .dk:nth-child(5){animation:dk-pick .4s var(--out) forwards}
-@keyframes dk-out{to{transform:translateY(60px);opacity:0}}
-@keyframes dk-pick{0%{transform:none}45%{transform:translateY(-10%) scale(1.05)}100%{transform:translateY(-4%) scale(1.03) rotateY(90deg);opacity:0}}
-.w3-slab.intro{animation:slab-in .24s var(--out) both}
-@keyframes slab-in{0%{opacity:0;transform:rotateY(-90deg)}100%{opacity:1}}
+/* loading screen: the Kathakrit nib fills with ink while a counter runs 0 to 100 */
+.kloader{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#121316;transition:opacity .35s,visibility 0s .35s}
+.kloader.done{opacity:0;visibility:hidden}
+.kl-in{display:grid;justify-items:center;gap:18px}
+.kl-mk{width:84px;height:84px}.kl-mk path{fill:#e55a24;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.kl-mk{background:none;filter:none}
+.kl-mk::before{content:""}
+.kl-n{font:600 15px/1 "Jakarta","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.08em;color:#a9a397;font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}
+.kl-bar{display:block;width:140px;height:2px;background:rgba(236,230,216,.12);border-radius:2px;overflow:hidden}.kl-bar b{display:block;height:100%;width:var(--p,0%);background:#e55a24}
+.w3-slab.intro{animation:slab-in .4s var(--out) both}
+@keyframes slab-in{0%{opacity:0;transform:rotateY(-40deg) translateY(16px)}100%{opacity:1}}
 @media(max-width:720px){.kloader{display:none}}
+/* matte: no gloss, no light beam; a fine paper grain over the stage */
+.w3-sheen,.w3-sunbeam{display:none}
+.w3-stage::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.w3-back{background:#1a1210}
+.w3-face-link{background:transparent;border-color:rgba(236,230,216,.4)}
+.w3-face-bot{background:linear-gradient(to top,rgba(14,14,16,.7),transparent)}
+.w3-face-top{background:none}
 @media (prefers-reduced-motion:reduce){.kloader{display:none}}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
@@ -640,7 +641,7 @@ html.gaming{overflow:hidden}
   </ul></nav>
 </header>
 
-<div class="kloader" id="kloader" role="status" aria-label="Loading"><span class="sr">Loading</span><div class="deck" id="deck"><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i><i class="dk"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill="#e55a24" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg></i></div></div>
+<div class="kloader" id="kloader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-in"><svg class="kl-mk" viewBox="10 10 180 180" aria-hidden="true"><path d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg><span class="kl-n" id="klN">0</span><i class="kl-bar"><b id="klBar"></b></i></div></div>
 <main id="top">
 <div class="landwrap" id="landwrap">
   <section class="land wrap" id="land" aria-label="Pick a side">
@@ -1059,13 +1060,17 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if (!gcard.hidden) 
   function updateSun(){ sunT = Number(sunSlider.value) / 100; const mins = Math.round(8 * 60 + sunT * 12 * 60), hr24 = Math.floor(mins / 60), min = mins % 60;
     sunTime.textContent = `${hr24 % 12 || 12}:${String(min).padStart(2, '0')} ${hr24 >= 12 ? 'PM' : 'AM'}`; renderFrame(); }
   sunSlider.addEventListener('input', updateSun); updateSun();
-  // loading screen: shuffle until the page has loaded (at least a beat, at most 2.5 s), then pick the top card; the card turns into the real one
+  // loading screen: count 0 to 100 while the page loads (at least 0.6 s, at most 2 s), the nib fills with ink as it counts
   { const L = $('#kloader'); if (RM || !L || matchMedia('(max-width:720px)').matches) { L && L.remove(); } else { slab.style.opacity = '0';
-      const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
-      const wait = ms => new Promise(r => setTimeout(r, ms));
-      Promise.race([Promise.all([loaded, wait(450)]), wait(1600)]).then(() => { L.classList.add('done');
-        setTimeout(() => { slab.style.opacity = ''; slab.classList.add('intro'); }, 250);
-        setTimeout(() => { slab.classList.remove('intro'); L.remove(); renderFrame(); }, 560); }); } }
+      const N = $('#klN'), t0 = performance.now(); let done = false, shown = 0;
+      addEventListener('load', () => { done = true; }, { once: true }); if (document.readyState === 'complete') done = true;
+      const tick = now => { const el = now - t0, goal = done && el > 600 || el > 2000 ? 100 : Math.min(90, el / 18);
+        shown += (goal - shown) * (goal === 100 ? .25 : .12); const v = Math.min(100, Math.round(shown + (goal === 100 && shown > 99 ? 1 : 0)));
+        N.textContent = v; L.style.setProperty('--p', v + '%'); L.setAttribute('aria-valuenow', v);
+        if (v < 100) return requestAnimationFrame(tick);
+        L.classList.add('done'); slab.style.opacity = ''; slab.classList.add('intro');
+        setTimeout(() => { slab.classList.remove('intro'); L.remove(); renderFrame(); }, 450); };
+      requestAnimationFrame(tick); } }
 }
 /* the phone UX file */
 { const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
