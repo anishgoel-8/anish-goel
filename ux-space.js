@@ -292,6 +292,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   function unStrip() { if (!strip) return; strip = false; sliding = false; if (tidy) pieces.forEach(p => { if (p.tidy) p.home = p.tidy.clone(); }); }
   function setTidy(on) {
     strip = false; sliding = false;
+    pieces.forEach(p => { if (p.kind === 'feature') p.group.visible = !on; });
     tidy = on; focused = null; onFocus && onFocus(null);
     if (on) { const box = tidyHomes(); pieces.forEach(p => p.home = p.tidy.clone()); aimTheta = 0; aimPhi = Math.PI / 2;
       const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); goalRadius = Math.min(R_MAX_T, Math.max((box.w / 2) / (tan * camera.aspect), (box.h / 2 + .8) / tan) * 1.02);
@@ -323,7 +324,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   let down = null, dragging = null, moved = 0, last = null;
   const ptr = e => { const r = canvas.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)); ray.setFromCamera(v2, camera); };
   const pieceOf = o => { while (o && !(o.userData && o.userData.piece)) o = o.parent; return o && o.userData.piece; };
-  function pick() { const objs = [...clickables, ...pieces.map(p => p.hit)]; return ray.intersectObjects(objs, false); }
+  function pick() { const live = o => { for (let q = o; q; q = q.parent) if (q.visible === false) return false; return true; }; const objs = [...clickables, ...pieces.map(p => p.hit)].filter(live); return ray.intersectObjects(objs, false); }
   canvas.addEventListener('pointerdown', e => {
     ptr(e); down = { x: e.clientX, y: e.clientY }; last = { x: e.clientX, y: e.clientY }; moved = 0; idle = 0;
     const hits = pick(), h = hits.find(x => x.object.userData.drag);
@@ -356,7 +357,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     // zoom toward whatever is under the cursor; fully zoomed out, the page scrolls on
     // Grid reads like a page: scrolling moves down through it (pinch or Ctrl + scroll still zooms); at either end the page itself scrolls on
     if (tidy && !focused && !e.ctrlKey && !e.metaKey) {
-      const ys = pieces.filter(p => p.tidy).map(p => p.tidy.y), top = topY, bottom = Math.min(top, Math.min(...ys) + 1.5);
+      const ys = pieces.filter(p => p.tidy && p.group.visible).map(p => p.tidy.y), top = topY, bottom = Math.min(top, Math.min(...ys) + 1.5);
       const u = radius * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2 / (canvas.getBoundingClientRect().height || 800);
       const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0) * (e.deltaMode === 1 ? 16 : 1);
       if (!d || (d > 0 && goalTarget.y <= bottom + .01) || (d < 0 && goalTarget.y >= top - .01)) return;
@@ -367,7 +368,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     e.preventDefault(); idle = 0;
     if (focused && out) { focused = null; unStrip(); onFocus && onFocus(null); }
     ptr(e);
-    const hit = ray.intersectObjects(pieces.map(p => p.hit), false)[0];
+    const hit = ray.intersectObjects(pieces.filter(p => p.group.visible).map(p => p.hit), false)[0];
     let point = hit ? hit.point : null;
     if (!point) { const pl = new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()).negate(), goalTarget); point = new THREE.Vector3(); if (!ray.ray.intersectPlane(pl, point)) point = goalTarget.clone(); }
     const nr = Math.max(R_MIN, Math.min(maxR, goalRadius * (1 + Math.max(-.5, Math.min(.5, e.deltaY * .0015)))));
@@ -427,5 +428,9 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   // a short, deliberate swipe is enough to move on: past a fifth of the gap it goes to the next project in that direction
   const snap = () => { if (!sliding || !focused) return; const L = projList(), i = L.indexOf(focused), gap = L.length > 1 ? L[1].strip.x - L[0].strip.x : 1, d = goalTarget.x - focused.strip.x;
     const n = Math.abs(d) < gap * .2 ? 0 : Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / gap)); focus(L[Math.max(0, Math.min(L.length - 1, i + n))]); wake = 90; };
-  return { step, slide, snap, get focusedTitle() { return focused ? focused.title : null; }, setPaused: v => { paused = v; wake = 45; }, relayout: () => { size(); wake = 45; }, back: () => focus(null), setProgress: () => {}, tidy: on => { setTidy(on); wake = 120; }, get isTidy() { return tidy; } };
+  const toWorld = (x, y) => { const r = canvas.getBoundingClientRect(); v2.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height * 2 - 1)); ray.setFromCamera(v2, camera);
+    const q = new THREE.Vector3(); return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), q) ? { x: q.x, y: q.y } : null; };
+  const toScreen = (x, y) => { const r = canvas.getBoundingClientRect(), v = new THREE.Vector3(x, y, 0).project(camera); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, z: v.z }; };
+  const goTo = i => { const L = projList(); if (L[i]) { focus(L[i]); wake = 90; } };
+  return { toWorld, toScreen, goTo, projects: () => projList().map(p => p.title), step, slide, snap, get focusedTitle() { return focused ? focused.title : null; }, setPaused: v => { paused = v; wake = 45; }, relayout: () => { size(); wake = 45; }, back: () => focus(null), setProgress: () => {}, tidy: on => { setTidy(on); wake = 120; }, get isTidy() { return tidy; } };
 }
