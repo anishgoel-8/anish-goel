@@ -65,7 +65,7 @@ html.kb #abyss{background-color:#17130f!important;background-image:radial-gradie
 .kb .tier{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:30px 32px 32px!important;gap:14px!important}
 .kb .tier+.tier{border-left:1px solid rgba(33,27,22,.16)}
 .kb .tier .tn{color:#6b5d4f!important}
-.kb .tier.sig .tn{color:#c8400f!important}
+.kb .tier.sig .tn{color:#a3330a!important}
 .kb .tier.sig .tn::after{content:"most picked";margin-left:10px;font:400 19px/1 "Anish Hand",cursive;letter-spacing:0;text-transform:none;color:#c8400f}
 .kb .tier .amt b{color:#17130f;font-size:clamp(44px,4.4vw,64px)!important;line-height:.95}
 .kb .tier .amt span{color:#6b5d4f}
