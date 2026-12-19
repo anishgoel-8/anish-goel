@@ -5,7 +5,7 @@
 import * as THREE from './three.module.min.js';
 import { loadFont, text3D, wrap, measure } from './text3d.js';
 
-const BG = 0x1e1e1e, BLUE = 0xf3a83b, PINK = 0xff24bd, PURPLE = 0x9747ff;
+const BG = 0x1e1e1e, BLUE = 0x2fc4a6, PINK = 0xff24bd, PURPLE = 0x9747ff;
 
 export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -184,7 +184,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     const outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2.2, .82)), new THREE.LineBasicMaterial({ color: PURPLE })); outline.position.set(-1.6, .75, .07); g.add(outline);
     const inst = [[1.6, .75], [-1.6, -.55], [1.6, -.55]].map(([x, y]) => { const b = mkBtn(); b.position.set(x, y, 0); g.add(b); const d = new THREE.Mesh(new THREE.OctahedronGeometry(.1, 0), new THREE.MeshBasicMaterial({ color: PURPLE, wireframe: true })); d.position.set(x - 1.12, y + .45, .1); g.add(d); return b; });
     const all = [main, ...inst], target = new THREE.Color(BLUE);
-    [0xf3a83b, 0xf24e1e, 0x14ae5c, 0xffc700, 0x9747ff].forEach((c, k) => {
+    [0x2fc4a6, 0xf24e1e, 0x14ae5c, 0xffc700, 0x9747ff].forEach((c, k) => {
       const s = new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 16), mat(c, .45, .35)); s.position.set(-1.2 + k * .6, -1.6, .15); s.castShadow = true; g.add(s);
       click(s, () => { target.set(c); s.scale.setScalar(1.25); setTimeout(() => s.scale.setScalar(1), 180); });
     });
@@ -271,7 +271,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
 
   function tidyHomes() {
     const proj = pieces.filter(p => p.kind === 'project'), feat = pieces.filter(p => p.kind === 'feature'), title = pieces.find(p => p.kind === 'title');
-    const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 8.9, ch = 5.4, rows = Math.ceil(proj.length / cols);
+    const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 10.2, ch = 6, rows = Math.ceil(proj.length / cols);
     const fcols = camera.aspect < .9 ? 2 : 4, fcw = 5.2, fch = 3.4, frows = Math.ceil(feat.length / fcols);
     const totalH = 3 + rows * ch + 1.2 + frows * fch; let y = totalH / 2;
     title.tidy = new THREE.Vector3(0, y - 1.4, 0); title.tscale = .85; y -= 3;
@@ -282,12 +282,12 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
       p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * fcw, y - (r + .5) * fch, 0); p.tscale = .62; });
     const topH = 3 + rows * ch; // the title and the projects: what the first view fits
     if (cols === 1) return { w: cw * .92, h: 3.6 + ch * 1.4, cy: totalH / 2 - (3.6 + ch * 1.4) / 2 + .6 };   // phone: fill the width, pan down for more
-    return { w: cols * cw, h: topH + 2.4, cy: totalH / 2 - topH / 2 + 1.3 };
+    return { w: cols * cw, h: topH + 3.6, cy: totalH / 2 - topH / 2 + 1.1 };
   }
   // zoomed in on a project in Grid, every project lines up in one row so you can slide side to side through all of them
   let strip = false, sliding = false;
   const projList = () => pieces.filter(p => p.kind === 'project');
-  function toStrip() { if (strip) return; strip = true; const L = projList(), y = L[0].tidy ? L[0].tidy.y : 0, gap = 9.4;
+  function toStrip() { if (strip) return; strip = true; const L = projList(), y = L[0].tidy ? L[0].tidy.y : 0, gap = 10.4;
     L.forEach((p, i) => { p.strip = new THREE.Vector3((i - (L.length - 1) / 2) * gap, y, 0); p.home = p.strip.clone(); }); }
   function unStrip() { if (!strip) return; strip = false; sliding = false; if (tidy) pieces.forEach(p => { if (p.tidy) p.home = p.tidy.clone(); }); }
   function setTidy(on) {
