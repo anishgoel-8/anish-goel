@@ -138,14 +138,14 @@
       return `<section class="ar-beat ${x.cls}" id="lv${k + 1}" style="--pr:${Math.round((k + 1) / beats.length * 100)}%"><p class="lv"><b>LEVEL ${k + 1}</b>${esc(b.tag || '')}<i></i>${k + 1}/${beats.length}</p>${x.html}</section>`; }).join('');
     const nc = CASES[next.id] || {}, nr = nc.reel || {}, nImg = nr.poster ? src(nr.poster) : nr.img ? src(nr.img) : next.cover;
     main.innerHTML = `
-      <header class="ar-top"><span>ARCADE</span><span class="credits">CREDITS 01 <b>&#9646;</b></span><span>${esc(p.name).toUpperCase()}</span></header>
+      <header class="ar-top"><span>Games</span><span>${esc(p.name)}</span></header>
       ${full ? `<section class="ar-full" style="--rb:${esc(r.bg || '#111')};--bgimg:url('${src(r.img)}')"><div class="bd" aria-hidden="true"></div><img src="${src(r.img)}" alt="${esc(p.name)} box art" fetchpriority="high" /></section>` : ''}
       <section class="ar-hero">
         <div class="ar-cab">
           <div class="ar-marq"><h1 class="${p.name.length > 12 ? 'long' : ''}">${esc(p.name)}</h1></div>
-          ${full ? '' : `<div class="ar-screen">${reel}${playable ? '<span class="insert">INSERT COIN</span>' : ''}</div>`}
+          ${full ? '' : `<div class="ar-screen">${reel}</div>`}
         </div>
-        <div class="ar-panel"><div><p class="ar-crumb">ARCADE / ${esc(p.label).toUpperCase()} / ${esc(p.year)}</p><p class="ar-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="ar-sub">${esc(c.sub)}</p>` : ''}</div>${cta}</div>
+        <div class="ar-panel"><div><p class="ar-crumb"><a href="index.html#games">Games</a> / ${esc(p.label)} / ${esc(p.year)}</p><p class="ar-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="ar-sub">${esc(c.sub)}</p>` : ''}</div>${cta}</div>
       </section>
       <div class="ar-hud">
         ${g.stats ? `<div class="ar-stats">${g.stats.map(([a, b]) => `<div class="ar-stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
@@ -154,10 +154,10 @@
       </div>
       <div class="ar-lvl">
         ${lvls}
-        <section class="ar-out"><p class="over">STAGE CLEAR</p><p>${esc(c.outcome || p.result || '')}</p></section>
+        <section class="ar-out"><p class="over">How it ended</p><p>${esc(c.outcome || p.result || '')}</p></section>
         ${more.length ? `<section class="ar-more"><h2>MORE FROM THE GAME</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
-        ${credits.length ? `<div class="ar-end">${credits.map(s => `<section><h3>${esc(s.h).toUpperCase()}</h3>${s.people ? people(s.people) : ''}${s.tools ? `<ul class="cs-tools">${s.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
-        <a class="ar-next" href="work-${next.id}.html" style="--nacc:${nAcc}"><div><small>NEXT GAME</small><b>${esc(next.name)}</b><em>PRESS START &#9654;</em></div><div class="pv"><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>
+        ${credits.length ? `<div class="ar-end">${credits.map(s => `<section><h3>${esc(s.h)}</h3>${s.people ? people(s.people) : ''}${s.tools ? `<ul class="cs-tools">${s.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
+        <a class="ar-next" href="work-${next.id}.html" style="--nacc:${nAcc}"><div><small>NEXT GAME</small><b>${esc(next.name)}</b><em>Open it &#9654;</em></div><div class="pv"><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>
       </div>`;
   }
 
