@@ -10,12 +10,12 @@ nav.tabbar a:hover,nav.tabbar a:focus-visible{background:#241d17;color:#e4e1d6}
 nav.tabbar a::after{content:none}
 nav.tabbar a::before{content:none}
 nav.tabbar svg{display:none;width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transform:none}
-nav.tabbar a[aria-current]{background:#241d17;color:#e4e1d6}
+nav.tabbar a[aria-current]{background:#2a221b;color:#f1ebdf}
 nav.tabbar a[aria-current]::after{content:"";position:absolute;left:50%;bottom:4px;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:#3f63d8}
 html[data-world=arcade] nav.tabbar a[aria-current]::after{background:#ff5a1f}
 /* résumé: one tap from any page, printed in reverse so it reads as the hire button */
-nav.tabbar a.tres{background:#e4e1d6;color:#17130f;box-shadow:none}
-nav.tabbar a.tres:hover,nav.tabbar a.tres:focus-visible{background:#ff5a1f;color:#17130f}
+nav.tabbar a.tres{background:transparent;color:#e4e1d6;box-shadow:inset 0 0 0 1px rgba(228,225,214,.3)}
+nav.tabbar a.tres:hover,nav.tabbar a.tres:focus-visible{background:transparent;color:#ff7a45}
 nav.tabbar a:focus-visible{outline:2px solid #3f63d8;outline-offset:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html[data-world] nav.tabbar{top:auto;bottom:18px}
@@ -82,9 +82,10 @@ header.nav .bar > a.btn[href*="Resume.pdf"]{display:none!important}
   html:not([data-world]) nav.tabbar,html[data-world=paper] nav.tabbar{top:10px!important;bottom:auto!important;left:0;right:0;transform:none;justify-content:center;background:transparent;border:0;box-shadow:none;padding:0 max(40px,calc((100vw - 1560px) / 2 + 40px));gap:4px;pointer-events:none}
   html:not([data-world]) nav.tabbar a,html[data-world=paper] nav.tabbar a{pointer-events:auto}
   html:not([data-world]) nav.tabbar a,html[data-world=paper] nav.tabbar a{min-height:44px;padding:0 14px;font-size:16px;color:#b3aa9c;background:transparent}
-  html:not([data-world]) nav.tabbar a:hover,html[data-world=paper] nav.tabbar a:hover,html:not([data-world]) nav.tabbar a[aria-current],html[data-world=paper] nav.tabbar a[aria-current]{background:transparent;color:#e4e1d6}
-  html:not([data-world]) nav.tabbar a[aria-current]::after,html[data-world=paper] nav.tabbar a[aria-current]::after{bottom:6px;width:22px;margin-left:-11px}
-  html:not([data-world]) nav.tabbar a.tres,html[data-world=paper] nav.tabbar a.tres{position:absolute;top:2px;right:max(40px,calc((100vw - 1560px) / 2 + 40px));min-height:40px;padding:0 18px;border-radius:10px;background:#e4e1d6;color:#17130f;font-weight:600}
-  html:not([data-world]) nav.tabbar a.tres:hover,html[data-world=paper] nav.tabbar a.tres:hover{background:#ff5a1f;color:#17130f}
+  html:not([data-world]) nav.tabbar a:hover,html[data-world=paper] nav.tabbar a:hover{background:transparent;color:#e4e1d6}
+  html:not([data-world]) nav.tabbar a[aria-current],html[data-world=paper] nav.tabbar a[aria-current]{background:#2a221b;color:#f1ebdf;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(228,225,214,.14)}
+  html:not([data-world]) nav.tabbar a[aria-current]::after,html[data-world=paper] nav.tabbar a[aria-current]::after{content:none}
+  html:not([data-world]) nav.tabbar a.tres,html[data-world=paper] nav.tabbar a.tres{position:absolute;top:2px;right:max(40px,calc((100vw - 1560px) / 2 + 40px));min-height:40px;padding:0 16px;border-radius:10px;background:transparent;color:#e4e1d6;font-weight:600;box-shadow:inset 0 0 0 1.5px rgba(228,225,214,.35)}
+  html:not([data-world]) nav.tabbar a.tres:hover,html[data-world=paper] nav.tabbar a.tres:hover{background:transparent;color:#ff7a45;box-shadow:inset 0 0 0 1.5px #ff7a45}
 }
 @media (min-width:821px){html[data-world=paper] .pp-top{justify-content:flex-start!important}}
