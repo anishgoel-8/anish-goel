@@ -659,6 +659,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
     <li><a class="pen" href="#about">about<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
     <li><a class="pen" href="#contact">contact<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a></li>
   </ul></nav>
+  <a class="navav" href="#contact"><i aria-hidden="true"></i>open to work</a>
 </header>
 
 <div class="kloader" id="kloader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="kl-in"><div class="kl-name" id="klName"></div><span class="kl-n" id="klN">0</span><i class="kl-bar"><b id="klBar"></b></i></div></div>
@@ -765,7 +766,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
   <div class="xgrid" id="xboard">
     <a class="x note" href="portfolios.html"><span class="tape" aria-hidden="true"></span><div class="sites">I build portfolio websites</div><h3>See the sites</h3><p>For artists and designers.</p></a>
     <a class="x" href="work-ecgc.html"><span class="tape" aria-hidden="true"></span><img class="im" loading="lazy" decoding="async" src="images/hc/ecgc-card.webp" alt="Poster for the animated show Extra Credit Ghost Club" style="object-position:50% 30%"><h3>Extra Credit Ghost Club</h3><span class="tag">special mention</span><p>I voice Kavir Acharya, the lead of an animated show.</p></a>
-    <a class="x" href="work-forsyth.html"><span class="tape" aria-hidden="true"></span><img class="im" loading="lazy" decoding="async" src="images/covers/forsyth-wide-card.webp" alt="Plant pattern from Forsyth Park in four colour harmonies"><h3>Forsyth Patterns</h3><p>One plant motif, coloured four ways.</p></a>
+    <a class="x" href="work-forsyth.html"><span class="tape" aria-hidden="true"></span><img class="im" loading="lazy" decoding="async" src="images/covers/forsyth-wide-card.webp" alt="Plant pattern from Forsyth Park, coloured red, green and gold"><h3>Forsyth Patterns</h3><p>One plant motif, on light and dark.</p></a>
     <a class="x" href="3d.html"><span class="tape" aria-hidden="true"></span><img class="im" loading="lazy" decoding="async" src="images/idus/a10-1-card.webp" alt="Executive desk modelled in Rhino and rendered in KeyShot"><h3>Ten weeks in Rhino</h3><p>Industrial design models, one a week.</p></a>
     <a class="x" href="work-buko.html"><span class="tape" aria-hidden="true"></span><img class="im" loading="lazy" decoding="async" src="images/covers/buko-wide-card.webp" alt="Buko Break candy packaging render"><h3>Buko Break</h3><p>Candy packaging, modelled in Blender.</p></a>
   </div>
@@ -795,7 +796,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
   <h2 id="ch">Say hi</h2>
   <a class="mail pen solid" href="mailto:the.kathakrit@gmail.com">the.kathakrit@gmail.com<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
   <div class="links">
-    <a class="pen" href="https://linkedin.com/in/anishg-design">LinkedIn<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
+    <a class="pen" href="https://www.linkedin.com/in/kathakrit/">LinkedIn<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
     <a class="pen" href="https://instagram.com/the_kathakrit">Instagram<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M2 6 C30 3 60 8 98 4"/></svg></a>
   </div>
   </div>
@@ -810,7 +811,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 </main>
 <footer class="foot wrap"><span class="ksig"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill-rule="evenodd" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg><b>Kathakrit</b><i>stories, crafted</i></span><span>My name is in my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
 
-<script src="work.js"></script>
+<script src="work.js?v=4"></script>
 <script src="webp.js?v=2"></script>
 <script type="module">
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -909,7 +910,7 @@ async function bootWorld(){ if (booting || PHONE.matches) return; booting = true
 function uxStep(){ if (!world) return; const r = ux.getBoundingClientRect(); world.setProgress(clamp(-r.top / (r.height - innerHeight), 0, 1)); }
 
 /* Game design: a shelf of four physical things, one per game */
-const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WORK.find(x => x.id === id); return { ...w, cover: ({hooker:'images/hc/hooker.jpg', demortuis:'images/hc/demortuis.jpg', marlowe:'images/hc/marlowe.jpg'})[id] || w.cover }; });
+const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WORK.find(x => x.id === id); return { ...w, cover: ({hooker:'images/hc/hooker.jpg', marlowe:'images/hc/marlowe.jpg'})[id] || w.cover }; });
 /* each game as the object it would be: a cartridge, a paperback script, a board-game box, a case file */
 { const KIND = { hooker: 'cart', demortuis: 'book', strife: 'box', marlowe: 'file' };
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1207,6 +1208,11 @@ html[data-world=arcade] :focus-visible,.games :focus-visible{outline-color:#ff5a
 /* buttons never wrap */
 .w3-cta,.gobtn,.uxm-open,.cnote{white-space:nowrap}
 .extras{overflow-x:clip}
+/* the right end of the top bar: the one thing a visitor might want next */
+.navav{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:400 23px/1 var(--hand);color:#ff7a45;text-decoration:none}
+.navav i{width:7px;height:7px;border-radius:50%;background:#ff7a45}
+.navav:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+@media (max-width:820px){.navav{display:none}}
 /* buttons are flat, printed blocks: no pills */
 .w3-sun-wrap{display:none!important}
 .w3-cta{border-radius:10px;font:600 16px/1 var(--sans);letter-spacing:0}
@@ -1275,14 +1281,14 @@ html[data-world=arcade] :focus-visible,.games :focus-visible{outline-color:#ff5a
 .games{background:radial-gradient(ellipse 70% 60% at 50% 0%,#241c16 0%,#1a1511 55%,#17130f 100%);color:var(--ink);padding-top:92px;padding-bottom:90px}
 .games .lede2{color:var(--ink-soft)}
 .shelfwrap{position:relative;margin-top:40px}
-.shelf{--sh:224px;list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,48px);position:relative;z-index:1;background:linear-gradient(180deg,#6e5240 0 1px,#5a4130 1px,#3d2c20 45%,#2a1e16) 0 var(--sh)/100% 22px no-repeat local,radial-gradient(ellipse 50% 14px at 50% 0,rgba(10,7,4,.55),transparent) 0 calc(var(--sh) + 22px)/100% 30px no-repeat local}
-.shelf li{flex:1;display:flex;justify-content:center;min-width:0}
+.shelf{--sh:300px;list-style:none;margin:0 auto;padding:0 clamp(10px,2vw,30px);max-width:1380px;display:flex;justify-content:center;align-items:flex-start;gap:clamp(28px,3.6vw,64px);position:relative;z-index:1;background:linear-gradient(180deg,#6e5240 0 1px,#5a4130 1px,#3d2c20 45%,#2a1e16) 0 var(--sh)/100% 22px no-repeat local,radial-gradient(ellipse 50% 14px at 50% 0,rgba(10,7,4,.55),transparent) 0 calc(var(--sh) + 22px)/100% 30px no-repeat local}
+.shelf li{flex:0 1 auto;display:flex;justify-content:center;min-width:0}
 .plank{display:none;height:22px;margin-top:-2px;border-radius:3px;background:linear-gradient(180deg,#5a4130 0%,#3d2c20 45%,#2a1e16 100%);box-shadow:0 1px 0 #6e5240 inset,0 22px 40px -12px rgba(10,7,4,.8)}
 .art{display:grid;grid-template-rows:var(--sh) auto;justify-items:center;text-decoration:none;color:inherit;width:100%;outline-offset:8px;perspective:900px}
 .art .obj{align-self:end}
 .art .obj{position:relative;display:block;transform:translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 16px 14px rgba(10,7,4,.55))}
 .art:hover .obj,.art:focus-visible .obj{transform:translateY(-16px) rotateX(var(--rx,4deg)) rotateY(var(--ry,-6deg))}
-.cap{margin-top:46px;text-align:center;max-width:250px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cap{margin-top:46px;text-align:center;max-width:270px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .cap b{font:500 20px/1.15 var(--sans);letter-spacing:-.01em}
 .cap small{font:400 11.5px/1.3 var(--mono);color:var(--ink-soft)}
 .cap em{font:400 14.5px/1.45 var(--sans);font-style:normal;color:#cfc6b8;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s,max-height .4s}
@@ -1290,30 +1296,30 @@ html[data-world=arcade] :focus-visible,.games :focus-visible{outline-color:#ff5a
 .art:hover .cap em,.art:focus-visible .cap em{opacity:1;max-height:7em}
 .art:hover .cap i,.art:focus-visible .cap i{opacity:1;text-decoration:underline;text-underline-offset:4px}
 /* 1. cartridge: ridged grey shell, the art on its label */
-.cart .obj{width:164px;height:196px;margin-bottom:-1px}
+.cart .obj{width:236px;height:282px;margin-bottom:-1px}
 .cart .shell{position:absolute;inset:0;border-radius:10px 10px 4px 4px;background:radial-gradient(circle at 22% 78%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,rgba(0,0,0,.18) 0 1.5px,transparent 2.5px),linear-gradient(160deg,#6b655e,#4b4741 60%,#3d3a35);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -6px 0 rgba(0,0,0,.25)}
-.cart .shell::before{content:"";position:absolute;left:18px;right:18px;top:10px;height:22px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,rgba(255,255,255,.06) 3px 7px);border-radius:3px}
-.cart .lab{position:absolute;left:14px;right:14px;top:42px;bottom:22px;border-radius:4px;background:center/cover no-repeat;box-shadow:0 0 0 3px #e4e1d6,inset 0 0 0 1px rgba(0,0,0,.2)}
+.cart .shell::before{content:"";position:absolute;left:24px;right:24px;top:13px;height:28px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 3px,rgba(255,255,255,.06) 3px 7px);border-radius:3px}
+.cart .lab{position:absolute;left:18px;right:18px;top:54px;bottom:28px;border-radius:4px;background:center/cover no-repeat;box-shadow:0 0 0 3px #e4e1d6,inset 0 0 0 1px rgba(0,0,0,.2)}
 .cart .shell::after{content:"";position:absolute;left:50%;bottom:-1px;width:70px;height:8px;margin-left:-35px;background:#2a2723;border-radius:3px 3px 0 0}
 /* 2. paperback script: spine, page edges, a cover that opens */
-.book .obj{width:150px;height:212px}
+.book .obj{width:188px;height:266px}
 .book .pg{position:absolute;inset:3px 0 3px 4px;background:repeating-linear-gradient(90deg,#efe7d6 0 1px,#ddd3bf 1px 2px) right/6px 100% no-repeat,#f3ecdd;border-radius:2px 6px 6px 2px;display:grid;place-items:center;color:#3a2f26;font:400 22px/1.1 var(--hand);text-align:center;padding:20px}
-.book .cv{position:absolute;inset:0;border-radius:2px 6px 6px 2px;background:center/cover no-repeat;transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:inset 9px 0 0 rgba(0,0,0,.35),inset 11px 0 0 rgba(255,255,255,.12);backface-visibility:hidden}
+.book .cv{position:absolute;inset:0;border-radius:2px 6px 6px 2px;background:#f4ede3 center/contain no-repeat;transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:inset 9px 0 0 rgba(0,0,0,.35),inset 11px 0 0 rgba(255,255,255,.12);backface-visibility:hidden}
 .book .cv::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,transparent 50%,#d9cfbb 50%);border-radius:0 0 6px 0}
 .art.book:hover .cv,.art.book:focus-visible .cv{transform:rotateY(-38deg)}
 /* 3. board-game box: lid on a deep base, the lid lifts */
-.box .obj{width:250px;height:178px}
-.box .base{position:absolute;left:0;right:0;bottom:0;height:40px;border-radius:0 0 4px 4px;background:linear-gradient(180deg,#5b1f12,#3a140c);display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:#e9c58a;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.box .lid{position:absolute;left:-3px;right:-3px;top:0;bottom:26px;border-radius:4px;background:center/cover no-repeat;box-shadow:0 0 0 2px #2b120b,0 4px 0 #6d2a17;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.box .obj{width:310px;height:220px}
+.box .base{position:absolute;left:0;right:0;bottom:0;height:48px;border-radius:0 0 4px 4px;background:linear-gradient(180deg,#5b1f12,#3a140c);display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:#e9c58a;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.box .lid{position:absolute;left:-3px;right:-3px;top:0;bottom:32px;border-radius:4px;background:center/cover no-repeat;box-shadow:0 0 0 2px #2b120b,0 4px 0 #6d2a17;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .art.box:hover .lid,.art.box:focus-visible .lid{transform:translateY(-12px)}
 /* 4. case file: manila folder, a clipped photo, a stamp, a flap that opens */
-.file .obj{width:214px;height:190px}
+.file .obj{width:262px;height:232px}
 .file .back{position:absolute;inset:14px 0 0;background:linear-gradient(170deg,#cfa86b,#b88e52);border-radius:2px 8px 4px 4px}
 .file .back::before{content:"";position:absolute;left:0;top:-14px;width:84px;height:16px;background:#cfa86b;border-radius:6px 6px 0 0}
-.file .photo{position:absolute;left:26px;top:22px;width:118px;height:94px;background:center/cover no-repeat;box-shadow:0 0 0 5px #f1ebdf,0 6px 10px rgba(0,0,0,.35);transform:rotate(-4deg)}
+.file .photo{position:absolute;left:30px;top:26px;width:148px;height:116px;background:center/cover no-repeat;box-shadow:0 0 0 5px #f1ebdf,0 6px 10px rgba(0,0,0,.35);transform:rotate(-4deg)}
 .file .clip{position:absolute;left:58px;top:12px;width:12px;height:34px;border:2.5px solid #b9b4ac;border-radius:7px;transform:rotate(-4deg)}
 .file .stamp{position:absolute;right:16px;top:44px;padding:3px 6px;border:2px solid #b3261e;color:#b3261e;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;transform:rotate(9deg);opacity:.85}
-.file .flap{position:absolute;left:0;right:0;bottom:0;height:86px;background:linear-gradient(175deg,#dcb87c,#c89d5f);border-radius:4px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;align-items:flex-end;padding:0 14px 12px;box-shadow:0 -2px 0 rgba(0,0,0,.08)}
+.file .flap{position:absolute;left:0;right:0;bottom:0;height:104px;background:linear-gradient(175deg,#dcb87c,#c89d5f);border-radius:4px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;align-items:flex-end;padding:0 14px 12px;box-shadow:0 -2px 0 rgba(0,0,0,.08)}
 .file .flap span{font:400 11px var(--mono);color:#5a4122}
 .art.file:hover .flap,.art.file:focus-visible .flap{transform:rotateX(-38deg)}
 @media (prefers-reduced-motion:reduce){.art .obj,.book .cv,.box .lid,.file .flap{transition:none}}
@@ -1321,11 +1327,11 @@ html[data-world=arcade] :focus-visible,.games :focus-visible{outline-color:#ff5a
 @media (max-width:820px){
   .games{padding-top:76px;padding-bottom:70px}
   .shelfwrap{margin-top:26px;padding:0}
-  .shelf{--sh:220px;overflow-x:auto;justify-content:flex-start;gap:8px;padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .shelf{--sh:280px;max-width:none;overflow-x:auto;justify-content:flex-start;gap:8px;padding:0 20px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
   .shelf::-webkit-scrollbar{display:none}
   .shelf li{flex:0 0 76%;scroll-snap-align:center}
   .cap{margin-top:40px}.cap em{opacity:1;max-height:none}
-  .box .obj{width:220px;height:158px}
+  .box .obj{width:250px;height:178px}.cart .obj{width:210px;height:252px}.file .obj{width:236px;height:210px}
 }
 </style>
 </body>

@@ -56,14 +56,14 @@
     if (b.list) extra += `<ul class="cs-list">${b.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
     if (b.nums) extra += `<div class="cs-nums">${b.nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
     if (b.cards) below += `<div class="cs-cards${b.tall ? ' tall' : ''}">${b.cards.map(([t, d, im]) => `<div><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}${im ? `<img src="${src(im)}" alt="${esc(t)}" data-zoom="${src(im)}" loading="lazy" />` : ''}</div>`).join('')}</div>`;
-    if (b.pairs) below += `<div class="cs-pairs">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l)}</figure>`).join('')}</div>`;
+    if (b.pairs) below += `<div class="cs-pairs" data-n="${b.pairs.length}">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l)}</figure>`).join('')}</div>`;
     if (b.phones) below += `<div class="cs-phones">${b.phones.map(x => zb(x)).join('')}</div>`;
     const wide = !fig;
     const t = `<div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}${extra}</div>`;
     return { cls: '', html: `<div class="${rowCls}${wide ? ' wide' : ''}${!wide && k % 2 ? ' flip' : ''}">${t}${fig}</div>${below}` };
   };
   // a project with no written case yet tells its story from its page notes
-  const beats = c.beats && c.beats.length ? c.beats : (g.sections || []).map(sec => ({ tag: sec.h, claim: sec.big || sec.h, desc: (sec.p || []).join(' '), list: sec.steps ? sec.steps.map(x => x[0]) : null }));
+  const beats = c.beats && c.beats.length ? c.beats : (g.sections || []).map(sec => ({ tag: sec.h, claim: sec.big || sec.h, desc: (sec.p || []).join(' '), list: sec.steps ? sec.steps.map(x => x[0]) : (sec.list || null) }));
   if (!more.length && !(c.beats && c.beats.length) && p.shots) more.push(...p.shots.slice(0, 8));
 
   if (isUX) {
@@ -129,7 +129,7 @@
         ${rule}<section class="pp-out"><p>${esc(c.outcome || p.result || '')}</p></section>
         ${more.length ? `<section class="pp-more"><h2>More from the project</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
         ${credits.length ? `<div class="pp-end">${credits.map(s2 => `<section><h2>${esc(s2.h)}</h2>${s2.people ? people(s2.people) : ''}${s2.tools ? `<ul class="cs-tools">${s2.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
-        <a class="pp-next" href="work-${next.id}.html"><div><small>Next on the desk</small><b>${esc(next.name)}</b><em>Open it &#8594;</em></div><div class="pv"><span class="tape" aria-hidden="true"></span><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>
+        <a class="pp-next" href="work-${next.id}.html"><div><small>Next on the desk</small><b>${esc(next.name)}</b><em>Open it &#8594;</em></div><div class="pv"><span class="tape" aria-hidden="true"></span><img src="${esc(nImg)}" alt="" loading="lazy"${next.id === 'ecgc' ? ' style="object-position:50% 18%"' : ''} /></div></a>
       </div>`;
   } else {
     // ---------------- the arcade cabinet ----------------
@@ -185,7 +185,9 @@
   const lb = $('#lb'), lbImg = $('#lbImg'), zooms = [...document.querySelectorAll('[data-zoom]')];
   let z = 0;
   const show = n => { z = (n + zooms.length) % zooms.length; lbImg.src = zooms[z].dataset.zoom; };
-  zooms.forEach((b, n) => b.addEventListener('click', () => { show(n); lb.showModal(); }));
+  zooms.forEach((b, n) => { b.addEventListener('click', () => { show(n); lb.showModal(); });
+    // figures that zoom work from the keyboard too
+    if (b.tagName !== 'BUTTON' && b.tagName !== 'A') { b.tabIndex = 0; b.setAttribute('role', 'button'); if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'Open the picture larger'); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(n); lb.showModal(); } }); } });
   $('#lbPrev').addEventListener('click', () => show(z - 1));
   $('#lbNext').addEventListener('click', () => show(z + 1));
   $('#lbClose').addEventListener('click', () => lb.close());

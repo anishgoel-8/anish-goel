@@ -4,6 +4,7 @@
 (() => {
   let tries = 0;
   const start = () => {
+    if (document.documentElement.dataset.world === 'paper') return;   // the desk pages keep their buttons where they are
     const src = document.querySelector('main .cta, #main .cta, .cta');
     if (!src || !src.querySelector('a')) { if (++tries < 40) setTimeout(start, 100); return; }
     const bar = document.createElement('div'); bar.className = 'fcta'; bar.setAttribute('aria-label', 'Project links');
