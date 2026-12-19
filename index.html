@@ -909,12 +909,12 @@ async function bootWorld(){ if (booting || PHONE.matches) return; booting = true
 function uxStep(){ if (!world) return; const r = ux.getBoundingClientRect(); world.setProgress(clamp(-r.top / (r.height - innerHeight), 0, 1)); }
 
 /* Game design: a shelf of four physical things, one per game */
-const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WORK.find(x => x.id === id); return { ...w, cover: ({hooker:'images/hc/hooker.jpg', marlowe:'images/hc/marlowe.jpg'})[id] || w.cover }; });
+const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WORK.find(x => x.id === id); return { ...w, cover: ({hooker:'images/hc/hooker.jpg', marlowe:'images/marlowe/art-cover.jpg'})[id] || w.cover }; });
 /* each game as the object it would be: a cartridge, a paperback script, a board-game box, a case file */
 { const KIND = { hooker: 'cart', demortuis: 'book', strife: 'box', marlowe: 'file' };
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const obj = (g, k, img) => k === 'cart' ? `<span class="obj"><span class="shell"><span class="lab" style="background-image:url(${img})"></span></span></span>`
-    : k === 'book' ? `<span class="obj"><span class="pg"><span>2:07 a.m.</span></span><span class="cv" style="background-image:url(${img})"></span></span>`
+    : k === 'book' ? `<span class="obj"><span class="pg"><span>2:07 a.m.</span></span><span class="cv"><span class="ttl">De Mortuis</span><img class="c2" src="images/demortuis/naomi-normal.webp" alt="" loading="lazy"><img class="c1" src="images/demortuis/iris-normal.webp" alt="" loading="lazy"><span class="by">a visual novel</span></span></span>`
     : k === 'box' ? `<span class="obj"><span class="base"><span>${esc(g.name)}</span></span><span class="lid" style="background-image:url(${img})"></span></span>`
     : `<span class="obj"><span class="back"></span><span class="photo" style="background-image:url(${img})"></span><span class="clip"></span><span class="stamp">Case file</span><span class="flap"><span>No. 1926 · Marlowe</span></span></span>`;
   const shelf = $('#shelf');
@@ -1298,9 +1298,14 @@ html[data-world=arcade] :focus-visible,.games :focus-visible{outline-color:#ff5a
 /* 2. paperback script: spine, page edges, a cover that opens */
 .book .obj{width:214px;height:300px}
 .book .pg{position:absolute;inset:3px 0 3px 4px;background:repeating-linear-gradient(90deg,#efe7d6 0 1px,#ddd3bf 1px 2px) right/6px 100% no-repeat,#f3ecdd;border-radius:2px 6px 6px 2px;display:grid;place-items:center;color:#3a2f26;font:400 22px/1.1 var(--hand);text-align:center;padding:20px}
-.book .cv{position:absolute;inset:0;border-radius:2px 6px 6px 2px;background:#f4ede3 50% 36%/76% auto no-repeat;transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:inset 9px 0 0 rgba(0,0,0,.35),inset 11px 0 0 rgba(255,255,255,.12);backface-visibility:hidden}
+.book .cv{position:absolute;inset:0;overflow:hidden;border-radius:2px 6px 6px 2px;background:radial-gradient(90% 60% at 50% 70%,#5a2f4a 0%,#2a1726 60%,#150c14 100%);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:inset 9px 0 0 rgba(0,0,0,.35),inset 11px 0 0 rgba(255,255,255,.12);backface-visibility:hidden}
 .book .cv::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,transparent 50%,#d9cfbb 50%);border-radius:0 0 6px 0}
 .art.book:hover .cv,.art.book:focus-visible .cv{transform:rotateY(-38deg)}
+.book .cv .ttl{position:absolute;left:0;right:0;top:16px;z-index:3;text-align:center;font:italic 500 27px/1 var(--sans);color:#f4d6e4;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.book .cv img{position:absolute;bottom:0;height:78%;width:auto;max-width:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.book .cv .c1{left:50%;transform:translateX(-62%);z-index:2}
+.book .cv .c2{left:50%;transform:translateX(-12%);height:70%;z-index:1;opacity:.92}
+.book .cv .by{position:absolute;left:0;right:0;bottom:0;padding:9px 0 8px;background:linear-gradient(0deg,rgba(21,12,20,.92),rgba(21,12,20,.6) 70%,transparent);z-index:3;text-align:center;font:400 10px/1 var(--mono);letter-spacing:.06em;color:#e4c9d6;text-transform:uppercase}
 /* 3. board-game box: lid on a deep base, the lid lifts */
 .box .obj{width:310px;height:220px}
 .box .base{position:absolute;left:0;right:0;bottom:0;height:48px;border-radius:0 0 4px 4px;background:linear-gradient(180deg,#5b1f12,#3a140c);display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;color:#e9c58a;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
