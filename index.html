@@ -646,7 +646,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 .uxstep:focus-visible{outline:3px solid #3f63d8;outline-offset:2px}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
-<link rel="stylesheet" href="navbar.css?v=16" />
+<link rel="stylesheet" href="navbar.css?v=17" />
 </head>
 <body class="mode-pick">
 <a class="skip" href="#ux">Skip to the work</a>
@@ -1364,6 +1364,14 @@ html[data-world=arcade] :focus-visible,.games :focus-visible{outline-color:#ff5a
 }
 </style>
 <style id="phone-pass">
+/* richness without cost: a still film grain tiled over everything, static glows, a bevel on dark surfaces */
+body::after{content:"";position:fixed;inset:0;z-index:350;pointer-events:none;background:url(images/grain.png) 0 0/128px 128px repeat;opacity:.045}
+.w3-stage{background-image:radial-gradient(55% 45% at 50% 42%,color-mix(in srgb,var(--acc-now,#7c95ee) 9%,transparent),transparent 72%),radial-gradient(80% 60% at 50% 110%,rgba(0,0,0,.35),transparent 70%)}
+.w3-face{box-shadow:0 0 0 8px #e4e1d6,inset 0 1px 0 rgba(255,255,255,.07)}
+.games{background-image:radial-gradient(60% 40% at 50% 0%,rgba(255,150,80,.07),transparent 70%)}
+.uxm-frame,.uxbar,.uxback,.uxstep{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 32px -10px color-mix(in srgb,var(--cv,#13223d) 45%,#000)}
+.nav.solid{box-shadow:0 1px 0 rgba(228,225,214,.08)}
+@media (max-width:820px){.nav,.nav.dark{background:#17130f!important;box-shadow:0 1px 0 rgba(228,225,214,.08)!important}}
 /* phones: one pass over the whole page so it feels like an app, not a squeezed website */
 #ux,#uxm,#games,#extras,#about,#contact{scroll-margin-top:64px}
 .rdots{display:none}

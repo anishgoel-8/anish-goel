@@ -24,7 +24,7 @@ html[data-world] nav.tabbar{top:auto;bottom:18px}
   .nav ul,.nav .bar > a.l{display:none!important}   /* the pill replaces the old text links */
 }
 @media (max-width:820px){
-  nav.tabbar,html[data-world] nav.tabbar{display:grid;grid-template-columns:repeat(6,1fr);gap:0;left:0;right:0;top:auto;bottom:0;transform:none;height:calc(62px + env(safe-area-inset-bottom));padding:4px 6px env(safe-area-inset-bottom);border-radius:18px 18px 0 0;border-width:1px 1px 0}
+  nav.tabbar,html[data-world] nav.tabbar{display:grid;grid-template-columns:repeat(6,1fr);gap:0;left:0;right:0;top:auto;bottom:0;transform:none;height:calc(62px + env(safe-area-inset-bottom));padding:4px 6px env(safe-area-inset-bottom);border-radius:18px 18px 0 0;border-width:1px 1px 0;border-color:rgba(228,225,214,.1)}
   nav.tabbar.hide{transform:none}
   nav.tabbar a{flex-direction:column;justify-content:center;gap:5px;min-height:0;padding:0;font-size:12px}
   nav.tabbar a::before{content:none}

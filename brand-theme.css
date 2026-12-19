@@ -59,25 +59,6 @@ html.kb #abyss{background-color:#17130f!important;background-image:radial-gradie
 .kb aside .card.notebook .avail{font:400 30px/1.1 "Anish Hand",cursive!important;color:#d9480f!important;margin:2px 0 4px!important}
 @media (max-width:860px){.kb aside .card.notebook{transform:none}}
 
-/* pricing: one printed rate card instead of three glowing boxes */
-.kb .tiers{position:relative;gap:0!important;margin-top:40px;background:#ebe4d6;color:#211b16;border-radius:6px;padding:8px 0;box-shadow:0 30px 60px -30px rgba(10,7,4,.85)}
-.kb .tiers::before{content:"";position:absolute;left:50%;top:-12px;width:110px;height:24px;margin-left:-55px;background:rgba(228,225,214,.55);transform:rotate(-1.5deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.kb .tier{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:30px 32px 32px!important;gap:14px!important}
-.kb .tier+.tier{border-left:1px solid rgba(33,27,22,.16)}
-.kb .tier .tn{color:#6b5d4f!important}
-.kb .tier.sig .tn{color:#a3330a!important}
-.kb .tier.sig .tn::after{content:"most picked";margin-left:10px;font:400 19px/1 "Anish Hand",cursive;letter-spacing:0;text-transform:none;color:#c8400f}
-.kb .tier .amt b{color:#17130f;font-size:clamp(44px,4.4vw,64px)!important;line-height:.95}
-.kb .tier .amt span{color:#6b5d4f}
-.kb .tier .what{color:#3d3329;font-size:17px}
-.kb .tier ul{color:#4a3f34}
-.kb .tier li::before{content:"\2013";border:0!important;width:auto!important;height:auto!important;transform:none!important;top:0!important;color:#c8400f}
-.kb .tier .pick{background:#211b16!important;color:#f1ebdf!important}
-.kb .tier .pick:hover{background:#ff5a1f!important;color:#17130f!important}
-.kb .tier .pick:focus-visible{outline-color:#c8400f!important}
-.kb.price .fine{margin-top:22px;max-width:62ch;color:var(--soft);font-size:16px;font-style:italic}
-@media (max-width:900px){.kb .tier+.tier{border-left:0;border-top:1px solid rgba(33,27,22,.16)}}
-
 /* the top bar is always dark on these pages, so its text is always light */
 .nav,.nav .me-link,.nav .btn{color:#e4e1d6!important}
 @media (min-width:821px){
@@ -86,7 +67,21 @@ html.kb #abyss{background-color:#17130f!important;background-image:radial-gradie
 }
 /* a computer already shows Résumé in the top bar, so the card doesn't repeat it */
 @media (min-width:861px){.kb .direct a[href*="Resume.pdf"]{display:none!important}}
-/* the rate card: the same row in every column lines up (name, price, words, list, button) */
-@media (min-width:901px){.kb .tiers{grid-template-rows:auto auto auto 1fr auto}.kb .tier{display:grid!important;grid-row:span 5;grid-template-rows:subgrid;align-content:start}.kb .tier .pick{align-self:end}}
-/* phones: three separate cream cards with room between them, not one long sheet */
-@media (max-width:900px){.kb .tiers{background:none!important;box-shadow:none!important;padding:0!important;display:grid;gap:18px!important}.kb .tiers::before{display:none}.kb .tier{background:#ebe4d6!important;border-radius:8px!important;box-shadow:0 20px 40px -24px rgba(10,7,4,.85)!important}.kb .tier+.tier{border-top:0!important}}
+
+/* pricing: three dark cards on the desk. A bevel on the top edge, a warm glow on the middle one, ticks in the lists, pill buttons */
+.kb .tiers{gap:20px!important;margin-top:44px}
+.kb .tier{background:linear-gradient(180deg,#251e18 0%,#1d1712 100%)!important;border-radius:22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(228,225,214,.1),0 34px 60px -34px rgba(10,7,4,.9)!important;color:var(--ink)}
+.kb .tier.sig{background:radial-gradient(120% 80% at 100% 0%,rgba(255,90,31,.2),transparent 58%),linear-gradient(180deg,#271e17 0%,#1d1712 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1.5px rgba(255,122,69,.55),0 40px 70px -34px rgba(255,90,31,.28),0 34px 60px -34px rgba(10,7,4,.9)!important}
+.kb .tier .tn{color:var(--soft)!important}
+.kb .tier.sig .tn{color:#ff8a5c!important}
+.kb .tier .amt b{color:#f4efe6;font-size:clamp(44px,4.4vw,66px)!important;line-height:.95}
+.kb .tier .amt span{color:var(--soft)}
+.kb .tier .what{color:#e4e1d6;font-size:17px}
+.kb .tier ul{color:var(--soft)}
+.kb .tier .pick{border-radius:999px!important;background:#e4e1d6!important;color:#17130f!important;padding:0 24px;justify-content:center}
+.kb .tier.sig .pick{background:#ff5a1f!important;color:#17130f!important}
+.kb .tier .pick:hover{background:#ff7a45!important;color:#17130f!important}
+.kb .price .fine,.kb.price .fine{margin-top:22px;max-width:62ch;color:var(--soft);font-size:16px;font-style:italic}
+/* the same row in every column lines up (name, price, words, list, button) */
+@media (min-width:901px){.kb .tiers{grid-template-rows:auto auto auto 1fr auto}.kb .tier{display:grid!important;grid-row:span 5;grid-template-rows:subgrid;align-content:start}.kb .tier .pick{align-self:end;justify-self:start}.kb .tier ul{align-content:start}}
+@media (max-width:900px){.kb .tiers{gap:16px!important}.kb .tier{padding:26px 22px 24px!important}.kb .tier .pick{width:100%;justify-content:center;white-space:nowrap}}
