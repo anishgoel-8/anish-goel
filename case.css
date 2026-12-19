@@ -415,15 +415,19 @@ html[data-world=paper]{--ui:"Newsreader",Georgia,serif;--fig:"Newsreader",Georgi
 [data-world=paper] .pp-beat .cs-fig:hover::after,[data-world=paper] .pp-beat .cs-fig:focus-visible::after{opacity:1}
 [data-world=paper] .pp-beat .cs-fig img{width:100%;height:auto;object-fit:contain}
 [data-world=paper] :focus-visible{outline:2px solid #ff7a45;outline-offset:4px}
-/* picture grids on the desk pages: rows that balance, pictures at their own shape (no stretched, empty frames) */
-[data-world=paper] .cs-pairs{grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
-[data-world=paper] .cs-pairs figure{grid-column:span 2}
-[data-world=paper] .cs-pairs[data-n="2"] figure,[data-world=paper] .cs-pairs[data-n="4"] figure{grid-column:span 3}
-[data-world=paper] .cs-pairs[data-n="5"] figure:nth-child(n+4){grid-column:span 3}
-[data-world=paper] .cs-pairs[data-n="1"] figure{grid-column:1/-1}
-[data-world=paper] .cs-pairs img{width:100%;height:auto;object-fit:contain}
-@media (max-width:820px){[data-world=paper] .cs-pairs{grid-template-columns:1fr 1fr}[data-world=paper] .cs-pairs figure,[data-world=paper] .cs-pairs[data-n] figure{grid-column:span 1}[data-world=paper] .cs-pairs[data-n="5"] figure:last-child,[data-world=paper] .cs-pairs[data-n="3"] figure:last-child,[data-world=paper] .cs-pairs[data-n="1"] figure{grid-column:1/-1}}
+/* picture grids on every project page: rows that balance (3, 3+2, 3+3, 2+2), pictures at their own shape, no stretched empty frames */
+.cs-pairs{grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
+.cs-pairs figure{grid-column:span 2}
+.cs-pairs[data-n="2"] figure,.cs-pairs[data-n="4"] figure{grid-column:span 3}
+.cs-pairs[data-n="5"] figure:nth-child(n+4){grid-column:span 3}
+.cs-pairs[data-n="1"] figure{grid-column:1/-1}
+.cs-pairs img{width:100%;height:auto;object-fit:contain}
+@media (max-width:820px){.cs-pairs{grid-template-columns:1fr 1fr}.cs-pairs figure,.cs-pairs[data-n] figure{grid-column:span 1}.cs-pairs[data-n="5"] figure:last-child,.cs-pairs[data-n="3"] figure:last-child,.cs-pairs[data-n="1"] figure{grid-column:1/-1}}
+.cs-pairs figure{height:auto}
 /* the section bar sits at the top on the desk pages too, so nothing on the page (the pool table) is ever under it */
 @media (min-width:821px){html[data-world=paper] nav.tabbar{top:10px!important;bottom:auto!important}html[data-world=paper] body{padding-bottom:0}html[data-world=paper] .pp-top{height:64px}}
 /* project pages: room under the last button for the bar that floats at the bottom */
 @media (min-width:821px){html[data-world=figma] main,html[data-world=arcade] main{padding-bottom:110px}}
+/* game and UX pages: every picture in a grid row is the same size, cropped to fill (click any one to see it whole) */
+:is([data-world=arcade],[data-world=figma]) .cs-pairs:not([data-n="1"]):not([data-n="2"]) figure{display:flex;flex-direction:column}
+:is([data-world=arcade],[data-world=figma]) .cs-pairs:not([data-n="1"]):not([data-n="2"]) img{aspect-ratio:4/5;height:auto;object-fit:cover;flex:1}
