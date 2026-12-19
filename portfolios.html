@@ -350,13 +350,19 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   .price-pill { display: none !important; }
+  @media (max-width: 600px) {
+    .top { padding-top: 76px; padding-bottom: 28px; }
+    h1.alike { font-size: clamp(56px, 20vw, 120px); }
+    #clay { padding-bottom: 96px; }
+  }
+  @media (max-width: 820px) { #clay { padding-bottom: 96px; } }
 </style>
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #121316; }</style>
 <link rel="stylesheet" href="mobile.css?v=3" />
 <link rel="stylesheet" href="paper-theme.css?v=5" />
-<link rel="stylesheet" href="brand-theme.css?v=8" />
-<link rel="stylesheet" href="navbar.css?v=15" />
+<link rel="stylesheet" href="brand-theme.css?v=9" />
+<link rel="stylesheet" href="navbar.css?v=16" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -1298,6 +1304,6 @@ const view = document.getElementById('mvView'); if (view) {
 }
 </script>
 <script src="brand-bg.js?v=3" defer></script>
-<script src="float-cta.js?v=3" defer></script>
+<script src="float-cta.js?v=5" defer></script>
 </body>
 </html>

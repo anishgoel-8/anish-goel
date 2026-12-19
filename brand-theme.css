@@ -88,3 +88,5 @@ html.kb #abyss{background-color:#17130f!important;background-image:radial-gradie
 @media (min-width:861px){.kb .direct a[href*="Resume.pdf"]{display:none!important}}
 /* the rate card: the same row in every column lines up (name, price, words, list, button) */
 @media (min-width:901px){.kb .tiers{grid-template-rows:auto auto auto 1fr auto}.kb .tier{display:grid!important;grid-row:span 5;grid-template-rows:subgrid;align-content:start}.kb .tier .pick{align-self:end}}
+/* phones: three separate cream cards with room between them, not one long sheet */
+@media (max-width:900px){.kb .tiers{background:none!important;box-shadow:none!important;padding:0!important;display:grid;gap:18px!important}.kb .tiers::before{display:none}.kb .tier{background:#ebe4d6!important;border-radius:8px!important;box-shadow:0 20px 40px -24px rgba(10,7,4,.85)!important}.kb .tier+.tier{border-top:0!important}}
