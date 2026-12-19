@@ -85,3 +85,7 @@ html.kb #abyss{background-color:#17130f!important;background-image:radial-gradie
 /* the same row in every column lines up (name, price, words, list, button) */
 @media (min-width:901px){.kb .tiers{grid-template-rows:auto auto auto 1fr auto}.kb .tier{display:grid!important;grid-row:span 5;grid-template-rows:subgrid;align-content:start}.kb .tier .pick{align-self:end;justify-self:start}.kb .tier ul{align-content:start}}
 @media (max-width:900px){.kb .tiers{gap:16px!important}.kb .tier{padding:26px 22px 24px!important}.kb .tier .pick{width:100%;justify-content:center;white-space:nowrap}}
+/* dropdowns: the open list is dark with light text everywhere, never dark on dark */
+.kb select,.ask select,html.kb select{color-scheme:dark}
+.kb select option,.ask select option,html.kb select option{background:#211b16!important;color:#e4e1d6!important}
+.kb select option:checked,.ask select option:checked{background:#3a2e24!important;color:#fff!important}

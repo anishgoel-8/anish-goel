@@ -96,3 +96,6 @@ nav.tabbar a.tres:hover,nav.tabbar a.tres:focus-visible{background:rgba(255,90,3
   nav.tabbar svg{width:21px;height:21px}
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+/* every page: dropdowns open dark with light text, so a native list is never dark on dark */
+select{color-scheme:dark}
+select option,select optgroup{background-color:#211b16;color:#e4e1d6}
