@@ -38,7 +38,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   // ---------- kit ----------
   const MC = {};
   const mat = (c, e = .25, r = .55) => MC[c + '|' + e] || (MC[c + '|' + e] = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: e, roughness: r, metalness: .05 }));
-  const TXT = mat(0xe6e6e6, .35), WHITE = mat(0xffffff, .5), MUTED = mat(0x9a9a9a, .25),
+  const TXT = mat(0xe6e6e6, .35), WHITE = mat(0xffffff, .5), INK_ON_TEAL = mat(0x0f1418, .02), MUTED = mat(0x9a9a9a, .25),
     // text that sits straight on the canvas (not on a panel) gets its own materials, so a light canvas can turn it dark
     CVT = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: .5, roughness: .55 }), CVM = new THREE.MeshStandardMaterial({ color: 0x9a9a9a, emissive: 0x9a9a9a, emissiveIntensity: .25, roughness: .55 }), PANEL = mat(0x2c2c2c, 0, .85), FIELD = mat(0x383838, .05, .8),
     LINE = mat(0x3d3d3d, .05), BLU = mat(BLUE, .45, .4), ORANGE = mat(0xff8a65, .4), PNK = mat(PINK, .5), PUR = mat(PURPLE, .45);
@@ -100,7 +100,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     const btnY = -PH / 2 + .36, room = Math.max(1, Math.floor((y - (btnY + .32)) / .19)), ls = wrap(UI, p.line, .115, PW - .42), sh = ls.slice(0, room);
     sh.forEach((ln, k) => put(g, UI, k === sh.length - 1 && ls.length > sh.length ? ln.replace(/\s*\S*$/, '…') : ln, .115, TXT, X0, y - k * .19, FZ));
     const btn = rbox(PW - .4, .42, .08, .1, BLU); btn.position.set(0, btnY, FZ + .02); g.add(btn);
-    put(g, UI, 'Open case study', .14, WHITE, 0, btnY + .085, FZ + .065, { align: 'center' });
+    put(g, UI, 'Open case study', .14, INK_ON_TEAL, 0, btnY + .085, FZ + .065, { align: 'center' });
     click(btn, () => onOpen(p));
     return g;
   }
@@ -177,7 +177,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     const g = new THREE.Group();
     put(g, UI, 'Components', .2, CVT, -3.1, 2.15, 0);
     put(g, UI, 'Recolor the main component. Every instance follows.', .13, CVM, -3.1, 1.85, 0);
-    const mkBtn = (main) => { const b = new THREE.Group(); const body = rbox(2, .62, .12, .16, mat(BLUE, .45, .4)); b.add(body); put(b, UI, 'Hire Anish', .17, WHITE, 0, .1, .08, { align: 'center' }); b.userData.body = body; return b; };
+    const mkBtn = (main) => { const b = new THREE.Group(); const body = rbox(2, .62, .12, .16, mat(BLUE, .45, .4)); b.add(body); put(b, UI, 'Hire Anish', .17, INK_ON_TEAL, 0, .1, .08, { align: 'center' }); b.userData.body = body; return b; };
     const main = mkBtn(true); main.position.set(-1.6, .75, 0); g.add(main);
     const dia = new THREE.Mesh(new THREE.OctahedronGeometry(.14, 0), PUR); dia.position.set(-2.75, 1.25, .1); g.add(dia);
     put(g, UI, 'Main component', .11, mat(PURPLE, .6), -2.55, 1.32, 0);
@@ -285,7 +285,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     return { w: cols * cw, h: topH + 3.6, cy: totalH / 2 - topH / 2 + 1.1 };
   }
   // zoomed in on a project in Grid, every project lines up in one row so you can slide side to side through all of them
-  let strip = false, sliding = false;
+  let strip = false, sliding = false, topY = 0;
   const projList = () => pieces.filter(p => p.kind === 'project');
   function toStrip() { if (strip) return; strip = true; const L = projList(), y = L[0].tidy ? L[0].tidy.y : 0, gap = 10.4;
     L.forEach((p, i) => { p.strip = new THREE.Vector3((i - (L.length - 1) / 2) * gap, y, 0); p.home = p.strip.clone(); }); }
@@ -295,7 +295,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     tidy = on; focused = null; onFocus && onFocus(null);
     if (on) { const box = tidyHomes(); pieces.forEach(p => p.home = p.tidy.clone()); aimTheta = 0; aimPhi = Math.PI / 2;
       const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); goalRadius = Math.min(R_MAX_T, Math.max((box.w / 2) / (tan * camera.aspect), (box.h / 2 + .8) / tan) * 1.02);
-      goalTarget.set(0, box.cy - .5, 0); }
+      goalTarget.set(0, box.cy - .5, 0); topY = box.cy - .5; }
     else { pieces.forEach(p => { p.home = p.scatter.clone(); p.tscale = 1; }); goalTarget.set(0, 0, 0); goalRadius = 30; aimPhi = 1.25; }
   }
 
@@ -354,6 +354,14 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', () => { down = null; dragging = null; });
   canvas.addEventListener('wheel', e => {
     // zoom toward whatever is under the cursor; fully zoomed out, the page scrolls on
+    // Grid reads like a page: scrolling moves down through it (pinch or Ctrl + scroll still zooms); at either end the page itself scrolls on
+    if (tidy && !focused && !e.ctrlKey && !e.metaKey) {
+      const ys = pieces.filter(p => p.tidy).map(p => p.tidy.y), top = topY, bottom = Math.min(top, Math.min(...ys) + 1.5);
+      const u = radius * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2 / (canvas.getBoundingClientRect().height || 800);
+      const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0) * (e.deltaMode === 1 ? 16 : 1);
+      if (!d || (d > 0 && goalTarget.y <= bottom + .01) || (d < 0 && goalTarget.y >= top - .01)) return;
+      e.preventDefault(); idle = 0; goalTarget.y = Math.max(bottom, Math.min(top, goalTarget.y - d * u)); goalTarget.x += (0 - goalTarget.x) * .2; return;
+    }
     const out = e.deltaY > 0, maxR = tidy ? R_MAX_T : R_MAX;
     if (out && goalRadius >= maxR - .01 && !focused) return;
     e.preventDefault(); idle = 0;
