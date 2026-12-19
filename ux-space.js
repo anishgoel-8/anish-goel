@@ -59,7 +59,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     t.position.set(x, y - size * .78, z); group.add(t); return t;
   }
   const fit = (t, maxW) => { const w = t.geometry.userData.width; if (w > maxW) t.scale.setScalar(maxW / w); return t; };
-  const clickables = [], ticks = [];
+  const clickables = [], ticks = [], frames = [];
   const click = (mesh, fn, opts = {}) => { mesh.userData.click = fn; mesh.userData.drag = opts.drag; clickables.push(mesh); return mesh; };
 
 
@@ -120,11 +120,15 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]]) { const h = rbox(.14, .14, .05, .02, WHITE); h.position.set(a * (FW / 2 + .03), b * (FH / 2 + .03), .07); sel.add(h); }
     const pw = measure(UI, p.size, .13) + .28, pill = rbox(pw, .28, .06, .1, BLU); pill.position.set(0, -FH / 2 - .3, .04); sel.add(pill);
     put(sel, UI, p.size, .13, WHITE, 0, -FH / 2 - .3 + .075, .08, { align: 'center' });
-    g.add(sel); g.userData = { sel, FW, FH };
+    // hover: the frame lifts off the canvas and gets a bright edge, so the work reads before the chrome
+    const hov = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(FW + .1, FH + .1)), new THREE.LineBasicMaterial({ color: 0xf1ebdf, transparent: true, opacity: 0 }));
+    hov.position.z = .06; g.add(hov);
+    g.add(sel); g.userData = { sel, FW, FH, hov, hit }; frames.push(g);
     click(hit, () => { if (sel.visible) onOpen(p); else selectFrame(g); });
     return g;
   }
-  let selected = null;
+  let selected = null, hovered = null;
+  ticks.push(() => frames.forEach(f => { const on = f === hovered, z = on ? .3 : 0; f.position.z += (z - f.position.z) * .18; const m = f.userData.hov.material; m.opacity += ((on ? .95 : 0) - m.opacity) * .2; }));
   function selectFrame(g) { if (selected) selected.userData.sel.visible = false; selected = g; if (g) g.userData.sel.visible = true; }
 
 
@@ -333,6 +337,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   });
   canvas.addEventListener('pointermove', e => {
     ptr(e);
+    if (!down && e.pointerType !== 'touch') { const h = ray.intersectObjects(frames.filter(f => { for (let q = f; q; q = q.parent) if (q.visible === false) return false; return true; }).map(f => f.userData.hit), false)[0]; const f = h ? frames.find(x => x.userData.hit === h.object) : null; if (f !== hovered) { hovered = f; canvas.style.cursor = f ? 'pointer' : ''; } }
     if (down) {
       moved = Math.max(moved, Math.hypot(e.clientX - down.x, e.clientY - down.y));
       if (dragging) { const p = new THREE.Vector3(); if (ray.ray.intersectPlane(dragging.plane, p)) dragging.obj.userData.drag(p); }

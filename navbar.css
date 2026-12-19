@@ -76,16 +76,19 @@ header.nav .bar > a.btn[href*="Resume.pdf"]{display:none!important}
 /* the header name keeps its height while the handwriting font loads, so nothing below jumps */
 .nav .me-link{min-height:45px;display:inline-flex;align-items:center}
 
-/* computers, on the home page and the desk pages: the bar is the top bar itself. Logo on the left, the sections in
-   the middle as plain words, Résumé as the one button on the right edge, so it reads as one finished bar */
+/* computers, on the home page and the desk pages: the bar is the top bar itself. Logo and name on the left,
+   the sections in the middle as plain words, Résumé as a plain link on the right. The current section is bright,
+   with a short line under it in its world's colour. A soft fade behind it keeps scrolled headings from colliding */
 @media (min-width:821px){
-  html:not([data-world]) nav.tabbar,html[data-world=paper] nav.tabbar{top:10px!important;bottom:auto!important;left:0;right:0;transform:none;justify-content:center;background:transparent;border:0;box-shadow:none;padding:0 max(40px,calc((100vw - 1560px) / 2 + 40px));gap:4px;pointer-events:none}
-  html:not([data-world]) nav.tabbar a,html[data-world=paper] nav.tabbar a{pointer-events:auto}
-  html:not([data-world]) nav.tabbar a,html[data-world=paper] nav.tabbar a{min-height:44px;padding:0 14px;font-size:16px;color:#b3aa9c;background:transparent}
-  html:not([data-world]) nav.tabbar a:hover,html[data-world=paper] nav.tabbar a:hover{background:transparent;color:#e4e1d6}
-  html:not([data-world]) nav.tabbar a[aria-current],html[data-world=paper] nav.tabbar a[aria-current]{background:#2a221b;color:#f1ebdf;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(228,225,214,.14)}
-  html:not([data-world]) nav.tabbar a[aria-current]::after,html[data-world=paper] nav.tabbar a[aria-current]::after{content:none}
-  html:not([data-world]) nav.tabbar a.tres,html[data-world=paper] nav.tabbar a.tres{position:absolute;top:2px;right:max(40px,calc((100vw - 1560px) / 2 + 40px));min-height:40px;padding:0 16px;border-radius:10px;background:transparent;color:#e4e1d6;font-weight:600;box-shadow:inset 0 0 0 1.5px rgba(228,225,214,.35)}
-  html:not([data-world]) nav.tabbar a.tres:hover,html[data-world=paper] nav.tabbar a.tres:hover{background:transparent;color:#ff7a45;box-shadow:inset 0 0 0 1.5px #ff7a45}
+  html:not([data-world]) nav.tabbar,html[data-world=paper] nav.tabbar{top:10px!important;bottom:auto!important;left:0;right:0;transform:none;justify-content:center;background:transparent;border:0;box-shadow:none;padding:0 max(40px,calc((100vw - 1560px) / 2 + 40px));gap:6px;pointer-events:none}
+  html:not([data-world]) nav.tabbar a,html[data-world=paper] nav.tabbar a{pointer-events:auto;min-height:44px;padding:0 13px;font-size:16px;color:#a89f92;background:transparent!important;box-shadow:none!important;border-radius:6px}
+  html:not([data-world]) nav.tabbar a:hover,html[data-world=paper] nav.tabbar a:hover{color:#e4e1d6}
+  html:not([data-world]) nav.tabbar a[aria-current],html[data-world=paper] nav.tabbar a[aria-current]{color:#f6f2ea}
+  html:not([data-world]) nav.tabbar a[aria-current]::after,html[data-world=paper] nav.tabbar a[aria-current]::after{content:"";position:absolute;left:50%;bottom:7px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--tab-acc,#ff5a1f)}
+  nav.tabbar a[data-t=ux][aria-current]{--tab-acc:#3f63d8}
+  nav.tabbar a[data-t=games][aria-current]{--tab-acc:#ff5a1f}
+  html:not([data-world]) nav.tabbar a.tres,html[data-world=paper] nav.tabbar a.tres{position:absolute;top:0;right:max(40px,calc((100vw - 1560px) / 2 + 40px));color:#e4e1d6;font-weight:600}
+  html:not([data-world]) nav.tabbar a.tres::after,html[data-world=paper] nav.tabbar a.tres::after{content:"\2197";position:static;margin-left:4px;font-weight:400;color:#ff7a45;background:none;width:auto;height:auto}
+  html:not([data-world]) nav.tabbar a.tres:hover,html[data-world=paper] nav.tabbar a.tres:hover{color:#ff7a45}
 }
 @media (min-width:821px){html[data-world=paper] .pp-top{justify-content:flex-start!important}}
