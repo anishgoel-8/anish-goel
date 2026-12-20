@@ -13,12 +13,12 @@
   const p = WORK.find(w => w.id === id), main = $('#main');
   if (!p) { main.innerHTML = '<p style="padding:40px">That project isn\'t here. <a href="index.html">Back to the table</a></p>'; return; }
 
-  const EXTRAS = ['ecgc', 'forsyth', 'buko'];
-  const isUX = p.type === 'ux', isX = EXTRAS.includes(p.id), world = isUX ? 'figma' : isX ? 'paper' : 'arcade';
+  const EXTRAS = ['ecgc', 'forsyth', 'buko'], OTHER = ['zeal', 'rov', 'revelation'];
+  const isO = OTHER.includes(p.id), isUX = p.type === 'ux', isX = EXTRAS.includes(p.id) || isO, world = isUX ? 'figma' : isX ? 'paper' : 'arcade';
   const root = document.documentElement; root.dataset.world = world;
   if (!isUX && !isX) root.style.setProperty('--acc', ACC[p.id] || '#e55a24');
   const g = PAGES[p.id] || {}, c = (typeof CASES !== 'undefined' && CASES[p.id]) || {};
-  const list = isUX ? UX : isX ? EXTRAS : GAMES, home = isUX ? 'index.html#ux' : isX ? 'index.html#extras' : 'index.html#games';
+  const list = isUX ? UX : isO ? OTHER : isX ? EXTRAS : GAMES, home = isUX ? 'index.html#ux' : isO ? 'index.html' : isX ? 'index.html#extras' : 'index.html#games';
   const next = WORK.find(w => w.id === list[(list.indexOf(p.id) + 1) % list.length]) || p;
   document.title = `${p.name}, by Anish Goel`;
   const md = document.querySelector('meta[name=description]'); if (md) md.content = p.line;
