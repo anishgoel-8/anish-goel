@@ -99,3 +99,5 @@ nav.tabbar a.tres:hover,nav.tabbar a.tres:focus-visible{background:rgba(255,90,3
 /* every page: dropdowns open dark with light text, so a native list is never dark on dark */
 select{color-scheme:dark}
 select option,select optgroup{background-color:#211b16;color:#e4e1d6}
+:where(img[width][height]){height:auto}
+:where(main p,main figcaption,main dd) a:where(:not([class])){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

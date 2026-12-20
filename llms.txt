@@ -1,0 +1,30 @@
+# Anish Goel
+
+> UX designer and game developer studying Interactive Design and Game Development (BFA, minor in UX Design) at SCAD, the Savannah College of Art and Design. He designs apps in Figma, builds front ends in TypeScript, HTML, CSS and JavaScript, and makes games in Unity, Twine and Processing. He ships games and the portfolio websites he builds for artists and designers under the name Kathakrit ("story maker").
+
+- Site: https://anish-goel.vercel.app/
+- Email: the.kathakrit@gmail.com
+- LinkedIn: https://www.linkedin.com/in/kathakrit/
+- Instagram: https://www.instagram.com/the_kathakrit/
+- Resume: https://anish-goel.vercel.app/resume/Anish_Goel_Resume.pdf
+
+## UX case studies
+
+- [MYON](https://anish-goel.vercel.app/work-myon.html): a muscle-activation app taken from Figma to a live TypeScript and Tailwind front end in 48 hours at the Figbuild 2026 hackathon.
+- [Cogniva](https://anish-goel.vercel.app/work-cogniva.html): UI, identity and prototype for an AI companion robot for nursing homes. Won a $2,000 SCAD StartUp award.
+- [DishCover](https://anish-goel.vercel.app/work-dishcover.html): a recipe and community app for students. Testing raised SUS from 77.5 to 90. European Product Design Award 2026 winner.
+- [Heard](https://anish-goel.vercel.app/work-heard.html): a civic noise-complaint tracker, Civic by Design 2026.
+- [Lyric Wave](https://anish-goel.vercel.app/work-lyricwave.html): a desktop and Android app with word-by-word synced lyrics.
+
+## Games
+
+- [Hooker](https://anish-goel.vercel.app/work-hooker.html): 2D action platformer in Unity and C#, team of four.
+- [De Mortuis](https://anish-goel.vercel.app/work-demortuis.html): visual novel in Twine with timed texts and six endings.
+- [Midnight at Marlowe Manor](https://anish-goel.vercel.app/work-marlowe.html): horror mystery coded in Processing, every room drawn in code.
+- [Strife of the Sovereigns](https://anish-goel.vercel.app/work-strife.html): four-kingdom board game, rulebook, 73 cards and box.
+
+## Also
+
+- [Portfolio websites for artists and designers](https://anish-goel.vercel.app/portfolios.html)
+- [Extra Credit Ghost Club](https://anish-goel.vercel.app/work-ecgc.html): lead voice role (Kavir Acharya) in an animated series.
+- [Contact](https://anish-goel.vercel.app/contact.html)

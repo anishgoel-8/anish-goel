@@ -92,7 +92,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 function modes(el) {
   el.innerHTML = `<div class="cg">
-    <div class="cg-bot"><img src="images/covers/cogniva-robot.png" alt="The Cogniva robot" width="742" height="857"><div class="cg-chest" aria-hidden="true"></div></div>
+    <div class="cg-bot"><img src="images/covers/cogniva-robot.webp" alt="The Cogniva robot" width="600" height="693"><div class="cg-chest" aria-hidden="true"></div></div>
     <div class="cg-side">
       <div class="cg-tabs" role="tablist" aria-label="Cogniva's modes">${Object.entries(MODES).map(([k, m]) => `<button type="button" role="tab" data-m="${k}">${m.n}</button>`).join('')}</div>
       <p class="cg-what"></p>
