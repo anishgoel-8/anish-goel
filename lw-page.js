@@ -106,7 +106,7 @@ html.lw-page .cs-phones .lw-device::before { top: 18px; width: 10px; height: 10p
 html.lw-page .lw-device::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 24px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: #05050a; box-shadow: 0 0 0 2px #1e1b27, inset 0 0 0 3px #11101a; }
 html.lw-page .lw-device::after { content: ""; position: absolute; right: -4px; top: 22%; width: 4px; height: 12%; border-radius: 0 3px 3px 0; background: linear-gradient(#3b3647, #1a1822); box-shadow: 0 calc(12vh + 22px) 0 #2a2633; }
 html.lw-page .lw-device .lw-btnL { position: absolute; left: -4px; top: 30%; width: 4px; height: 7%; border-radius: 3px 0 0 3px; background: linear-gradient(#3b3647, #1a1822); }
-.lwd-sound { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; font: 700 14px/1 "Plus Jakarta Sans", sans-serif; color: #fff; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); cursor: pointer; transition: background .2s; }
+.lwd-sound { display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-top: 14px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; font: 700 14px/1 "Plus Jakarta Sans", sans-serif; color: #fff; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); cursor: pointer; transition: background .2s; }
 .lwd-sound:hover { background: rgba(255, 255, 255, .18); }
 .lwd-sound svg { width: 18px; height: 18px; fill: ${AMBER}; }
 .lwd-sound[hidden] { display: none; }

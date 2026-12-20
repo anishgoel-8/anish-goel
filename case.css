@@ -437,3 +437,5 @@ html[data-world=paper]{--ui:"Newsreader",Georgia,serif;--fig:"Newsreader",Georgi
 .ar-marq h1,.ar-top .credits,.ar-stat b,.ar-beat .lv b,.ar-out .over,.ar-next b{text-shadow:none!important}
 .ar-card li::before,.ar-beat .lv i::after{box-shadow:none}
 .ar-marq h1,.ar-marq h1.long{font-size:clamp(30px,4.4vw,60px);line-height:1.1}
+/* a video or game that replaces its poster keeps the frame's shape, so it never collapses to a sliver */
+[data-world=paper] .pp-photo .cs-reel:has(video,iframe),.cs-reel:has(video,iframe){aspect-ratio:16/9;background:#000}

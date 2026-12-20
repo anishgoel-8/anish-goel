@@ -601,6 +601,7 @@ html.gaming{overflow:hidden}
   .w3-action-row{gap:10px}
   .w3-spin-btn{width:52px;height:52px;padding:0;border-radius:50%;font-size:0;flex:none;display:grid;place-items:center}
   .w3-spin-btn::before{content:"\21BB";font-size:22px;line-height:1}
+  .w3-spin-l{display:none}
   .w3-cta{flex:1;justify-content:center;min-height:52px;font-size:15px}
   .w3-face-link{width:46px;height:46px}
   .w3-watermark{font-size:58vw;align-items:flex-start;padding-top:22svh}
@@ -700,7 +701,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
         </div>
         <div class="w3-right-ctrl">
           <div class="w3-action-row">
-            <button class="w3-spin-btn" id="w3SpinBtn" type="button">↻ Spin 180°</button>
+            <button class="w3-spin-btn" id="w3SpinBtn" type="button" aria-label="Spin 180°"><span class="w3-spin-l">↻ Spin 180°</span></button>
             <a class="w3-cta" id="gobtn" href="#ux" data-go="ux">Open the UX file</a>
           </div>
           <div class="w3-sun-wrap" hidden><span id="w3SunTime">5:00 PM</span><input id="w3Sun" type="range" min="0" max="100" value="65" aria-label="Savannah sunlight from 8 AM to 8 PM"><span>SUN</span></div>
@@ -1405,6 +1406,7 @@ body::after{content:"";position:fixed;inset:0;z-index:350;pointer-events:none;ba
   .w3-cta:active,.w3-spin-btn:active,.art:active .obj,.xgrid .x:active,.uxm-open:active,.contact .links a:active,.cside .cnote:active,nav.tabbar a:active{transform:scale(.97)}
   .art .obj,.xgrid .x{transition:transform .2s}
 }
+@media (max-width:768px){.xgrid{align-items:stretch}}
 </style>
 </body>
 </html>
