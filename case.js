@@ -29,8 +29,9 @@
   const cta = links.length ? `<div class="cta">${links.map(l => `<a class="btn" href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`).join('')}</div>` : '';
   const facts = c.part || [...(g.meta || []), ['Year', p.year]];
   const did = c.did || (p.did ? [p.did] : []);
-  const img = (x, alt = '') => `<img src="${src(x)}" alt="${esc(alt)}" loading="lazy" />`;
-  const zb = (x, alt = '') => `<button type="button" data-zoom="${src(x)}" aria-label="Open the picture larger">${img(x, alt)}</button>`;
+  const dim = x => { const d = (window.IMGDIM || {})[decodeURI(W(x))]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
+  const img = (x, alt = '') => `<img src="${src(x)}" alt="${esc(alt)}"${dim(x)} loading="lazy" decoding="async" />`;
+  const zb = (x, alt = '') => `<button type="button" data-zoom="${src(x)}" aria-label="${alt ? 'Open larger: ' + esc(alt) : 'Open the picture larger'}">${img(x, alt)}</button>`;
   const people = ps => `<ul class="people">${ps.map(([a, b, url]) => {
     const me = a === 'Anish Goel', ini = a.split(/\s+/).map(w => w[0]).slice(0, 2).join('');
     const inner = `<span class="av" aria-hidden="true">${esc(ini)}</span><b>${esc(a)}</b>${b ? `<span class="role">${esc(b)}</span>` : ''}${url ? '<span class="in"><i aria-hidden="true">in</i>LinkedIn</span>' : me ? '<span class="role">That\'s me</span>' : ''}`;
@@ -56,7 +57,7 @@
     if (b.list) extra += `<ul class="cs-list">${b.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
     if (b.nums) extra += `<div class="cs-nums">${b.nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
     if (b.cards) below += `<div class="cs-cards${b.tall ? ' tall' : ''}">${b.cards.map(([t, d, im]) => `<div><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}${im ? `<img src="${src(im)}" alt="${esc(t)}" data-zoom="${src(im)}" loading="lazy" />` : ''}</div>`).join('')}</div>`;
-    if (b.pairs) below += `<div class="cs-pairs" data-n="${b.pairs.length}">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l)}</figure>`).join('')}</div>`;
+    if (b.pairs) below += `<div class="cs-pairs" data-n="${b.pairs.length}">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l ? '' : '')}</figure>`).join('')}</div>`;
     if (b.phones) below += `<div class="cs-phones">${b.phones.map(x => zb(x)).join('')}</div>`;
     const wide = !fig;
     const t = `<div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}${extra}</div>`;
@@ -187,7 +188,7 @@
   const show = n => { z = (n + zooms.length) % zooms.length; lbImg.src = zooms[z].dataset.zoom; };
   zooms.forEach((b, n) => { b.addEventListener('click', () => { show(n); lb.showModal(); });
     // figures that zoom work from the keyboard too
-    if (b.tagName !== 'BUTTON' && b.tagName !== 'A') { b.tabIndex = 0; b.setAttribute('role', 'button'); if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'Open the picture larger'); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(n); lb.showModal(); } }); } });
+    if (b.tagName !== 'BUTTON' && b.tagName !== 'A') { const t = b.tagName === 'FIGURE' ? (b.querySelector('img') || b) : b; const cap = b.querySelector && b.querySelector('figcaption'); const nm = (cap && cap.textContent.trim()) || (t.getAttribute && t.getAttribute('alt')) || ''; t.tabIndex = 0; t.setAttribute('role', 'button'); if (!t.getAttribute('aria-label')) t.setAttribute('aria-label', nm ? 'Open larger: ' + nm : 'Open the picture larger'); t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(n); lb.showModal(); } }); } });
   $('#lbPrev').addEventListener('click', () => show(z - 1));
   $('#lbNext').addEventListener('click', () => show(z + 1));
   $('#lbClose').addEventListener('click', () => lb.close());
