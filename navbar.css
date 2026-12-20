@@ -99,3 +99,5 @@ nav.tabbar a.tres:hover,nav.tabbar a.tres:focus-visible{background:rgba(255,90,3
 /* every page: dropdowns open dark with light text, so a native list is never dark on dark */
 select{color-scheme:dark}
 select option,select optgroup{background-color:#211b16;color:#e4e1d6}
+@media (max-width:768px){nav.tabbar{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}html nav.tabbar.dock-away{transform:translateY(calc(100% + 24px))!important;opacity:0!important;pointer-events:none}}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){nav.tabbar{transition:opacity .2s}}
