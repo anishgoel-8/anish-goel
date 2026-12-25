@@ -89,7 +89,7 @@ const CASES = {
     "hook": "Sing along in the script you actually read.",
     "sub": "A lyrics player for Spotify, on Windows, Android and Meta glasses.",
     "reel": {
-      "img": "lyricwave/app-desk.jpg",
+      "img": "lyricwave/brand-lockup.jpg",
       "bg": "#1d0b05"
     },
     "part": [
@@ -157,7 +157,7 @@ const CASES = {
       {
         "tag": "Brand",
         "claim": "Old Hindi songs lived on tape.",
-        "desc": "So the app looks like one: bright inlay colours, fat letters, and its name in two scripts.",
+        "desc": "So the app looks like one: bright inlay colours and fat letters.",
         "widget": "lw-brand"
       },
       {

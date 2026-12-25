@@ -34,7 +34,7 @@ const WORK = [
     did:'Designed and built it alone: a desktop app in Electron and an Android app in Capacitor, a lyrics engine on LRCLIB, my own Devanagari to Hinglish converter, animated Scenes, two-screen mode, stats and Wrapped, ear comfort, sleep and wake-up, and a signed phone and PC link over home Wi-Fi.',
     result:'It runs on my laptop and my phone, and the same engine runs a live demo on this page.',
     href:'#try', hrefLabel:'Try it on this page',
-    shots:['lyricwave/app-desk.jpg','lyricwave/app-phone.jpg','lyricwave/scene-visual.jpg'] },
+    shots:['lyricwave/brand-lockup.jpg','lyricwave/app-phone.jpg','lyricwave/scene-visual.jpg'] },
   { id:'hooker', name:'Hooker', type:'games', label:'2D action platformer, Unity', year:'2026',
     cover:I+'hooker/itch-bg.png',
     line:'Four pirates. One of them is your father. Hook your way across the seven seas to find out which.',
