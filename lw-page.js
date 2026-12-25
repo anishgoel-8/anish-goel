@@ -9,7 +9,7 @@ const AMBER = '#f7ab0a', NIGHT = '#1d0b05', INDIGO = '#d9232f', PLUM = '#8a2a12'
 // sound button stays hidden and the demo runs silent on the song's own timing.
 const YT_VIDEO = 'TSVHoHyErBQ', YT_MAP = [];   // checked by ear: the video's clock already matches the lyrics, no correction needed
 const CAL = /[?&]calibrate=1/.test(location.search);
-const SONG = { id: 'lw-demo-ryb', name: 'Rock Your Body', artists: ['Justin Timberlake'], album: 'Justified', durationMs: 267267, cover: 'images/lyricwave/ryb.jpg' };
+const SONG = { id: 'lw-demo-ryb', name: 'Rock Your Body', artists: ['Justin Timberlake'], album: 'Justified', durationMs: 267267, cover: 'images/jcard/ryb.jpg' };
 // if LRCLIB can't be reached, the app's own invented demo lines stand in
 const FALLBACK = { name: 'Demo track', artist: 'J-Card', durationMs: 60000, lines: [
   { t: 0, interlude: true }, { t: 3000, orig: 'This is how a line looks while it is sung' }, { t: 8000, orig: 'Every word fills as the singer reaches it' },
@@ -350,7 +350,7 @@ if (isLW()) {
   const dress = () => {
     const h1 = document.querySelector('.cs-top h1'); if (!h1) return false;
     if (!h1.querySelector('.lw-wm')) {
-      h1.innerHTML = `<img class="lw-ic" src="images/lyricwave/icon.svg" alt="" /><span class="lw-wm">${h1.textContent.trim()}</span>`;
+      h1.innerHTML = `<img class="lw-ic" src="images/jcard/icon.svg" alt="" /><span class="lw-wm">${h1.textContent.trim()}</span>`;
       requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('lit')));
     }
     document.querySelectorAll('.cs-reel img, .cs-fig:not(.phone) img, .cs-pairs img').forEach(im => { if (im.closest('.lw-win') || im.closest('.lwd')) return; const w = document.createElement('span'); w.className = 'lw-win'; w.innerHTML = '<span class="lw-bar" aria-hidden="true"><i></i><i></i><i></i><span>J-Card</span></span>'; im.replaceWith(w); w.appendChild(im); });

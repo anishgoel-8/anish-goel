@@ -89,7 +89,7 @@ const CASES = {
     "hook": "Sing along in the script you actually read.",
     "sub": "A Spotify lyrics player for Windows, Android and Meta glasses, named after the paper card in a cassette case where the lyrics were printed.",
     "reel": {
-      "img": "lyricwave/brand-lockup.jpg",
+      "img": "jcard/brand-lockup.jpg",
       "bg": "#1d0b05"
     },
     "part": [
@@ -133,25 +133,25 @@ const CASES = {
         "tag": "Timing",
         "claim": "Each word lights up as it’s sung.",
         "desc": "Lyrics that don’t match the song’s length are rejected. Slowed versions get stretched timing.",
-        "img": "lyricwave/app-phone.jpg",
+        "img": "jcard/app-phone.jpg",
         "phone": true
       },
       {
         "tag": "Scenes",
         "claim": "Every song gets a stage.",
         "desc": "Colours come from the cover.",
-        "pairs": [["", "lyricwave/scene-desk.jpg"]]
+        "pairs": [["", "jcard/scene-desk.jpg"]]
       },
       {
         "tag": "More Scenes",
         "claim": "Six ways to see one line.",
         "phones": [
-          "lyricwave/scene-visual.jpg",
-          "lyricwave/scene-sleeve.jpg",
-          "lyricwave/scene-editorial.jpg",
-          "lyricwave/scene-poster.jpg",
-          "lyricwave/scene-marquee.jpg",
-          "lyricwave/scene-spotlight.jpg"
+          "jcard/scene-visual.jpg",
+          "jcard/scene-sleeve.jpg",
+          "jcard/scene-editorial.jpg",
+          "jcard/scene-poster.jpg",
+          "jcard/scene-marquee.jpg",
+          "jcard/scene-spotlight.jpg"
         ]
       },
       {
@@ -165,8 +165,8 @@ const CASES = {
         "claim": "It puts you to sleep, then wakes you up.",
         "desc": "The music fades out on a timer. In the morning, a mix starts quietly.",
         "phones": [
-          "lyricwave/app-sleep-ask.jpg",
-          "lyricwave/app-wake.jpg"
+          "jcard/app-sleep-ask.jpg",
+          "jcard/app-wake.jpg"
         ]
       },
       {
