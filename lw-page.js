@@ -170,6 +170,8 @@ html.lw-page .lw-device .lw-btnL { position: absolute; left: -4px; top: 30%; wid
 @media (min-width: 761px) { html.lw-page .cs-phones:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; overflow: visible; } html.lw-page .cs-phones:has(> :nth-child(4)) img { width: 100%; height: auto !important; max-height: none; } }
 /* the brand profile */
 .lwk, .lws { container-type: inline-size; margin-top: 28px; border-radius: 14px; overflow: hidden; background: #1d0b05; color: #fff0cc; font-family: "Mukta", sans-serif; }
+html.lw-page .cs-pairs[data-n="1"] { display: block; } html.lw-page .cs-pairs[data-n="1"] figure, html.lw-page .cs-pairs[data-n="1"] img { width: 100%; max-width: none; height: auto; }
+@media (min-width: 761px) { html.lw-page .cs-cards:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } }
 .lwk-tape { display: block; width: 100%; height: auto; background: #34140a; } .lwk-cols { display: grid; grid-template-columns: repeat(4, 1fr); }
 .lwk-cols div { height: 132px; padding: 0 20px 16px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 15px; line-height: 1.35; } .lwk-cols b { font-size: 18px; }
 .lwk-row { display: grid; grid-template-columns: 1.2fr 1.2fr .8fr; } .lwk-row > div { padding: 30px 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-height: 210px; } .lwk-row p { margin: 0; font-size: 15px; line-height: 1.4; color: #d9b995; }
@@ -301,6 +303,7 @@ function player(host) {
     const make = () => {
       yt = new YT.Player($('.lwd-spot-in'), { videoId: YT_VIDEO, width: '100%', height: 200, playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
         events: {
+          onError: () => { synced = false; snote.textContent = 'YouTube blocked the video here, so the words keep their own time.'; if (!playing) play(); },
           onReady: e => { snote.textContent = ''; synced = true; e.target.seekTo(CAL ? 0 : Math.max(0, a2v(t)) / 1000, true); e.target.playVideo(); },
           onStateChange: e => { if (e.data === 1) { if (!playing) play(); } else if (e.data === 2 || e.data === 0) { if (playing) pause(); } }
         } });

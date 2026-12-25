@@ -140,7 +140,7 @@ const CASES = {
         "tag": "Scenes",
         "claim": "Every song gets a stage.",
         "desc": "Colours come from the cover.",
-        "img": "lyricwave/scene-desk.jpg"
+        "pairs": [["", "lyricwave/scene-desk.jpg"]]
       },
       {
         "tag": "More Scenes",
