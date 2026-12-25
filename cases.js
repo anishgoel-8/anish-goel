@@ -87,7 +87,7 @@ const CASES = {
   lyricwave: {
     "kind": "ux",
     "hook": "Sing along in the script you actually read.",
-    "sub": "A lyrics player for Spotify, on Windows, Android and Meta glasses.",
+    "sub": "A Spotify lyrics player for Windows, Android and Meta glasses, named after the paper card in a cassette case where the lyrics were printed.",
     "reel": {
       "img": "lyricwave/brand-lockup.jpg",
       "bg": "#1d0b05"
@@ -157,7 +157,7 @@ const CASES = {
       {
         "tag": "Brand",
         "claim": "Old Hindi songs lived on tape.",
-        "desc": "A J-card is the paper in a cassette case, where the lyrics were printed. The app borrows its bright colours and fat letters.",
+        "desc": "So the app borrows the bright colours and fat letters of their J-cards.",
         "widget": "lw-brand"
       },
       {
