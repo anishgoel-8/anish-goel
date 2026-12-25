@@ -1,6 +1,6 @@
-/* Lyric Wave's page, in Lyric Wave's own brand, Cassette: dark brown shell, mango for the word being sung, tape red, cream; Rozha One and Mukta.
+/* J-Card's page, in J-Card's own brand, Cassette: dark brown shell, mango for the word being sung, tape red, cream; Rozha One and Mukta.
    And the app itself, working on the page: a beat with widget: 'lyric-wave' gets a live player that runs a real
-   song's synced lyrics (pulled by the Lyric Wave engine from LRCLIB) on the song's own timing. No audio here. */
+   song's synced lyrics (pulled by the J-Card engine from LRCLIB) on the song's own timing. No audio here. */
 (() => {
 const isLW = () => window.PROJECT_ID === 'lyricwave' || new URLSearchParams(location.search).get('p') === 'lyricwave';
 const AMBER = '#f7ab0a', NIGHT = '#1d0b05', INDIGO = '#d9232f', PLUM = '#8a2a12';
@@ -11,7 +11,7 @@ const YT_VIDEO = 'TSVHoHyErBQ', YT_MAP = [];   // checked by ear: the video's cl
 const CAL = /[?&]calibrate=1/.test(location.search);
 const SONG = { id: 'lw-demo-ryb', name: 'Rock Your Body', artists: ['Justin Timberlake'], album: 'Justified', durationMs: 267267, cover: 'images/lyricwave/ryb.jpg' };
 // if LRCLIB can't be reached, the app's own invented demo lines stand in
-const FALLBACK = { name: 'Demo track', artist: 'Lyric Wave', durationMs: 60000, lines: [
+const FALLBACK = { name: 'Demo track', artist: 'J-Card', durationMs: 60000, lines: [
   { t: 0, interlude: true }, { t: 3000, orig: 'This is how a line looks while it is sung' }, { t: 8000, orig: 'Every word fills as the singer reaches it' },
   { t: 13000, orig: 'Lines that are coming stay soft and blurred' }, { t: 18000, orig: 'So your eye stays on the one in front of you' },
   { t: 23000, orig: 'Click any line and the song jumps there' }, { t: 28000, interlude: true }, { t: 32000, orig: 'On a real song the timing comes from LRCLIB' },
@@ -186,7 +186,7 @@ const engine = () => window.LyricWave ? Promise.resolve() : new Promise((res, re
 
 function player(host) {
   host.innerHTML = `<div class="lwd-mode" role="group" aria-label="Which app"><button type="button" data-m="desk" aria-pressed="true">Desktop app</button><button type="button" data-m="phone" aria-pressed="false">Android app</button></div>
-  <div class="lwd" tabindex="0" role="region" aria-label="Lyric Wave, running on this page">
+  <div class="lwd" tabindex="0" role="region" aria-label="J-Card, running on this page">
     <div class="lwd-bg" aria-hidden="true"></div>
     <div class="lwd-meta">
       <img class="lwd-cover" alt="" />
@@ -328,7 +328,7 @@ function player(host) {
   setSong(SONG.name, SONG.artists.join(', '), SONG.cover, '');
   engine().then(() => window.LyricWave.getLyrics(SONG)).then(r => {
     if (!r || r.kind !== 'synced' || !r.lines.length) throw new Error('none');
-    lines = r.lines; dur = SONG.durationMs; $('.lwd-src').textContent = 'Synced lyrics from LRCLIB, matched by the Lyric Wave engine';
+    lines = r.lines; dur = SONG.durationMs; $('.lwd-src').textContent = 'Synced lyrics from LRCLIB, matched by the J-Card engine';
     const first = lines.find(l => !l.interlude); t = first ? Math.max(0, first.t - 1500) : 0;
     build(); if (inView && auto) play();
   }).catch(() => {
@@ -338,9 +338,9 @@ function player(host) {
   });
 }
 (window.WIDGETS = window.WIDGETS || {})['lyric-wave'] = player;
-WIDGETS['lw-scripts'] = host => { host.innerHTML = `<div class="lws"><div><span>Original</span><b lang="hi">रात भर जागे हम</b></div><div class="on"><span>Lyric Wave</span><b>Raat bhar jaage hum</b></div><div><span>Meaning</span><b>We stayed up all night</b></div></div>`; };
+WIDGETS['lw-scripts'] = host => { host.innerHTML = `<div class="lws"><div><span>Original</span><b lang="hi">रात भर जागे हम</b></div><div class="on"><span>J-Card</span><b>Raat bhar jaage hum</b></div><div><span>Meaning</span><b>We stayed up all night</b></div></div>`; };
 WIDGETS['lw-brand'] = host => { host.innerHTML = `<div class="lwk">
-  <svg class="lwk-tape" viewBox="0 0 900 440" role="img" aria-label="The Lyric Wave logo drawn as a red cassette"><rect x="160" y="40" width="580" height="360" rx="26" fill="#d9232f"/><rect x="200" y="76" width="500" height="222" rx="12" fill="#fff0cc"/><text x="226" y="142" font-family="Rozha One" font-size="54" fill="#1d0b05">Lyric Wave</text><path d="M200 172h500v14H200z" fill="#f7ab0a"/><rect x="290" y="190" width="320" height="92" rx="46" fill="#34140a"/><circle cx="340" cy="236" r="40" fill="#fff0cc"/><circle cx="340" cy="236" r="15" fill="#34140a"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(0 340 236)"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(60 340 236)"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(120 340 236)"/><circle cx="560" cy="236" r="40" fill="#fff0cc"/><circle cx="560" cy="236" r="15" fill="#34140a"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(0 560 236)"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(60 560 236)"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(120 560 236)"/><path d="M396 236q13-22 27 0t27 0 27 0 27 0" fill="none" stroke="#d9232f" stroke-width="7" stroke-linecap="round"/><path d="M290 400l22-62h276l22 62z" fill="#a81722"/><circle cx="372" cy="372" r="10" fill="#34140a"/><circle cx="528" cy="372" r="10" fill="#34140a"/></svg>
+  <svg class="lwk-tape" viewBox="0 0 900 440" role="img" aria-label="The J-Card logo drawn as a red cassette"><rect x="160" y="40" width="580" height="360" rx="26" fill="#d9232f"/><rect x="200" y="76" width="500" height="222" rx="12" fill="#fff0cc"/><text x="226" y="142" font-family="Rozha One" font-size="54" fill="#1d0b05">J-Card</text><path d="M200 172h500v14H200z" fill="#f7ab0a"/><rect x="290" y="190" width="320" height="92" rx="46" fill="#34140a"/><circle cx="340" cy="236" r="40" fill="#fff0cc"/><circle cx="340" cy="236" r="15" fill="#34140a"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(0 340 236)"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(60 340 236)"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(120 340 236)"/><circle cx="560" cy="236" r="40" fill="#fff0cc"/><circle cx="560" cy="236" r="15" fill="#34140a"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(0 560 236)"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(60 560 236)"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(120 560 236)"/><path d="M396 236q13-22 27 0t27 0 27 0 27 0" fill="none" stroke="#d9232f" stroke-width="7" stroke-linecap="round"/><path d="M290 400l22-62h276l22 62z" fill="#a81722"/><circle cx="372" cy="372" r="10" fill="#34140a"/><circle cx="528" cy="372" r="10" fill="#34140a"/></svg>
   <div class="lwk-cols"><div style="background:#f7ab0a;color:#1d0b05"><b>Mango</b>The word being sung</div><div style="background:#c91d29;color:#fff"><b>Tape red</b>Where you are</div><div style="background:#fff0cc;color:#1d0b05"><b>Label cream</b>Text</div><div style="background:#34140a"><b>Shell brown</b>Background</div></div>
   <div class="lwk-row"><div><span class="lwk-a">Raat bhar<br>रात भर</span><p>Rozha One for lyrics. Drawn for both scripts.</p></div><div><span class="lwk-b">Play, search, sleep</span><p>Mukta for buttons. Plain, and easy to read small.</p></div><div><img src="${SONG.cover}" alt="" width="104" height="104" /><p>Cover art stays square, the way it was printed.</p></div></div></div>`; };
 
@@ -353,7 +353,7 @@ if (isLW()) {
       h1.innerHTML = `<img class="lw-ic" src="images/lyricwave/icon.svg" alt="" /><span class="lw-wm">${h1.textContent.trim()}</span>`;
       requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('lit')));
     }
-    document.querySelectorAll('.cs-reel img, .cs-fig:not(.phone) img, .cs-pairs img').forEach(im => { if (im.closest('.lw-win') || im.closest('.lwd')) return; const w = document.createElement('span'); w.className = 'lw-win'; w.innerHTML = '<span class="lw-bar" aria-hidden="true"><i></i><i></i><i></i><span>Lyric Wave</span></span>'; im.replaceWith(w); w.appendChild(im); });
+    document.querySelectorAll('.cs-reel img, .cs-fig:not(.phone) img, .cs-pairs img').forEach(im => { if (im.closest('.lw-win') || im.closest('.lwd')) return; const w = document.createElement('span'); w.className = 'lw-win'; w.innerHTML = '<span class="lw-bar" aria-hidden="true"><i></i><i></i><i></i><span>J-Card</span></span>'; im.replaceWith(w); w.appendChild(im); });
     document.querySelectorAll('.cs-fig.phone img, .cs-phones img').forEach(im => { if (im.parentElement.classList.contains('lw-device')) return; const d = document.createElement('span'); d.className = 'lw-device'; d.innerHTML = '<i class="lw-btnL" aria-hidden="true"></i>'; im.replaceWith(d); d.appendChild(im); });
     const w = document.querySelector('[data-widget="lyric-wave"]'); if (w) { const sec = w.closest('section'); if (sec) sec.id = 'try'; }
     // claims are sung into view

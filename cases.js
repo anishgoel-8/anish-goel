@@ -126,7 +126,7 @@ const CASES = {
       {
         "tag": "The idea",
         "claim": "I sing in Hindi. I read in English letters.",
-        "desc": "Spotify shows many Hindi songs in Devanagari. Lyric Wave shows the same line the way people type it, with the meaning one tap away.",
+        "desc": "Spotify shows many Hindi songs in Devanagari. J-Card shows the same line the way people type it, with the meaning one tap away.",
         "widget": "lw-scripts"
       },
       {
@@ -157,7 +157,7 @@ const CASES = {
       {
         "tag": "Brand",
         "claim": "Old Hindi songs lived on tape.",
-        "desc": "So the app looks like one: bright inlay colours and fat letters.",
+        "desc": "A J-card is the paper in a cassette case, where the lyrics were printed. The app borrows its bright colours and fat letters.",
         "widget": "lw-brand"
       },
       {

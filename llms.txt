@@ -14,7 +14,7 @@
 - [Cogniva](https://anish-goel.vercel.app/work-cogniva.html): UI, identity and prototype for an AI companion robot for nursing homes. Won a $2,000 SCAD StartUp award.
 - [DishCover](https://anish-goel.vercel.app/work-dishcover.html): a recipe and community app for students. Testing raised SUS from 77.5 to 90. European Product Design Award 2026 winner.
 - [Heard](https://anish-goel.vercel.app/work-heard.html): a civic noise-complaint tracker, Civic by Design 2026.
-- [Lyric Wave](https://anish-goel.vercel.app/work-lyricwave.html): a desktop and Android app with word-by-word synced lyrics.
+- [J-Card](https://anish-goel.vercel.app/work-lyricwave.html): a desktop and Android app with word-by-word synced lyrics.
 
 ## Games
 

@@ -1,4 +1,4 @@
-/* Lyric Wave's lyrics engine, from the Lyric Wave app (src/translit.js and src/lyrics.js), bundled for the browser.
+/* J-Card's lyrics engine, from the J-Card app (src/translit.js and src/lyrics.js), bundled for the browser.
    Same LRCLIB lookup, same-song checks and Hinglish romanisation as the app. Genius is left out: browsers can't read it. */
 (() => {
 const M = {};
