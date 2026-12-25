@@ -1,5 +1,6 @@
 /* descriptions for project pictures that have no caption of their own (read by screen readers and search engines) */
 window.IMGALT={
+"lyricwave/scene-desk.webp":"Lyric Wave on Windows in the Editorial scene, playing Rock Your Body",
 "lyricwave/scene-visual.webp":"Lyric Wave on a phone in the Visual scene, playing Rock Your Body",
 "lyricwave/scene-sleeve.webp":"Lyric Wave on a phone in the Vinyl Sleeve scene, playing Rock Your Body",
 "lyricwave/scene-editorial.webp":"Lyric Wave on a phone in the Editorial scene, playing Rock Your Body",

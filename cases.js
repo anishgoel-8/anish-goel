@@ -87,7 +87,7 @@ const CASES = {
   lyricwave: {
     "kind": "ux",
     "hook": "Sing along in the script you actually read.",
-    "sub": "An app for Windows and Android that follows your Spotify. It shows the lyrics in time, fills them word by word, and writes Hindi and other scripts in Roman letters.",
+    "sub": "A lyrics player for Spotify, on Windows, Android and Meta glasses.",
     "reel": {
       "img": "lyricwave/app-desk.jpg",
       "bg": "#1d0b05"
@@ -99,143 +99,102 @@ const CASES = {
       ],
       [
         "Platforms",
-        "Windows and Android, with a web version for Meta glasses"
+        "Windows, Android, Meta glasses"
       ],
       [
         "Built with",
-        "Electron, Capacitor, JavaScript, Web Audio"
+        "Electron, Capacitor, JavaScript"
       ],
       [
         "Data",
-        "Spotify Web API, LRCLIB, Genius"
+        "Spotify, LRCLIB, Genius"
       ]
     ],
     "did": [
-      "Designed every screen, the word fill and the Scenes themes.",
-      "Built the lyrics engine on LRCLIB and Genius.",
-      "Wrote a converter from Devanagari and Gurmukhi to Hinglish.",
-      "Built two-screen mode, for a second monitor or a phone.",
-      "Linked phone and PC over home Wi-Fi, with no cloud.",
-      "Added sleep and wake-up, stats and Wrapped, and ear comfort."
+      "Designed every screen and Scene.",
+      "Built the lyrics engine.",
+      "Wrote the Hindi and Punjabi to Hinglish converter.",
+      "Designed the cassette brand."
     ],
     "beats": [
       {
         "tag": "Try it",
-        "claim": "It’s running right here.",
-        "desc": "This is the app’s screen with Rock Your Body loaded. The engine finds the synced lyrics on LRCLIB and checks they really belong to this song. Press play, scrub, or click a line to jump.",
+        "claim": "Press play.",
+        "desc": "Click any line to jump to it.",
         "widget": "lyric-wave"
       },
       {
-        "tag": "Problem",
-        "claim": "The words were in a script I sing in, not one I read.",
-        "desc": "Most people who sing Hindi songs read them in Roman letters, the way lyrics are typed online. Spotify shows them in Devanagari, or not at all, and sometimes shows another song’s words."
+        "tag": "The idea",
+        "claim": "I sing in Hindi. I read in English letters.",
+        "desc": "Spotify shows many Hindi songs in Devanagari. Lyric Wave shows the same line the way people type it, with the meaning one tap away.",
+        "widget": "lw-scripts"
       },
       {
-        "tag": "Solution",
-        "claim": "Hinglish, three ways.",
-        "desc": "First a human romanisation, lined up to the synced timing when the line counts match. Then another romanised version online. Then my own converter, with the silent vowels dropped the way people actually type. Here it is on Pankh, by Seedhe Maut, in an earlier version of the app.",
-        "pairs": [
-          [
-            "The original script",
-            "lyricwave/pankh-original.jpg"
-          ],
-          [
-            "The same moment, in Hinglish",
-            "lyricwave/pankh-hinglish.jpg"
-          ]
-        ]
-      },
-      {
-        "tag": "Languages",
-        "claim": "Any script, and what it means.",
-        "desc": "Urdu, Bengali, Tamil, Korean, Japanese and Russian lyrics can be shown in Roman letters too. A translation mode puts the English under each line, and one tap brings the original script back."
-      },
-      {
-        "tag": "Feel",
-        "claim": "Filled at the singer’s speed.",
-        "desc": "Each word turns mango as it is sung. The pace comes from the song’s own timing, so a fast verse moves quickly and a held note waits. Lines further away blur, so your eye stays on the one being sung.",
+        "tag": "Timing",
+        "claim": "Each word lights up as it’s sung.",
+        "desc": "Lyrics that don’t match the song’s length are rejected. Slowed versions get stretched timing.",
         "img": "lyricwave/app-phone.jpg",
         "phone": true
       },
       {
-        "tag": "Trust",
-        "claim": "Never another song’s words.",
-        "desc": "Slowed and sped-up versions are the exception to the length check: the original’s timing is stretched to fit them.",
-        "nums": [
-          [
-            "4 s",
-            "how far the lyrics’ length can be from the song’s before they are rejected"
-          ],
-          [
-            "14 days",
-            "how long brand-new songs wait, since guessed lyrics cluster on new releases"
-          ]
+        "tag": "Scenes",
+        "claim": "Every song gets a stage.",
+        "desc": "Colours come from the cover.",
+        "img": "lyricwave/scene-desk.jpg"
+      },
+      {
+        "tag": "More Scenes",
+        "claim": "Six ways to see one line.",
+        "phones": [
+          "lyricwave/scene-visual.jpg",
+          "lyricwave/scene-sleeve.jpg",
+          "lyricwave/scene-editorial.jpg",
+          "lyricwave/scene-poster.jpg",
+          "lyricwave/scene-marquee.jpg",
+          "lyricwave/scene-spotlight.jpg"
         ]
       },
       {
         "tag": "Brand",
-        "claim": "A cassette for songs you grew up with.",
-        "desc": "Lyric Wave began with Hindi songs, and for years those songs lived on tape: bright inlay cards, fat letters, a name printed in two scripts. Six directions were tried on the app’s real screens, and this was the one that could belong to no other music app.",
+        "claim": "Old Hindi songs lived on tape.",
+        "desc": "So the app looks like one: bright inlay colours, fat letters, and its name in two scripts.",
         "widget": "lw-brand"
       },
       {
-        "tag": "Scenes",
-        "claim": "Every song gets its own stage.",
-        "desc": "Scenes turns the lyrics into a full-screen show, word by word, in colours taken from the song’s cover and its mood. You can pick a style for one artist, for every song, or let the app choose.",
+        "tag": "Night",
+        "claim": "It puts you to sleep, then wakes you up.",
+        "desc": "The music fades out on a timer. In the morning, a mix starts quietly.",
         "phones": [
-          "lyricwave/scene-visual.jpg", "lyricwave/scene-sleeve.jpg", "lyricwave/scene-editorial.jpg", "lyricwave/scene-poster.jpg", "lyricwave/scene-marquee.jpg", "lyricwave/scene-spotlight.jpg"
+          "lyricwave/app-sleep-ask.jpg",
+          "lyricwave/app-wake.jpg"
         ]
       },
       {
-        "tag": "Around the music",
-        "claim": "A whole player around the lyrics.",
+        "tag": "Also inside",
+        "claim": "The rest of the player.",
         "cards": [
           [
-            "Home",
-            "Songs picked from what you play, search that leans toward artists you love, and a like or not-for-me on every song."
-          ],
-          [
             "Stats and Wrapped",
-            "Load your Spotify history once and see your top songs, artists and every year you have data for."
+            "Any year, any time."
           ],
           [
             "Two screens",
-            "A second monitor or your phone can share the lyrics, or show the record, a visualiser or the next line."
+            "Lyrics on one, cover on the other."
           ],
           [
-            "Edge light",
-            "A glow around the screen that follows the music as it plays."
+            "Phone and PC",
+            "Paired over Wi-Fi, no cloud."
           ],
           [
             "Ear comfort",
-            "Each output keeps its own softness and bass, so sharp earphones stay easy to listen to."
-          ],
-          [
-            "Glasses",
-            "A version for Meta glasses shows the line being sung and the next one, on black so it stays see-through."
+            "Softer sound for sharp earphones."
           ]
-        ]
-      },
-      {
-        "tag": "Phone and PC",
-        "claim": "One app on two devices, with no cloud.",
-        "desc": "Pair the phone with the PC once, with a four-digit code over home Wi-Fi. After that your lyrics, likes, skips, settings and play history stay the same on both."
-      },
-      {
-        "tag": "Sleep and morning",
-        "claim": "It knows when you’re going to sleep.",
-        "desc": "Play your sleep playlist and the screen turns true black: a clock, the lyric barely there. A timer slowly lowers the volume, pauses, and puts the volume back for the morning. Then it says good morning, tells you how long you slept, and offers a wake-up mix that starts quiet.",
-        "phones": [
-          "lyricwave/app-sleep-ask.jpg",
-          "lyricwave/app-sleep.jpg",
-          "lyricwave/app-wake.jpg"
         ]
       }
     ],
-    "outcome": "Hindi lyrics I can sing along to, and a whole listening app around them, on my laptop and my phone.",
+    "outcome": "Hindi lyrics I can sing along to, on my laptop and my phone.",
     "more": []
   },
-
   myon: {
     kind: 'ux',
     hook: 'See which muscle is really doing the work.',
