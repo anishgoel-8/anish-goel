@@ -29,7 +29,7 @@ const WORK = [
     href:'https://www.figma.com/design/CivQ0Ki2HXefZHHxC2F0Q6/Heard-%E2%80%93-Civic-by-Design--Noise-Complaints-?node-id=2008-110', hrefLabel:'Open the design file' },
   { id:'lyricwave', name:'J-Card', type:'ux', label:'Desktop and Android app', year:'2026',
     cover:I+'covers/jcard-wide.jpg', cover45:I+'covers/jcard-tall.jpg',
-    line:'Follows your Spotify and lights up each word of the lyrics as it’s sung.',
+    line:'Started as lyrics, grew into a full music player with Scenes, stats and sleep mode.',
     problem:'Spotify shows Hindi lyrics in Devanagari, which most people who sing along can’t read, and sometimes shows the wrong song’s words.',
     did:'Designed and built it alone: a desktop app in Electron and an Android app in Capacitor, a lyrics engine on LRCLIB, my own Devanagari to Hinglish converter, animated Scenes, two-screen mode, stats and Wrapped, ear comfort, sleep and wake-up, and a signed phone and PC link over home Wi-Fi.',
     result:'It runs on my laptop and my phone, and the same engine runs a live demo on this page.',
