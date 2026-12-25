@@ -100,7 +100,7 @@
         <aside class="fg-panel right" aria-label="Properties"><div class="fg-tabs" aria-hidden="true"><span class="on">Design</span><span>Prototype</span></div>
           <div class="fg-prop"><p class="fg-h" style="padding-left:0">Frame</p><dl>${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}${p.award ? `<div><dt>Award</dt><dd><span class="fg-chip">${esc(p.award)}</span></dd></div>` : ''}</dl></div>
           ${did.length ? `<div class="fg-prop"><p class="fg-h" style="padding-left:0">My part</p><ul class="fg-did">${did.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
-          <div class="fg-prop"><p class="fg-h" style="padding-left:0">Fill</p><div class="fg-swatch"><i style="background:${esc(p.bg || '#141414')}"></i><i style="background:#f3a83b"></i><i style="background:#2c2c2c"></i></div></div>
+          <div class="fg-prop"><p class="fg-h" style="padding-left:0">Fill</p><div class="fg-swatch"><i style="background:${esc(p.bg || '#141414')}"></i>${p.id === 'lyricwave' ? '<i style="background:#1d0b05"></i><i style="background:#f7ab0a"></i><i style="background:#d9232f"></i><i style="background:#fff0cc"></i>' : '<i style="background:#f3a83b"></i><i style="background:#2c2c2c"></i>'}</div></div>
         </aside>
       </div>`;
     // which frame you're on lights its layer and chip

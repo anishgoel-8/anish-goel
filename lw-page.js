@@ -1,9 +1,9 @@
-/* Lyric Wave's page, in Lyric Wave's own brand: night, indigo and plum light, amber fill, Plus Jakarta Sans.
+/* Lyric Wave's page, in Lyric Wave's own brand, Cassette: dark brown shell, mango for the word being sung, tape red, cream; Rozha One and Mukta.
    And the app itself, working on the page: a beat with widget: 'lyric-wave' gets a live player that runs a real
    song's synced lyrics (pulled by the Lyric Wave engine from LRCLIB) on the song's own timing. No audio here. */
 (() => {
 const isLW = () => window.PROJECT_ID === 'lyricwave' || new URLSearchParams(location.search).get('p') === 'lyricwave';
-const AMBER = '#ffcf6b', NIGHT = '#0d0b14', INDIGO = '#4a2bd6', PLUM = '#c2397a';
+const AMBER = '#f7ab0a', NIGHT = '#1d0b05', INDIGO = '#d9232f', PLUM = '#8a2a12';
 // sound: the official video on YouTube plays the full song for everyone. Its intro shifts the song, so the lyrics need
 // YT_MAP: [video ms, album ms] pairs, tapped by ear through the song, since the video's cut runs at its own pace. Until it's set (open the page with ?calibrate=1), the
 // sound button stays hidden and the demo runs silent on the song's own timing.
@@ -18,14 +18,17 @@ const FALLBACK = { name: 'Demo track', artist: 'Lyric Wave', durationMs: 60000, 
   { t: 37000, orig: 'Matched by title, artist and length' }, { t: 42000, orig: 'So it never shows another song’s words' } ] };
 
 const css = `
-@font-face { font-family: "Plus Jakarta Sans"; src: url(fonts/jakarta-latin.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Mukta"; src: url(fonts/mukta-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Mukta"; src: url(fonts/mukta-800.woff2) format("woff2"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: "Rozha One"; src: url(fonts/rozha-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Rozha One"; src: url(fonts/rozha-400-hindi.woff2) format("woff2"); unicode-range: U+0900-097F, U+200C-200D; font-display: swap; }
 @property --f { syntax: "<number>"; inherits: false; initial-value: 0; }
-html.lw-page { --bg: ${NIGHT}; --lamp: ${AMBER}; --raise: #16122a; --line: rgba(255, 255, 255, .12); }
+html.lw-page { --bg: ${NIGHT}; --lamp: ${AMBER}; --raise: #34140a; --line: rgba(255, 255, 255, .12); }
 html.lw-page body { background: ${NIGHT}; }
-html.lw-page #abyss { background: radial-gradient(60vmax 60vmax at -10% -10%, rgba(74, 43, 214, .55), transparent 60%), radial-gradient(55vmax 55vmax at 110% 30%, rgba(194, 57, 122, .32), transparent 60%), radial-gradient(50vmax 50vmax at 20% 110%, rgba(74, 43, 214, .28), transparent 60%), ${NIGHT}; }
-html.lw-page .cs-top h1, html.lw-page .cs-hook, html.lw-page .cs-beat h2, html.lw-page .cs-out, html.lw-page .cs-out *, html.lw-page .lwd { font-family: "Plus Jakarta Sans", "Archivo", sans-serif; font-stretch: 100%; }
+html.lw-page #abyss { background: radial-gradient(60vmax 60vmax at -10% -10%, rgba(217, 35, 47, .55), transparent 60%), radial-gradient(55vmax 55vmax at 110% 30%, rgba(247, 171, 10, .32), transparent 60%), radial-gradient(50vmax 50vmax at 20% 110%, rgba(217, 35, 47, .28), transparent 60%), ${NIGHT}; }
+html.lw-page .cs-top h1, html.lw-page .cs-hook, html.lw-page .cs-beat h2, html.lw-page .cs-out, html.lw-page .cs-out *, html.lw-page .lwd { font-family: "Mukta", "Archivo", sans-serif; font-stretch: 100%; }
 html.lw-page .cs-top h1 { display: flex; align-items: center; gap: .22em; font-size: clamp(46px, 5.4vw, 92px); font-weight: 800; letter-spacing: -.045em; text-transform: lowercase; white-space: nowrap; }
-html.lw-page .cs-top h1 .lw-ic { width: .9em; height: .9em; flex: none; border-radius: 22%; box-shadow: 0 18px 50px -14px rgba(74, 43, 214, .9); }
+html.lw-page .cs-top h1 .lw-ic { width: .9em; height: .9em; flex: none; border-radius: 22%; box-shadow: 0 18px 50px -14px rgba(217, 35, 47, .9); }
 html.lw-page .cs-top h1 .lw-wm { --f: 0; padding-bottom: .12em; margin-bottom: -.12em; background: linear-gradient(90deg, ${AMBER} calc(var(--f) * 64%), #fff calc(var(--f) * 64%)); -webkit-background-clip: text; background-clip: text; color: transparent; transition: --f 1.6s cubic-bezier(.3, .7, .2, 1) .3s; }
 html.lw-page .cs-top h1.lit .lw-wm { --f: 1; }
 html.lw-page .cs-hook { font-weight: 800; letter-spacing: -.03em; }
@@ -35,22 +38,22 @@ html.lw-page .cs-reel, html.lw-page .cs-beat img { border-radius: 20px; }
 /* the lyrics fade out at the top and bottom edges, as in the app, so no line is ever sliced */
 .lwd-lyrics { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 78%, transparent 100%); }
 /* every desktop screenshot sits in an app window, lit from behind in the brand colours */
-html.lw-page .lw-win { position: relative; display: block; border-radius: 16px; overflow: hidden; background: #15121f;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 30px 80px -34px rgba(74, 43, 214, .75), 0 50px 110px -50px rgba(194, 57, 122, .55); }
-html.lw-page .lw-win .lw-bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; background: #1c1828; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .06); }
+html.lw-page .lw-win { position: relative; display: block; border-radius: 16px; overflow: hidden; background: #26100a;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 30px 80px -34px rgba(217, 35, 47, .75), 0 50px 110px -50px rgba(247, 171, 10, .55); }
+html.lw-page .lw-win .lw-bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; background: #34140a; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .06); }
 html.lw-page .lw-win .lw-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } html.lw-page .lw-win .lw-bar i:nth-child(2) { background: #febc2e; } html.lw-page .lw-win .lw-bar i:nth-child(3) { background: #28c840; }
-html.lw-page .lw-win .lw-bar span { margin-left: 10px; font: 700 11px/1 "Plus Jakarta Sans", sans-serif; color: rgba(255, 255, 255, .45); }
+html.lw-page .lw-win .lw-bar span { margin-left: 10px; font: 700 11px/1 "Mukta", sans-serif; color: rgba(255, 255, 255, .45); }
 html.lw-page .lw-win img { display: block; width: 100%; height: auto; border-radius: 0 !important; max-height: none !important; }
 html.lw-page .cs-reel { background: transparent !important; overflow: visible; max-height: none; border-radius: 16px; }
 html.lw-page .cs-fig:not(.phone) { background: transparent; overflow: visible; border-radius: 16px; }
 /* the same rhythm all the way down */
 html.lw-page .cs-beat { margin-top: 150px; }
-html.lw-page .cs-tag { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 207, 107, .1); box-shadow: inset 0 0 0 1px rgba(255, 207, 107, .32); }
-html.lw-page .cs-cards > div, html.lw-page .cs-nums > div { background: linear-gradient(160deg, rgba(74, 43, 214, .2), rgba(194, 57, 122, .07)) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09) !important; }
+html.lw-page .cs-tag { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: rgba(247, 171, 10, .1); box-shadow: inset 0 0 0 1px rgba(247, 171, 10, .32); }
+html.lw-page .cs-cards > div, html.lw-page .cs-nums > div { background: linear-gradient(160deg, rgba(217, 35, 47, .2), rgba(247, 171, 10, .07)) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09) !important; }
 /* the Hinglish comparison: two big shots, side by side */
 html.lw-page .cs-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
 html.lw-page .cs-pairs figure { padding: 0; background: none; box-shadow: none; }
-html.lw-page .cs-pairs figcaption { padding: 0 2px 14px; font: 700 12px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: ${AMBER}; }
+html.lw-page .cs-pairs figcaption { padding: 0 2px 14px; font: 700 12px/1 "Mukta", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: ${AMBER}; }
 /* the sleep phones: spread across, centred */
 html.lw-page .cs-phones { justify-content: center; gap: clamp(18px, 3vw, 40px); margin-top: 44px; overflow: visible; }
 @media (max-width: 760px) { html.lw-page .cs-pairs { grid-template-columns: 1fr; } html.lw-page .cs-phones { justify-content: flex-start; overflow-x: auto; } }
@@ -63,8 +66,8 @@ html.lw-page .cs-beat h2.sung.done .fw { -webkit-text-fill-color: currentColor; 
 .lwd { position: relative; display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: clamp(24px, 4vw, 64px); align-items: stretch; margin-top: 34px; padding: clamp(22px, 3.4vw, 48px); border-radius: 28px; overflow: hidden; background: ${NIGHT}; color: #fff; isolation: isolate; outline: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 50px 100px -40px rgba(0, 0, 0, .9); }
 .lwd:focus-visible { box-shadow: 0 0 0 2px ${AMBER}, 0 50px 100px -40px rgba(0, 0, 0, .9); }
 .lwd-bg { position: absolute; inset: -20%; z-index: -1; background: var(--art) center / cover; filter: blur(60px) saturate(1.6) brightness(.5); opacity: .8; }
-.lwd-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 11, 20, .35), rgba(13, 11, 20, .75)); }
-.lwd-cover { width: 100%; aspect-ratio: 1; border-radius: 18px; object-fit: cover; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); background: #1b1530; }
+.lwd-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(29, 11, 5, .35), rgba(29, 11, 5, .75)); }
+.lwd-cover { width: 100%; aspect-ratio: 1; border-radius: 18px; object-fit: cover; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); background: #34140a; }
 .lwd-title { display: block; margin-top: 18px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
 .lwd-artist { display: block; margin-top: 2px; font-size: 15px; color: rgba(255, 255, 255, .62); }
 .lwd-seek { position: relative; height: 18px; margin-top: 14px; cursor: pointer; touch-action: none; }
@@ -91,7 +94,7 @@ html.lw-page .cs-beat h2.sung.done .fw { -webkit-text-fill-color: currentColor; 
 .lwd-ln.on { opacity: 1; filter: none; transform: none; }
 .lwd-ln .w { display: inline; }
 .lwd-ln.on .w { --f: 0; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(90deg, ${AMBER} calc(var(--f) * 112% - 12%), #fff calc(var(--f) * 112%)); }
-.lwd-ln.on { text-shadow: none; filter: drop-shadow(0 0 22px rgba(255, 190, 80, .25)); }
+.lwd-ln.on { text-shadow: none; filter: drop-shadow(0 0 22px rgba(247, 171, 10, .25)); }
 .lwd-ln.gap { display: flex; gap: 12px; padding: 20px 6px; }
 .lwd-ln.gap i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .55); }
 .lwd-ln.gap.on i { animation: lwdB 2.2s ease-in-out infinite; } .lwd-ln.gap.on i:nth-child(2) { animation-delay: .25s; } .lwd-ln.gap.on i:nth-child(3) { animation-delay: .5s; }
@@ -106,7 +109,7 @@ html.lw-page .cs-phones .lw-device::before { top: 18px; width: 10px; height: 10p
 html.lw-page .lw-device::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 24px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: #05050a; box-shadow: 0 0 0 2px #1e1b27, inset 0 0 0 3px #11101a; }
 html.lw-page .lw-device::after { content: ""; position: absolute; right: -4px; top: 22%; width: 4px; height: 12%; border-radius: 0 3px 3px 0; background: linear-gradient(#3b3647, #1a1822); box-shadow: 0 calc(12vh + 22px) 0 #2a2633; }
 html.lw-page .lw-device .lw-btnL { position: absolute; left: -4px; top: 30%; width: 4px; height: 7%; border-radius: 3px 0 0 3px; background: linear-gradient(#3b3647, #1a1822); }
-.lwd-sound { display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-top: 14px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; font: 700 14px/1 "Plus Jakarta Sans", sans-serif; color: #fff; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); cursor: pointer; transition: background .2s; }
+.lwd-sound { display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-top: 14px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; font: 700 14px/1 "Mukta", sans-serif; color: #fff; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); cursor: pointer; transition: background .2s; }
 .lwd-sound:hover { background: rgba(255, 255, 255, .18); }
 .lwd-sound svg { width: 18px; height: 18px; fill: ${AMBER}; }
 .lwd-sound[hidden] { display: none; }
@@ -117,16 +120,16 @@ html.lw-page .lw-device .lw-btnL { position: absolute; left: -4px; top: 30%; wid
 .lwd-cal[hidden] { display: none; }
 .lwd.cal .lwd-cover, .lwd.cal .lwd-note, .lwd.cal .lwd-src { display: none; }
 .lwd.cal .lwd-title { margin-top: 0; }
-.lwd-cal button { height: 36px; padding: 0 14px; border-radius: 999px; font: 700 13px/1 "Plus Jakarta Sans", sans-serif; color: ${NIGHT}; background: ${AMBER}; }
+.lwd-cal button { height: 36px; padding: 0 14px; border-radius: 999px; font: 700 13px/1 "Mukta", sans-serif; color: ${NIGHT}; background: ${AMBER}; }
 .lwd-cal button.n { background: rgba(255, 255, 255, .14); color: #fff; }
-.lwd-cal .cq { width: 100%; margin: 0; font: 700 15px/1.4 "Plus Jakarta Sans", sans-serif; color: #fff; }
+.lwd-cal .cq { width: 100%; margin: 0; font: 700 15px/1.4 "Mukta", sans-serif; color: #fff; }
 .lwd-cal .cq b { color: ${AMBER}; }
-.lwd-cal output { width: 100%; font: 600 12px/1.4 "Plus Jakarta Sans", sans-serif; color: rgba(255, 255, 255, .6); word-break: break-all; }
+.lwd-cal output { width: 100%; font: 600 12px/1.4 "Mukta", sans-serif; color: rgba(255, 255, 255, .6); word-break: break-all; }
 .lwd-snote { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: ${AMBER}; }
 .lwd-snote:empty { display: none; }
 /* the same player, as the Android app: a phone you can use */
 .lwd-mode { display: inline-flex; gap: 4px; margin-top: 30px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
-.lwd-mode button { height: 38px; padding: 0 18px; border-radius: 999px; font: 700 14px/1 "Plus Jakarta Sans", sans-serif; color: rgba(255, 255, 255, .7); }
+.lwd-mode button { height: 38px; padding: 0 18px; border-radius: 999px; font: 700 14px/1 "Mukta", sans-serif; color: rgba(255, 255, 255, .7); }
 .lwd-mode button[aria-pressed="true"] { background: ${AMBER}; color: ${NIGHT}; }
 .lwd.phone { width: 380px; max-width: 100%; height: 800px; margin: 22px auto 0; padding: 58px 20px 22px; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; border-radius: 54px;
   box-shadow: inset 0 0 0 1.5px #4a4558, inset 0 0 0 11px #121018, inset 0 0 0 12.5px #2b2836, 0 50px 90px -34px rgba(0, 0, 0, .95); }
@@ -158,6 +161,21 @@ html.lw-page .lw-device .lw-btnL { position: absolute; left: -4px; top: 30%; wid
   .lwd-ln { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .lwd-track, .lwd-ln { transition: none; } }
+/* Cassette on the demo: flat brown, round cover, red scrubber, cream text */
+.lwd { color: #fff0cc; font-family: "Mukta", sans-serif; } .lwd-bg { display: none; } .lwd:not(.phone)::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: ${INDIGO}; }
+.lwd .lwd-cover { border-radius: 50%; } .lwd-seek i { background: ${INDIGO}; } .lwd-title, .lwd-ln { font-family: "Rozha One", serif; font-weight: 400; letter-spacing: 0; }
+.lwd-ln { color: #b08a68; } .lwd-ln.on { color: #fff0cc; filter: none; } .lwd-ln.on .w { background-image: linear-gradient(90deg, ${AMBER} calc(var(--f) * 112% - 12%), #fff0cc calc(var(--f) * 112%)); }
+.lwd-ctl .pp { background: ${AMBER}; } .lwd-ctl .pp:hover { background: #fff0cc; }
+/* more than three phones: rows of three instead of one long strip */
+@media (min-width: 761px) { html.lw-page .cs-phones:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; overflow: visible; } html.lw-page .cs-phones:has(> :nth-child(4)) img { width: 100%; height: auto !important; max-height: none; } }
+/* the brand profile */
+.lwb { container-type: inline-size; margin-top: 30px; border-radius: 10px; overflow: hidden; background: ${NIGHT}; color: #fff0cc; font: 400 16px/1.5 "Mukta", sans-serif; }
+.lwb * { box-sizing: border-box; } .lwb p { margin: 0; color: #d3b594; } .lwb h3 { margin: 0 0 6px; font: 400 24px/1.2 "Rozha One", serif; color: #fff0cc; letter-spacing: 0; }
+.lwb-name { display: flex; align-items: center; gap: clamp(18px, 4cqi, 44px); padding: clamp(28px, 6cqi, 64px); border-left: 10px solid ${INDIGO}; } .lwb-name img { width: clamp(84px, 17cqi, 170px); height: auto; flex: none; }
+.lwb-name b { display: block; font: 400 clamp(40px, 11cqi, 112px)/1 "Rozha One", serif; color: ${AMBER}; } .lwb-name em { display: block; margin-top: .3em; font: 400 clamp(22px, 5cqi, 50px)/1.1 "Rozha One", serif; color: #f0555c; }
+.lwb-cols { display: grid; grid-template-columns: repeat(4, 1fr); } .lwb-cols div { min-height: 190px; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; } .lwb-cols b { font: 400 21px/1.2 "Rozha One", serif; } .lwb-cols span { font-size: 15px; line-height: 1.35; margin-top: 4px; }
+.lwb-why { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 44px; padding: clamp(28px, 5cqi, 56px); } .lwb-type { font: 400 clamp(30px, 5.500cqi, 54px)/1.1 "Rozha One", serif; color: ${AMBER}; margin-bottom: 12px; } .lwb-type.m { font: 800 clamp(24px, 4cqi, 40px)/1.35 "Mukta", sans-serif; color: #fff0cc; } .lwb-reel { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 14px; } .lwb-line { font: 400 clamp(24px, 3.600cqi, 36px)/1.2 "Rozha One", serif; margin-bottom: 14px; color: #fff0cc; } .lwb-line i { font-style: normal; color: ${AMBER}; }
+@container (max-width: 640px) { .lwb-cols { grid-template-columns: 1fr 1fr; } .lwb-cols div { min-height: 150px; } .lwb-why { grid-template-columns: 1fr; } }
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -317,6 +335,13 @@ function player(host) {
   });
 }
 (window.WIDGETS = window.WIDGETS || {})['lyric-wave'] = player;
+WIDGETS['lw-brand'] = host => { host.innerHTML = `<div class="lwb">
+  <div class="lwb-name"><img src="images/lyricwave/icon.svg" alt="App icon: a cassette with a red wave on its label" width="170" height="170" /><div><b>Lyric Wave</b><em lang="hi">लिरिक वेव</em></div></div>
+  <div class="lwb-cols"><div style="background:#34140a"><b>Shell brown</b><span>The app’s background. Dark, because most listening happens at night.</span></div><div style="background:#f7ab0a;color:#1d0b05"><b>Mango</b><span>Only for what is being sung, so your eye finds the word.</span></div><div style="background:#c91d29;color:#fff"><b>Tape red</b><span>Where you are: the open page and the place in the song.</span></div><div style="background:#fff0cc;color:#1d0b05"><b>Label cream</b><span>Text. Softer than white on a dark screen.</span></div></div>
+  <div class="lwb-why"><div><div class="lwb-type">Raat bhar रात भर</div><h3>Rozha One, for the words</h3><p>Fat and high contrast, like the lettering on film songbooks. It was drawn for Hindi and English together, so both scripts look like one voice.</p></div>
+  <div><div class="lwb-type m">Play, search, sleep</div><h3>Mukta, for the buttons</h3><p>Plain and easy to read small. It covers both scripts too, and it stays out of the way of the lyrics.</p></div>
+  <div><img class="lwb-reel" src="${SONG.cover}" alt="" width="108" height="108" /><h3>The cover is a reel</h3><p>The playing song’s cover is round and turns into place when the song changes. Everything you could play next stays square, so you always know which one is on.</p></div>
+  <div><div class="lwb-line"><i>Tera bhai busy</i> hai</div><h3>The label has a wave</h3><p>The red line on the cassette is the sound, sitting where the song’s name would be written. While lyrics load, the tape’s reels turn.</p></div></div></div>`; };
 
 /* ── the page wears the brand ── */
 if (isLW()) {
