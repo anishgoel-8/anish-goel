@@ -21,7 +21,7 @@
     ['games', 'Games', 'index.html#games'],
     ['studio', 'Studio', 'portfolios.html'],
     ['contact', 'Contact', 'contact.html'],
-    ['resume', 'Résumé', 'resume/Anish_Goel_Resume.pdf?v=2'],
+    ['resume', 'Résumé', 'resume/Anish_Goel_Resume.pdf?v=3'],
   ];
   // Reuse a page's existing section bar (home and case pages already render one).
   // Creating another nav here caused duplicate, overlapping bars on those pages.

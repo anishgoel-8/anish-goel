@@ -13,12 +13,12 @@
   const p = WORK.find(w => w.id === id), main = $('#main');
   if (!p) { main.innerHTML = '<p style="padding:40px">That project isn\'t here. <a href="index.html">Back to the table</a></p>'; return; }
 
-  const EXTRAS = ['ecgc', 'forsyth', 'buko'];
-  const isUX = p.type === 'ux', isX = EXTRAS.includes(p.id), world = isUX ? 'figma' : isX ? 'paper' : 'arcade';
+  const EXTRAS = ['ecgc', 'forsyth', 'buko'], OTHER = ['zeal', 'rov', 'revelation'];
+  const isO = OTHER.includes(p.id), isUX = p.type === 'ux', isX = EXTRAS.includes(p.id) || isO, world = isUX ? 'figma' : isX ? 'paper' : 'arcade';
   const root = document.documentElement; root.dataset.world = world;
   if (!isUX && !isX) root.style.setProperty('--acc', ACC[p.id] || '#e55a24');
   const g = PAGES[p.id] || {}, c = (typeof CASES !== 'undefined' && CASES[p.id]) || {};
-  const list = isUX ? UX : isX ? EXTRAS : GAMES, home = isUX ? 'index.html#ux' : isX ? 'index.html#extras' : 'index.html#games';
+  const list = isUX ? UX : isO ? OTHER : isX ? EXTRAS : GAMES, home = isUX ? 'index.html#ux' : isO ? 'index.html' : isX ? 'index.html#extras' : 'index.html#games';
   const next = WORK.find(w => w.id === list[(list.indexOf(p.id) + 1) % list.length]) || p;
   document.title = `${p.name}, by Anish Goel`;
   const md = document.querySelector('meta[name=description]'); if (md) md.content = p.line;
@@ -29,8 +29,9 @@
   const cta = links.length ? `<div class="cta">${links.map(l => `<a class="btn" href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`).join('')}</div>` : '';
   const facts = c.part || [...(g.meta || []), ['Year', p.year]];
   const did = c.did || (p.did ? [p.did] : []);
-  const img = (x, alt = '') => `<img src="${src(x)}" alt="${esc(alt)}" loading="lazy" />`;
-  const zb = (x, alt = '') => `<button type="button" data-zoom="${src(x)}" aria-label="Open the picture larger">${img(x, alt)}</button>`;
+  const dim = x => { const d = (window.IMGDIM || {})[decodeURI(W(x))]; return d ? ` width="${d[0]}" height="${d[1]}"` : ''; };
+  const img = (x, alt = '') => `<img src="${src(x)}" alt="${esc(alt)}"${dim(x)} loading="lazy" decoding="async" />`;
+  const zb = (x, alt = '') => `<button type="button" data-zoom="${src(x)}" aria-label="${alt ? 'Open larger: ' + esc(alt) : 'Open the picture larger'}">${img(x, alt)}</button>`;
   const people = ps => `<ul class="people">${ps.map(([a, b, url]) => {
     const me = a === 'Anish Goel', ini = a.split(/\s+/).map(w => w[0]).slice(0, 2).join('');
     const inner = `<span class="av" aria-hidden="true">${esc(ini)}</span><b>${esc(a)}</b>${b ? `<span class="role">${esc(b)}</span>` : ''}${url ? '<span class="in"><i aria-hidden="true">in</i>LinkedIn</span>' : me ? '<span class="role">That\'s me</span>' : ''}`;
@@ -56,14 +57,14 @@
     if (b.list) extra += `<ul class="cs-list">${b.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
     if (b.nums) extra += `<div class="cs-nums">${b.nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
     if (b.cards) below += `<div class="cs-cards${b.tall ? ' tall' : ''}">${b.cards.map(([t, d, im]) => `<div><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}${im ? `<img src="${src(im)}" alt="${esc(t)}" data-zoom="${src(im)}" loading="lazy" />` : ''}</div>`).join('')}</div>`;
-    if (b.pairs) below += `<div class="cs-pairs">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l)}</figure>`).join('')}</div>`;
+    if (b.pairs) below += `<div class="cs-pairs" data-n="${b.pairs.length}">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l ? '' : '')}</figure>`).join('')}</div>`;
     if (b.phones) below += `<div class="cs-phones">${b.phones.map(x => zb(x)).join('')}</div>`;
     const wide = !fig;
     const t = `<div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}${extra}</div>`;
     return { cls: '', html: `<div class="${rowCls}${wide ? ' wide' : ''}${!wide && k % 2 ? ' flip' : ''}">${t}${fig}</div>${below}` };
   };
   // a project with no written case yet tells its story from its page notes
-  const beats = c.beats && c.beats.length ? c.beats : (g.sections || []).map(sec => ({ tag: sec.h, claim: sec.big || sec.h, desc: (sec.p || []).join(' '), list: sec.steps ? sec.steps.map(x => x[0]) : null }));
+  const beats = c.beats && c.beats.length ? c.beats : (g.sections || []).map(sec => ({ tag: sec.h, claim: sec.big || sec.h, desc: (sec.p || []).join(' '), list: sec.steps ? sec.steps.map(x => x[0]) : (sec.list || null) }));
   if (!more.length && !(c.beats && c.beats.length) && p.shots) more.push(...p.shots.slice(0, 8));
 
   if (isUX) {
@@ -129,7 +130,7 @@
         ${rule}<section class="pp-out"><p>${esc(c.outcome || p.result || '')}</p></section>
         ${more.length ? `<section class="pp-more"><h2>More from the project</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
         ${credits.length ? `<div class="pp-end">${credits.map(s2 => `<section><h2>${esc(s2.h)}</h2>${s2.people ? people(s2.people) : ''}${s2.tools ? `<ul class="cs-tools">${s2.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
-        <a class="pp-next" href="work-${next.id}.html"><div><small>Next on the desk</small><b>${esc(next.name)}</b><em>Open it &#8594;</em></div><div class="pv"><span class="tape" aria-hidden="true"></span><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>
+        <a class="pp-next" href="work-${next.id}.html"><div><small>Next on the desk</small><b>${esc(next.name)}</b><em>Open it &#8594;</em></div><div class="pv"><span class="tape" aria-hidden="true"></span><img src="${esc(nImg)}" alt="" loading="lazy"${next.id === 'ecgc' ? ' style="object-position:50% 18%"' : ''} /></div></a>
       </div>`;
   } else {
     // ---------------- the arcade cabinet ----------------
@@ -138,14 +139,14 @@
       return `<section class="ar-beat ${x.cls}" id="lv${k + 1}" style="--pr:${Math.round((k + 1) / beats.length * 100)}%"><p class="lv"><b>LEVEL ${k + 1}</b>${esc(b.tag || '')}<i></i>${k + 1}/${beats.length}</p>${x.html}</section>`; }).join('');
     const nc = CASES[next.id] || {}, nr = nc.reel || {}, nImg = nr.poster ? src(nr.poster) : nr.img ? src(nr.img) : next.cover;
     main.innerHTML = `
-      <header class="ar-top"><span>ARCADE</span><span class="credits">CREDITS 01 <b>&#9646;</b></span><span>${esc(p.name).toUpperCase()}</span></header>
+      <header class="ar-top"><span>Games</span><span>${esc(p.name)}</span></header>
       ${full ? `<section class="ar-full" style="--rb:${esc(r.bg || '#111')};--bgimg:url('${src(r.img)}')"><div class="bd" aria-hidden="true"></div><img src="${src(r.img)}" alt="${esc(p.name)} box art" fetchpriority="high" /></section>` : ''}
       <section class="ar-hero">
         <div class="ar-cab">
           <div class="ar-marq"><h1 class="${p.name.length > 12 ? 'long' : ''}">${esc(p.name)}</h1></div>
-          ${full ? '' : `<div class="ar-screen">${reel}${playable ? '<span class="insert">INSERT COIN</span>' : ''}</div>`}
+          ${full ? '' : `<div class="ar-screen">${reel}</div>`}
         </div>
-        <div class="ar-panel"><div><p class="ar-crumb">ARCADE / ${esc(p.label).toUpperCase()} / ${esc(p.year)}</p><p class="ar-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="ar-sub">${esc(c.sub)}</p>` : ''}</div>${cta}</div>
+        <div class="ar-panel"><div><p class="ar-crumb"><a href="index.html#games">Games</a> / ${esc(p.label)} / ${esc(p.year)}</p><p class="ar-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="ar-sub">${esc(c.sub)}</p>` : ''}</div>${cta}</div>
       </section>
       <div class="ar-hud">
         ${g.stats ? `<div class="ar-stats">${g.stats.map(([a, b]) => `<div class="ar-stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
@@ -154,17 +155,17 @@
       </div>
       <div class="ar-lvl">
         ${lvls}
-        <section class="ar-out"><p class="over">STAGE CLEAR</p><p>${esc(c.outcome || p.result || '')}</p></section>
+        <section class="ar-out"><p class="over">How it ended</p><p>${esc(c.outcome || p.result || '')}</p></section>
         ${more.length ? `<section class="ar-more"><h2>MORE FROM THE GAME</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
-        ${credits.length ? `<div class="ar-end">${credits.map(s => `<section><h3>${esc(s.h).toUpperCase()}</h3>${s.people ? people(s.people) : ''}${s.tools ? `<ul class="cs-tools">${s.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
-        <a class="ar-next" href="work-${next.id}.html" style="--nacc:${nAcc}"><div><small>NEXT GAME</small><b>${esc(next.name)}</b><em>PRESS START &#9654;</em></div><div class="pv"><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>
+        ${credits.length ? `<div class="ar-end">${credits.map(s => `<section><h3>${esc(s.h)}</h3>${s.people ? people(s.people) : ''}${s.tools ? `<ul class="cs-tools">${s.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
+        <a class="ar-next" href="work-${next.id}.html" style="--nacc:${nAcc}"><div><small>NEXT GAME</small><b>${esc(next.name)}</b><em>Open it &#9654;</em></div><div class="pv"><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>
       </div>`;
   }
 
   // phones: the same section bar as the home page, always under your thumb
   { const I2 = { resume: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>', table: '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>', ux: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/>',
       games: '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>', about: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>', studio: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17"/><path d="M6.5 7h.01M9 7h.01"/><path d="M8 13h5M8 16h8"/>', contact: '<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>' };
-    const tabs = [['table', 'Home', 'index.html'], ['ux', 'UX', 'index.html#ux'], ['games', 'Games', 'index.html#games'], ['studio', 'Studio', 'portfolios.html'], ['contact', 'Contact', 'index.html#contact'], ['resume', 'Résumé', 'resume/Anish_Goel_Resume.pdf?v=2']];
+    const tabs = [['table', 'Home', 'index.html'], ['ux', 'UX', 'index.html#ux'], ['games', 'Games', 'index.html#games'], ['studio', 'Studio', 'portfolios.html'], ['contact', 'Contact', 'contact.html'], ['resume', 'Résumé', 'resume/Anish_Goel_Resume.pdf?v=3']];
     const bar = document.createElement('nav'); bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Sections');
     bar.innerHTML = tabs.map(([k, l, h]) => `<a href="${h}" data-t="${k}"${k === 'resume' ? ' class="tres" target="_blank" rel="noopener"' : ''}${k === (isUX ? 'ux' : isX ? '' : 'games') ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${I2[k]}</svg><span>${l}</span>${k === 'resume' ? '<span class="sr"> (PDF, opens in a new tab)</span>' : ''}</a>`).join('');
     document.body.appendChild(bar); }
@@ -185,7 +186,9 @@
   const lb = $('#lb'), lbImg = $('#lbImg'), zooms = [...document.querySelectorAll('[data-zoom]')];
   let z = 0;
   const show = n => { z = (n + zooms.length) % zooms.length; lbImg.src = zooms[z].dataset.zoom; };
-  zooms.forEach((b, n) => b.addEventListener('click', () => { show(n); lb.showModal(); }));
+  zooms.forEach((b, n) => { b.addEventListener('click', () => { show(n); lb.showModal(); });
+    // figures that zoom work from the keyboard too
+    if (b.tagName !== 'BUTTON' && b.tagName !== 'A') { const t = b.tagName === 'FIGURE' ? (b.querySelector('img') || b) : b; const cap = b.querySelector && b.querySelector('figcaption'); const nm = (cap && cap.textContent.trim()) || (t.getAttribute && t.getAttribute('alt')) || ''; t.tabIndex = 0; t.setAttribute('role', 'button'); if (!t.getAttribute('aria-label')) t.setAttribute('aria-label', nm ? 'Open larger: ' + nm : 'Open the picture larger'); t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(n); lb.showModal(); } }); } });
   $('#lbPrev').addEventListener('click', () => show(z - 1));
   $('#lbNext').addEventListener('click', () => show(z + 1));
   $('#lbClose').addEventListener('click', () => lb.close());

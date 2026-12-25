@@ -5,7 +5,7 @@
 import * as THREE from './three.module.min.js';
 import { loadFont, text3D, wrap, measure } from './text3d.js';
 
-const BG = 0x1e1e1e, BLUE = 0xf3a83b, PINK = 0xff24bd, PURPLE = 0x9747ff;
+const BG = 0x1e1e1e, BLUE = 0x3f63d8, PINK = 0xff24bd, PURPLE = 0x9747ff;
 
 export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +38,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   // ---------- kit ----------
   const MC = {};
   const mat = (c, e = .25, r = .55) => MC[c + '|' + e] || (MC[c + '|' + e] = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: e, roughness: r, metalness: .05 }));
-  const TXT = mat(0xe6e6e6, .35), WHITE = mat(0xffffff, .5), MUTED = mat(0x9a9a9a, .25),
+  const TXT = mat(0xe6e6e6, .35), WHITE = mat(0xffffff, .5), INK_ON_TEAL = mat(0xf6f2ea, .5), MUTED = mat(0x9a9a9a, .25),
     // text that sits straight on the canvas (not on a panel) gets its own materials, so a light canvas can turn it dark
     CVT = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: .5, roughness: .55 }), CVM = new THREE.MeshStandardMaterial({ color: 0x9a9a9a, emissive: 0x9a9a9a, emissiveIntensity: .25, roughness: .55 }), PANEL = mat(0x2c2c2c, 0, .85), FIELD = mat(0x383838, .05, .8),
     LINE = mat(0x3d3d3d, .05), BLU = mat(BLUE, .45, .4), ORANGE = mat(0xff8a65, .4), PNK = mat(PINK, .5), PUR = mat(PURPLE, .45);
@@ -59,7 +59,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     t.position.set(x, y - size * .78, z); group.add(t); return t;
   }
   const fit = (t, maxW) => { const w = t.geometry.userData.width; if (w > maxW) t.scale.setScalar(maxW / w); return t; };
-  const clickables = [], ticks = [];
+  const clickables = [], ticks = [], frames = [];
   const click = (mesh, fn, opts = {}) => { mesh.userData.click = fn; mesh.userData.drag = opts.drag; clickables.push(mesh); return mesh; };
 
 
@@ -100,7 +100,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     const btnY = -PH / 2 + .36, room = Math.max(1, Math.floor((y - (btnY + .32)) / .19)), ls = wrap(UI, p.line, .115, PW - .42), sh = ls.slice(0, room);
     sh.forEach((ln, k) => put(g, UI, k === sh.length - 1 && ls.length > sh.length ? ln.replace(/\s*\S*$/, '…') : ln, .115, TXT, X0, y - k * .19, FZ));
     const btn = rbox(PW - .4, .42, .08, .1, BLU); btn.position.set(0, btnY, FZ + .02); g.add(btn);
-    put(g, UI, 'Open case study', .14, WHITE, 0, btnY + .085, FZ + .065, { align: 'center' });
+    put(g, UI, 'Open case study', .14, INK_ON_TEAL, 0, btnY + .085, FZ + .065, { align: 'center' });
     click(btn, () => onOpen(p));
     return g;
   }
@@ -120,11 +120,15 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]]) { const h = rbox(.14, .14, .05, .02, WHITE); h.position.set(a * (FW / 2 + .03), b * (FH / 2 + .03), .07); sel.add(h); }
     const pw = measure(UI, p.size, .13) + .28, pill = rbox(pw, .28, .06, .1, BLU); pill.position.set(0, -FH / 2 - .3, .04); sel.add(pill);
     put(sel, UI, p.size, .13, WHITE, 0, -FH / 2 - .3 + .075, .08, { align: 'center' });
-    g.add(sel); g.userData = { sel, FW, FH };
+    // hover: the frame lifts off the canvas and gets a bright edge, so the work reads before the chrome
+    const hov = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(FW + .1, FH + .1)), new THREE.LineBasicMaterial({ color: 0xf1ebdf, transparent: true, opacity: 0 }));
+    hov.position.z = .06; g.add(hov);
+    g.add(sel); g.userData = { sel, FW, FH, hov, hit }; frames.push(g);
     click(hit, () => { if (sel.visible) onOpen(p); else selectFrame(g); });
     return g;
   }
-  let selected = null;
+  let selected = null, hovered = null;
+  ticks.push(() => frames.forEach(f => { const on = f === hovered, z = on ? .3 : 0; f.position.z += (z - f.position.z) * .18; const m = f.userData.hov.material; m.opacity += ((on ? .95 : 0) - m.opacity) * .2; }));
   function selectFrame(g) { if (selected) selected.userData.sel.visible = false; selected = g; if (g) g.userData.sel.visible = true; }
 
 
@@ -177,14 +181,14 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     const g = new THREE.Group();
     put(g, UI, 'Components', .2, CVT, -3.1, 2.15, 0);
     put(g, UI, 'Recolor the main component. Every instance follows.', .13, CVM, -3.1, 1.85, 0);
-    const mkBtn = (main) => { const b = new THREE.Group(); const body = rbox(2, .62, .12, .16, mat(BLUE, .45, .4)); b.add(body); put(b, UI, 'Hire Anish', .17, WHITE, 0, .1, .08, { align: 'center' }); b.userData.body = body; return b; };
+    const mkBtn = (main) => { const b = new THREE.Group(); const body = rbox(2, .62, .12, .16, mat(BLUE, .45, .4)); b.add(body); put(b, UI, 'Hire Anish', .17, INK_ON_TEAL, 0, .1, .08, { align: 'center' }); b.userData.body = body; return b; };
     const main = mkBtn(true); main.position.set(-1.6, .75, 0); g.add(main);
     const dia = new THREE.Mesh(new THREE.OctahedronGeometry(.14, 0), PUR); dia.position.set(-2.75, 1.25, .1); g.add(dia);
     put(g, UI, 'Main component', .11, mat(PURPLE, .6), -2.55, 1.32, 0);
     const outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2.2, .82)), new THREE.LineBasicMaterial({ color: PURPLE })); outline.position.set(-1.6, .75, .07); g.add(outline);
     const inst = [[1.6, .75], [-1.6, -.55], [1.6, -.55]].map(([x, y]) => { const b = mkBtn(); b.position.set(x, y, 0); g.add(b); const d = new THREE.Mesh(new THREE.OctahedronGeometry(.1, 0), new THREE.MeshBasicMaterial({ color: PURPLE, wireframe: true })); d.position.set(x - 1.12, y + .45, .1); g.add(d); return b; });
     const all = [main, ...inst], target = new THREE.Color(BLUE);
-    [0xf3a83b, 0xf24e1e, 0x14ae5c, 0xffc700, 0x9747ff].forEach((c, k) => {
+    [0x3f63d8, 0xf24e1e, 0x14ae5c, 0xffc700, 0x9747ff].forEach((c, k) => {
       const s = new THREE.Mesh(new THREE.SphereGeometry(.2, 24, 16), mat(c, .45, .35)); s.position.set(-1.2 + k * .6, -1.6, .15); s.castShadow = true; g.add(s);
       click(s, () => { target.set(c); s.scale.setScalar(1.25); setTimeout(() => s.scale.setScalar(1), 180); });
     });
@@ -271,7 +275,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
 
   function tidyHomes() {
     const proj = pieces.filter(p => p.kind === 'project'), feat = pieces.filter(p => p.kind === 'feature'), title = pieces.find(p => p.kind === 'title');
-    const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 8.9, ch = 5.4, rows = Math.ceil(proj.length / cols);
+    const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 10.2, ch = 6, rows = Math.ceil(proj.length / cols);
     const fcols = camera.aspect < .9 ? 2 : 4, fcw = 5.2, fch = 3.4, frows = Math.ceil(feat.length / fcols);
     const totalH = 3 + rows * ch + 1.2 + frows * fch; let y = totalH / 2;
     title.tidy = new THREE.Vector3(0, y - 1.4, 0); title.tscale = .85; y -= 3;
@@ -282,20 +286,21 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
       p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * fcw, y - (r + .5) * fch, 0); p.tscale = .62; });
     const topH = 3 + rows * ch; // the title and the projects: what the first view fits
     if (cols === 1) return { w: cw * .92, h: 3.6 + ch * 1.4, cy: totalH / 2 - (3.6 + ch * 1.4) / 2 + .6 };   // phone: fill the width, pan down for more
-    return { w: cols * cw, h: topH + 2.4, cy: totalH / 2 - topH / 2 + 1.3 };
+    return { w: cols * cw, h: topH + 3.6, cy: totalH / 2 - topH / 2 + 1.1 };
   }
   // zoomed in on a project in Grid, every project lines up in one row so you can slide side to side through all of them
-  let strip = false, sliding = false;
+  let strip = false, sliding = false, topY = 0;
   const projList = () => pieces.filter(p => p.kind === 'project');
-  function toStrip() { if (strip) return; strip = true; const L = projList(), y = L[0].tidy ? L[0].tidy.y : 0, gap = 9.4;
+  function toStrip() { if (strip) return; strip = true; const L = projList(), y = L[0].tidy ? L[0].tidy.y : 0, gap = 10.4;
     L.forEach((p, i) => { p.strip = new THREE.Vector3((i - (L.length - 1) / 2) * gap, y, 0); p.home = p.strip.clone(); }); }
   function unStrip() { if (!strip) return; strip = false; sliding = false; if (tidy) pieces.forEach(p => { if (p.tidy) p.home = p.tidy.clone(); }); }
   function setTidy(on) {
     strip = false; sliding = false;
+    pieces.forEach(p => { if (p.kind === 'feature') p.group.visible = !on; });
     tidy = on; focused = null; onFocus && onFocus(null);
     if (on) { const box = tidyHomes(); pieces.forEach(p => p.home = p.tidy.clone()); aimTheta = 0; aimPhi = Math.PI / 2;
       const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); goalRadius = Math.min(R_MAX_T, Math.max((box.w / 2) / (tan * camera.aspect), (box.h / 2 + .8) / tan) * 1.02);
-      goalTarget.set(0, box.cy - .5, 0); }
+      goalTarget.set(0, box.cy - .5, 0); topY = box.cy - .5; }
     else { pieces.forEach(p => { p.home = p.scatter.clone(); p.tscale = 1; }); goalTarget.set(0, 0, 0); goalRadius = 30; aimPhi = 1.25; }
   }
 
@@ -323,7 +328,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   let down = null, dragging = null, moved = 0, last = null;
   const ptr = e => { const r = canvas.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)); ray.setFromCamera(v2, camera); };
   const pieceOf = o => { while (o && !(o.userData && o.userData.piece)) o = o.parent; return o && o.userData.piece; };
-  function pick() { const objs = [...clickables, ...pieces.map(p => p.hit)]; return ray.intersectObjects(objs, false); }
+  function pick() { const live = o => { for (let q = o; q; q = q.parent) if (q.visible === false) return false; return true; }; const objs = [...clickables, ...pieces.map(p => p.hit)].filter(live); return ray.intersectObjects(objs, false); }
   canvas.addEventListener('pointerdown', e => {
     ptr(e); down = { x: e.clientX, y: e.clientY }; last = { x: e.clientX, y: e.clientY }; moved = 0; idle = 0;
     const hits = pick(), h = hits.find(x => x.object.userData.drag);
@@ -332,6 +337,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   });
   canvas.addEventListener('pointermove', e => {
     ptr(e);
+    if (!down && e.pointerType !== 'touch') { const h = ray.intersectObjects(frames.filter(f => { for (let q = f; q; q = q.parent) if (q.visible === false) return false; return true; }).map(f => f.userData.hit), false)[0]; const f = h ? frames.find(x => x.userData.hit === h.object) : null; if (f !== hovered) { hovered = f; canvas.style.cursor = f ? 'pointer' : ''; } }
     if (down) {
       moved = Math.max(moved, Math.hypot(e.clientX - down.x, e.clientY - down.y));
       if (dragging) { const p = new THREE.Vector3(); if (ray.ray.intersectPlane(dragging.plane, p)) dragging.obj.userData.drag(p); }
@@ -354,12 +360,20 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', () => { down = null; dragging = null; });
   canvas.addEventListener('wheel', e => {
     // zoom toward whatever is under the cursor; fully zoomed out, the page scrolls on
+    // Grid reads like a page: scrolling moves down through it (pinch or Ctrl + scroll still zooms); at either end the page itself scrolls on
+    if (tidy && !focused && !e.ctrlKey && !e.metaKey) {
+      const ys = pieces.filter(p => p.tidy && p.group.visible).map(p => p.tidy.y), top = topY, bottom = Math.min(top, Math.min(...ys) + 1.5);
+      const u = radius * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2 / (canvas.getBoundingClientRect().height || 800);
+      const d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0) * (e.deltaMode === 1 ? 16 : 1);
+      if (!d || (d > 0 && goalTarget.y <= bottom + .01) || (d < 0 && goalTarget.y >= top - .01)) return;
+      e.preventDefault(); idle = 0; goalTarget.y = Math.max(bottom, Math.min(top, goalTarget.y - d * u)); goalTarget.x += (0 - goalTarget.x) * .2; return;
+    }
     const out = e.deltaY > 0, maxR = tidy ? R_MAX_T : R_MAX;
     if (out && goalRadius >= maxR - .01 && !focused) return;
     e.preventDefault(); idle = 0;
     if (focused && out) { focused = null; unStrip(); onFocus && onFocus(null); }
     ptr(e);
-    const hit = ray.intersectObjects(pieces.map(p => p.hit), false)[0];
+    const hit = ray.intersectObjects(pieces.filter(p => p.group.visible).map(p => p.hit), false)[0];
     let point = hit ? hit.point : null;
     if (!point) { const pl = new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()).negate(), goalTarget); point = new THREE.Vector3(); if (!ray.ray.intersectPlane(pl, point)) point = goalTarget.clone(); }
     const nr = Math.max(R_MIN, Math.min(maxR, goalRadius * (1 + Math.max(-.5, Math.min(.5, e.deltaY * .0015)))));
@@ -419,5 +433,9 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
   // a short, deliberate swipe is enough to move on: past a fifth of the gap it goes to the next project in that direction
   const snap = () => { if (!sliding || !focused) return; const L = projList(), i = L.indexOf(focused), gap = L.length > 1 ? L[1].strip.x - L[0].strip.x : 1, d = goalTarget.x - focused.strip.x;
     const n = Math.abs(d) < gap * .2 ? 0 : Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / gap)); focus(L[Math.max(0, Math.min(L.length - 1, i + n))]); wake = 90; };
-  return { step, slide, snap, get focusedTitle() { return focused ? focused.title : null; }, setPaused: v => { paused = v; wake = 45; }, relayout: () => { size(); wake = 45; }, back: () => focus(null), setProgress: () => {}, tidy: on => { setTidy(on); wake = 120; }, get isTidy() { return tidy; } };
+  const toWorld = (x, y) => { const r = canvas.getBoundingClientRect(); v2.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height * 2 - 1)); ray.setFromCamera(v2, camera);
+    const q = new THREE.Vector3(); return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), q) ? { x: q.x, y: q.y } : null; };
+  const toScreen = (x, y) => { const r = canvas.getBoundingClientRect(), v = new THREE.Vector3(x, y, 0).project(camera); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, z: v.z }; };
+  const goTo = i => { const L = projList(); if (L[i]) { focus(L[i]); wake = 90; } };
+  return { toWorld, toScreen, goTo, projects: () => projList().map(p => p.title), step, slide, snap, get focusedTitle() { return focused ? focused.title : null; }, setPaused: v => { paused = v; wake = 45; }, relayout: () => { size(); wake = 45; }, back: () => focus(null), setProgress: () => {}, tidy: on => { setTidy(on); wake = 120; }, get isTidy() { return tidy; } };
 }

@@ -4,8 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="canonical" href="https://anish-goel.vercel.app/contact.html">
-<link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/fraunces-latin-fe3a28.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fragment-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hand/anish-hand.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Write to Anish Goel, game developer and designer in Savannah, GA. Roles, internships, freelance work, collaborations and portfolio builds." />
 <title>Contact Anish Goel</title>
@@ -17,14 +18,13 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="images/brand/kathakrit-favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="images/brand/kathakrit-favicon-512.png" />
-<link href="fonts/contact.css" rel="stylesheet" />
 <style>
-  :root { --bg: #071014; --ink: #ece4d0; --soft: #8f9c98; --line: rgba(236, 228, 208, .14); --lamp: #e9b44c; --tide: #a8ecd9; --font: "Archivo", "Helvetica Neue", Arial, sans-serif; --gut: 32px; --ease: cubic-bezier(.22, 1, .36, 1); }
+  :root { --bg: #17130f; --ink: #e4e1d6; --soft: #b3aa9c; --line: rgba(236, 228, 208, .14); --lamp: #e9b44c; --tide: #a8ecd9; --font: "Newsreader", Georgia, serif; --gut: 32px; --ease: cubic-bezier(.22, 1, .36, 1); }
   * { box-sizing: border-box; margin: 0; }
   html { background: var(--bg); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
   body { font: 400 17px/1.55 var(--font); color: var(--ink); background: transparent; overflow-x: hidden; }
   ::selection { background: var(--lamp); color: var(--bg); }
-  #abyss { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #071014; background-image: radial-gradient(rgba(236, 228, 208, .07) 1px, transparent 1.4px); background-size: 14px 14px; background-position: 7px 7px; }
+  #abyss { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #17130f; background-image: radial-gradient(rgba(236, 228, 208, .07) 1px, transparent 1.4px); background-size: 14px 14px; background-position: 7px 7px; }
   a { color: inherit; }
   button, input, textarea, select { font: inherit; color: inherit; }
   button { background: none; border: 0; cursor: pointer; padding: 0; }
@@ -56,7 +56,7 @@
   .grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px 72px; margin-top: 72px; padding-bottom: 110px; align-items: start; }
   form { display: grid; gap: 40px; }
   fieldset { border: 0; padding: 0; min-width: 0; }
-  legend, .lab { display: block; font: 700 13px/1 "Silkscreen", monospace; color: var(--lamp); margin-bottom: 16px; }
+  legend, .lab { display: block; font: 400 12px/1 "Fragment Mono", ui-monospace, monospace; color: var(--lamp); margin-bottom: 16px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .pfnote { margin-top: 14px; padding: 12px 16px; border-radius: 14px; font-size: 15.5px; background: rgba(233, 180, 76, .12); box-shadow: inset 0 0 0 1px rgba(233, 180, 76, .45); }
   .pfnote a { color: var(--lamp); font-weight: 700; }
@@ -131,11 +131,12 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
 </style>
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
-<style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #121316; }</style>
+<style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #17130f; }</style>
 <link rel="stylesheet" href="mobile.css?v=3" />
-<link rel="stylesheet" href="paper-theme.css?v=4" />
-<link rel="stylesheet" href="brand-theme.css?v=7" />
-<link rel="stylesheet" href="navbar.css?v=10" />
+<link rel="stylesheet" href="paper-theme.css?v=5" />
+<link rel="stylesheet" href="brand-theme.css?v=12" />
+<link rel="stylesheet" href="navbar.css?v=21" />
+<style>body::after{content:"";position:fixed;inset:0;z-index:350;pointer-events:none;background:url(images/grain.webp) 0 0/128px 128px repeat;opacity:.015}</style>
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -149,7 +150,7 @@
     <a class="l" href="index.html#extras">Extras</a>
     <a class="l" href="index.html#about">About</a>
     <a class="l" href="contact.html" aria-current="page">Contact</a>
-    <a class="btn" href="resume/Anish_Goel_Resume.pdf?v=2" target="_blank" rel="noopener">Résumé</a>
+    <a class="btn" href="resume/Anish_Goel_Resume.pdf?v=3" target="_blank" rel="noopener">Résumé</a>
   </div>
 </header>
 
@@ -248,19 +249,19 @@
       </div>
     </div>
     <aside>
-      <div class="card">
+      <div class="card notebook">
         <b>Anish Goel</b>
         <p>Game developer and designer. BFA Interactive Design and Game Development, SCAD.</p>
-        <p><span class="dot" aria-hidden="true"></span>Available for work</p>
+        <p class="avail">open to work</p>
         <p>Savannah, GA <span id="clock"></span></p>
       </div>
       <div class="card">
         <b>Rather go direct?</b>
         <div class="direct">
-          <button class="btn" type="button" id="copy">Copy my email <span>anishgoel.design@gmail.com</span></button>
-          <a class="btn" href="https://linkedin.com/in/anishg-design" target="_blank" rel="noopener">LinkedIn <span>anishg-design</span></a>
-          <a class="btn" href="https://instagram.com/anishg_dsgn" target="_blank" rel="noopener">Instagram <span>@anishg_dsgn</span></a>
-          <a class="btn" href="resume/Anish_Goel_Resume.pdf?v=2" target="_blank" rel="noopener">Résumé <span>PDF</span></a>
+          <button class="btn" type="button" id="copy">Copy my email <span>the.kathakrit@gmail.com</span></button>
+          <a class="btn" href="https://www.linkedin.com/in/kathakrit/" target="_blank" rel="noopener">LinkedIn <span>kathakrit</span></a>
+          <a class="btn" href="https://instagram.com/the_kathakrit" target="_blank" rel="noopener">Instagram <span>@the_kathakrit</span></a>
+          <a class="btn" href="resume/Anish_Goel_Resume.pdf?v=3" target="_blank" rel="noopener">Résumé <span>PDF</span></a>
         </div>
       </div>
     </aside>
@@ -290,7 +291,7 @@ tick(); setInterval(tick, 30000);
 
 $('#copy').addEventListener('click', e => {
   const b = e.currentTarget, s = b.querySelector('span'), was = s.textContent;
-  (navigator.clipboard ? navigator.clipboard.writeText(TO) : Promise.reject()).then(() => { s.textContent = 'Copied'; }, () => { s.textContent = 'Select it: ' + TO; });
+  (navigator.clipboard ? navigator.clipboard.writeText('the.kathakrit@gmail.com') : Promise.reject()).then(() => { s.textContent = 'Copied'; }, () => { s.textContent = 'Select it: the.kathakrit@gmail.com'; });
   setTimeout(() => { s.textContent = was; }, 2200);
 });
 
@@ -360,7 +361,7 @@ form.addEventListener('submit', async e => {
 
 })();
 </script>
-<script src="mobile.js?v=6"></script>
+<script src="mobile.js?v=6" defer></script>
 <script src="brand-bg.js?v=3" defer></script>
 </body>
 </html>

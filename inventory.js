@@ -77,7 +77,8 @@ ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}
     let d = legs.indexOf(ITEMS.findIndex(o => o.w === 10)); if (d < 0) d = 0;
     const show = () => { const o = ITEMS[legs[d]], [rn, rc] = R[o.r]; drop.style.setProperty('--rc', rc);
       drop.querySelector('.rar').textContent = `${rn} drop · week ${o.w}`; drop.querySelector('h2').textContent = o.name; drop.querySelector('p').textContent = o.line + ' Drag it to turn it.';
-      document.getElementById('dropMV').setAttribute('src', o.model); };
+      const mv = document.getElementById('dropMV'); mv.setAttribute('src', o.model); mv.setAttribute('alt', `${o.name}, a 3D model from week ${o.w}. Drag to turn it.`); };
+    { const o0 = ITEMS[legs[d]]; if (o0) document.getElementById('dropMV').setAttribute('alt', `${o0.name}, a 3D model from week ${o0.w}. Drag to turn it.`); }
     document.getElementById('dropNext').textContent = 'Next rare drop';
     document.getElementById('dropNext').addEventListener('click', () => { d = (d + 1) % legs.length; show(); });
     document.getElementById('dropInspect').addEventListener('click', e => open(legs[d], e.currentTarget));
@@ -90,7 +91,8 @@ ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}
   if (rfil) rfil.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = b.dataset.r;
     rfil.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
     host.querySelectorAll('.slot').forEach(sl => sl.classList.toggle('dim', !!r && sl.dataset.r !== r));
-    if (log) log.querySelectorAll('li').forEach((li, i) => li.classList.toggle('dim', !!r && ITEMS[i].r !== r)); });
+    if (log) log.querySelectorAll('li').forEach((li, i) => li.classList.toggle('dim', !!r && ITEMS[i].r !== r));
+    const cc = document.getElementById('bagCount'); if (cc) cc.textContent = `${r ? ITEMS.filter(o => o.r === r).length : ITEMS.length} / ${ITEMS.length}`; });
   if (log) log.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i, b); });
   $('m3d').addEventListener('click', () => { mode = '3d'; loadMV(); render(); });
   $('mPics').addEventListener('click', () => { mode = 'pics'; render(); });

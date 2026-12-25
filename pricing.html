@@ -165,9 +165,10 @@
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #121316; }</style>
 <link rel="stylesheet" href="mobile.css?v=3" />
-<link rel="stylesheet" href="paper-theme.css?v=4" />
-<link rel="stylesheet" href="brand-theme.css?v=7" />
-<link rel="stylesheet" href="navbar.css?v=10" />
+<link rel="stylesheet" href="paper-theme.css?v=5" />
+<link rel="stylesheet" href="brand-theme.css?v=12" />
+<link rel="stylesheet" href="navbar.css?v=21" />
+<style>body::after{content:"";position:fixed;inset:0;z-index:350;pointer-events:none;background:url(images/grain.webp) 0 0/128px 128px repeat;opacity:.015}</style>
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -181,7 +182,7 @@
     <a class="l" href="index.html#extras">Extras</a>
     <a class="l" href="index.html#about">About</a>
     <a class="l" href="contact.html">Contact</a>
-    <a class="btn" href="resume/Anish_Goel_Resume.pdf?v=2" target="_blank" rel="noopener">Résumé</a>
+    <a class="btn" href="resume/Anish_Goel_Resume.pdf?v=3" target="_blank" rel="noopener">Résumé</a>
   </div>
 </header>
 
@@ -288,7 +289,7 @@
       </div>
       <div class="card">
         <b>Rather go direct?</b>
-        <div class="direct"><button class="btn" type="button" id="copy">Copy my email <span>anishgoel.design@gmail.com</span></button></div>
+        <div class="direct"><button class="btn" type="button" id="copy">Copy my email <span>the.kathakrit@gmail.com</span></button></div>
       </div>
     </aside>
   </div>
@@ -314,7 +315,7 @@ addEventListener('scroll', () => root.classList.toggle('scrolled', scrollY > 40)
 
 $('#copy').addEventListener('click', e => {
   const b = e.currentTarget, s = b.querySelector('span'), was = s.textContent;
-  (navigator.clipboard ? navigator.clipboard.writeText(TO) : Promise.reject()).then(() => { s.textContent = 'Copied'; }, () => { s.textContent = 'Select it: ' + TO; });
+  (navigator.clipboard ? navigator.clipboard.writeText('the.kathakrit@gmail.com') : Promise.reject()).then(() => { s.textContent = 'Copied'; }, () => { s.textContent = 'Select it: the.kathakrit@gmail.com'; });
   setTimeout(() => { s.textContent = was; }, 2200);
 });
 
@@ -369,7 +370,7 @@ form.addEventListener('submit', async e => {
 });
 })();
 </script>
-<script src="mobile.js?v=6"></script>
+<script src="mobile.js?v=6" defer></script>
 <script src="brand-bg.js?v=3" defer></script>
 </body>
 </html>

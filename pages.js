@@ -187,14 +187,7 @@ const PAGES = {
 
   ecgc: {
     meta: [['Role', 'Voice actor, Kavir Acharya'], ['Character', 'The lead'], ['Status', 'In production']],
-    sections: [
-      { h: 'The role', big: 'I voice Kavir Acharya, the main character of Extra Credit Ghost Club, an animated show now in production.' },
-      { h: 'What goes into it', list: [
-        'Voicing the lead across episodes.',
-        'Building Kavir\'s voice, tone and emotional range.',
-        'Recording and performance sessions.',
-        'Working with the production team on direction and delivery.' ] },
-    ],
+    sections: [],
     after: [{ h: 'Skills', tools: ['Voice acting', 'Character performance', 'Audio production'] }],
     links: [{ label: 'See it on IMDb', href: 'https://www.imdb.com/title/tt39928509/' }, { label: 'See it on Instagram', href: 'https://www.instagram.com/p/DWRDce3ADoU/' }],
   },

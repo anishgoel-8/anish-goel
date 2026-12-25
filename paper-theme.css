@@ -1,20 +1,20 @@
 /* Shared look for the older pages (portfolios, pricing, contact, the Rhino page):
-   their own dark layouts, with the site's fonts and nav. */
+   their own layouts, with the studio's three fonts, warm dark ground and nav. */
 @font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-fe3a28.woff2) format("woff2");font-weight:300 900;font-display:swap}
-@font-face{font-family:"Jakarta";src:url(fonts/jakarta-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--font:"Fraunces",Georgia,serif;--hand:"Anish Hand",cursive;--bg:#121316}
-html{background:#121316!important}
-#abyss{background:#121316!important}
-h1:not(.alike){font-family:var(--hand)!important;font-weight:400!important;letter-spacing:0!important;line-height:1.02!important;font-size:clamp(56px,7vw,112px)!important}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Fragment Mono";src:url(fonts/fragment-mono.woff2) format("woff2");font-display:swap}
+:root{--font:"Newsreader",Georgia,serif;--hand:"Anish Hand",cursive;--mono:"Fragment Mono",ui-monospace,Menlo,monospace;--bg:#17130f}
+html{background:#17130f!important}
+#abyss{background:#17130f!important}
+h1:not(.alike){font-family:var(--font)!important;font-weight:500!important;letter-spacing:-.03em!important;line-height:.98!important;font-size:clamp(56px,7vw,112px)!important}
 @media (max-width:760px){h1:not(.alike){font-size:clamp(48px,14vw,64px)!important}}
-.nav{position:fixed!important;transform:none!important;background:rgba(17,18,22,.85)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)!important}
+.nav{position:fixed!important;transform:none!important;background:rgba(23,19,15,.9)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(228,225,214,.08)!important}
 .nav .me-link{font:400 28px var(--hand)!important}
 .nav .l[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 @media (max-width:760px){
   .nav .l{display:none!important}
-  .mtab{left:10px!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;height:62px!important;border-radius:20px!important;padding:5px!important;
-    background:rgba(24,22,20,.9)!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 30px -10px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.08)!important;border:0!important}
-  .mtab a{color:#aaa49a!important;border-radius:15px!important;font:600 12px var(--font)!important}
-  .mtab a[aria-current]{background:rgba(255,255,255,.1)!important;color:#fff!important}
+  .mtab{left:0!important;right:0!important;bottom:0!important;height:62px!important;border-radius:18px 18px 0 0!important;padding:4px 6px!important;background:#17130f!important;box-shadow:0 -1px 0 rgba(228,225,214,.16)!important;border:0!important}
+  .mtab a{color:#b3aa9c!important;border-radius:12px!important;font:500 12px var(--font)!important}
+  .mtab a[aria-current]{background:#241d17!important;color:#e4e1d6!important}
 }
