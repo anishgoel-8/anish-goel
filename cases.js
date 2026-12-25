@@ -89,7 +89,7 @@ const CASES = {
     "hook": "Sing along in the script you actually read.",
     "sub": "An app for Windows and Android that follows your Spotify. It shows the lyrics in time, fills them word by word, and writes Hindi and other scripts in Roman letters.",
     "reel": {
-      "img": "lyricwave/brand-lockup.jpg",
+      "img": "lyricwave/app-desk.jpg",
       "bg": "#1d0b05"
     },
     "part": [

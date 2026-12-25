@@ -1,5 +1,12 @@
 /* descriptions for project pictures that have no caption of their own (read by screen readers and search engines) */
 window.IMGALT={
+"lyricwave/scene-visual.webp":"Lyric Wave on a phone in the Visual scene, playing Rock Your Body",
+"lyricwave/scene-sleeve.webp":"Lyric Wave on a phone in the Vinyl Sleeve scene, playing Rock Your Body",
+"lyricwave/scene-editorial.webp":"Lyric Wave on a phone in the Editorial scene, playing Rock Your Body",
+"lyricwave/scene-poster.webp":"Lyric Wave on a phone in the Poster scene, playing Rock Your Body",
+"lyricwave/scene-marquee.webp":"Lyric Wave on a phone in the Marquee scene, playing Rock Your Body",
+"lyricwave/scene-spotlight.webp":"Lyric Wave on a phone in the Spotlight scene, playing Rock Your Body",
+"lyricwave/brand-lockup.webp":"Lyric Wave logo: a red cassette icon beside the name in English and Hindi",
 "buko/poster.webp":"Buko Break render: a coconut-headed character standing on a green field with fruit scattered around",
 "buko/blender-2.webp":"The Buko Break character being modelled in Blender, with the shader node editor open",
 "buko/sketch-3.webp":"Pencil sketch of the coconut character with notes on the drink sitting in a coconut",
