@@ -155,6 +155,12 @@ const CASES = {
         ]
       },
       {
+        "tag": "Glasses",
+        "claim": "A cassette playing in your view.",
+        "desc": "On Meta’s display glasses there are no buttons to look at. Pinch to pause, swipe to change song, or flip the tape to see what the line means.",
+        "widget": "lw-glasses"
+      },
+      {
         "tag": "Brand",
         "claim": "Old Hindi songs lived on tape.",
         "desc": "So the app borrows the bright colours and fat letters of their J-cards.",

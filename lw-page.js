@@ -338,6 +338,70 @@ function player(host) {
   });
 }
 (window.WIDGETS = window.WIDGETS || {})['lyric-wave'] = player;
+// The glasses app itself (glass/view.js is the same file the glasses run) over a view. The display can only add light, so it is laid on with "screen".
+// Moving the pointer turns your head: the world moves, the lyrics don't. No sound and no sign-in here.
+const GSONGS = [{ id: 'g-pankh', name: 'Pankh', artists: ['Seedhe Maut'], album: 'Bayaan', durationMs: 228000, art: 'images/jcard/pankh.jpg' }, { id: 'g-xmas', name: 'All I Want for Christmas Is You', artists: ['Mariah Carey'], album: 'Merry Christmas', durationMs: 241106, xmas: true }, { ...SONG, art: SONG.cover }];
+const need = src => new Promise((res, rej) => { if (document.querySelector('script[src="' + src + '"]')) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+const gcss = `
+@font-face { font-family: "Lobster"; src: url(fonts/lobster-400.woff2) format("woff2"); font-display: swap; }
+.lwg { margin-top: 30px; }
+.lwg-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #0b0a10; isolation: isolate; }
+.lwg-world { position: absolute; inset: -5%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); } .lwg-world canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lwg .gv { position: absolute; right: 7%; top: 4%; height: 92%; aspect-ratio: 1; mix-blend-mode: screen; } .lwg .gv:focus-visible { outline: 2px solid rgba(255, 240, 204, .8); outline-offset: -2px; border-radius: 12px; }
+.lwg .gv svg { max-width: none; } .lwg .gv p, .lwg .gv span, .lwg .gv b { max-width: none; color: inherit; } .lwg .gv .gv-now span.on { color: var(--lit); }
+.lwg-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; margin-top: 16px; }
+.lwg-set { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.lwg-set button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 17px; border-radius: 999px; font: 700 15px/1 "Mukta", sans-serif; color: rgba(255, 240, 204, .88); cursor: pointer; transition: background .15s, transform .1s; } .lwg-set button:hover { background: rgba(255, 255, 255, .1); } .lwg-set button:active { transform: scale(.96); } .lwg-set button:focus-visible { outline: 2px solid ${AMBER}; outline-offset: 2px; }
+.lwg-set button[aria-pressed="true"] { background: ${AMBER}; color: ${NIGHT}; } .lwg-set svg { width: 15px; height: 15px; flex: none; }
+@media (max-width: 760px) { .lwg-stage { aspect-ratio: 1 / 1.12; } .lwg .gv { right: 2%; left: 2%; top: auto; bottom: 1%; height: auto; width: 96%; } .lwg-bar { flex-direction: column; align-items: stretch; } .lwg-set { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .lwg-set button { padding: 0 6px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .lwg-world { transition: none; } }`;
+// a view with everything slightly out of focus, as it is when your eyes are on the words
+function drawView(cv, kind) {
+  const W = cv.width = 1200, H = cv.height = 675, g = cv.getContext('2d'); let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647, sky = (...c) => { const k = g.createLinearGradient(0, 0, 0, H); c.forEach(([o, v]) => k.addColorStop(o, v)); g.fillStyle = k; g.fillRect(0, 0, W, H); };
+  const soft = (px) => { g.filter = px ? 'blur(' + px + 'px)' : 'none'; }, disc = (x, y, R, c, a) => { g.globalAlpha = a; const k = g.createRadialGradient(x, y, 0, x, y, R); k.addColorStop(0, c); k.addColorStop(.82, c); k.addColorStop(1, 'transparent'); g.fillStyle = k; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.globalAlpha = 1; };
+  if (kind === 'street') {
+    sky([0, '#0d1226'], [.45, '#2a2140'], [.62, '#5a3340'], [.63, '#17131f'], [1, '#0a0910']);
+    soft(5); for (let side = 0; side < 2; side++) for (let i = 0; i < 7; i++) { const w = 190 - i * 20, x = side ? W - 40 - i * 62 - w * .4 : 40 + i * 62 - w * .6, h = 560 - i * 62, y = 430 - h + i * 8; g.fillStyle = 'rgb(' + [20 + i * 5, 19 + i * 3, 34 + i * 5] + ')'; g.fillRect(x, y, w, h); for (let k = 0; k < 26 - i * 2; k++) if (r() > .35) { g.fillStyle = ['rgba(255,200,120,.75)', 'rgba(255,226,170,.6)', 'rgba(150,190,255,.45)'][k % 3]; g.fillRect(x + 12 + r() * (w - 34), y + 16 + r() * (h - 60), 9 - i * .7, 13 - i); } }
+    g.fillStyle = '#15121c'; g.beginPath(); g.moveTo(470, 425); g.lineTo(730, 425); g.lineTo(1260, H); g.lineTo(-60, H); g.fill();
+    soft(2); const C = ['#ffb35c', '#ff5a4a', '#ffe0a0', '#7fb4ff', '#ff8a5a', '#6fe0b0']; for (let i = 0; i < 46; i++) { const d = r(), x = 600 + (r() - .5) * (260 + d * 1100), y = 420 - r() * 70 - d * 90; disc(x, y, 7 + d * 24, C[i % 6], (x > 560 && x < 1130 ? .1 : .24) + r() * .16); }
+    soft(9); for (let i = 0; i < 26; i++) { const x = 600 + (r() - .5) * 900, y = 450 + r() * 190; g.globalAlpha = .14 + r() * .2; g.fillStyle = C[i % 6]; g.fillRect(x, y, 10 + r() * 20, 40 + r() * 90); } g.globalAlpha = 1;
+  } else if (kind === 'snow') {
+    sky([0, '#16233f'], [.5, '#3d5275'], [.62, '#5a6d8c'], [1, '#33435f']);
+    const pine = (x, y, h, c) => { g.fillStyle = c; for (let k = 0; k < 6; k++) { const t = k / 6, w = h * (.1 + t * .24), yy = y - h + t * h * .9; g.beginPath(); g.moveTo(x, yy - h * .07); g.quadraticCurveTo(x + w * .5, yy + h * .1, x + w, yy + h * .19); g.lineTo(x - w, yy + h * .19); g.quadraticCurveTo(x - w * .5, yy + h * .1, x, yy - h * .07); g.fill(); } };
+    soft(6); for (let i = 0; i < 26; i++) pine(i * 50 + r() * 30, 420 + r() * 14, 120 + r() * 70, 'rgb(' + [44 + r() * 10, 62 + r() * 10, 88] + ')');
+    soft(4); g.fillStyle = '#5d7091'; g.beginPath(); g.moveTo(0, 415); g.quadraticCurveTo(420, 380, 700, 418); g.quadraticCurveTo(1000, 440, W, 405); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+    for (const [x, h] of [[90, 380], [235, 300], [1010, 330], [1130, 440], [880, 240]]) pine(x, 505 - (h < 310 ? 30 : 0), h, h > 320 ? '#101d2b' : '#1c2d3f');
+    soft(12); g.fillStyle = '#42536f'; g.beginPath(); g.moveTo(560, 424); g.quadraticCurveTo(690, 500, 360, H); g.lineTo(860, H); g.quadraticCurveTo(790, 500, 610, 424); g.fill();
+    soft(10); for (const [x, y] of [[300, 372], [905, 380]]) { disc(x, y, 120, '#ffb45e', .16); disc(x, y, 26, '#ffd9a0', .8); }
+    soft(1.5); for (let i = 0; i < 150; i++) disc(r() * W, r() * H, 1.5 + r() * r() * 9, '#dfe9fb', .16 + r() * .3);
+  } else {
+    sky([0, '#23264f'], [.3, '#6b3a5c'], [.52, '#a8553f'], [.64, '#c07a45'], [1, '#4a2834']);
+    soft(16); disc(300, 400, 50, '#ffe2a0', .9); disc(300, 400, 170, '#ffb870', .28);
+    [['#a45f70', 432, 34], ['#74455f', 474, 46], ['#48304a', 532, 54], ['#231b2e', 602, 40]].forEach(([c, y, a], k) => { soft(7 - k); g.fillStyle = c; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 12) g.lineTo(x, y + Math.sin(x / (170 - k * 18) + k * 2.1) * a * .6 + Math.sin(x / 61 + k) * a * .18); g.lineTo(W, H); g.fill(); });
+    soft(3); g.strokeStyle = '#191320'; g.lineWidth = 3; for (let i = 0; i < 90; i++) { const x = r() * W, h = 40 + r() * 90; g.beginPath(); g.moveTo(x, H); g.quadraticCurveTo(x + 8, H - h * .6, x + (r() - .3) * 40, H - h); g.stroke(); }
+  }
+  soft(0);
+}
+WIDGETS['lw-glasses'] = host => {
+  if (!document.getElementById('lwg-css')) { const st = document.createElement('style'); st.id = 'lwg-css'; st.textContent = gcss; const ln = document.createElement('link'); ln.rel = 'stylesheet'; ln.href = 'glass/view.css'; document.head.append(ln, st); }
+  const a = d => '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  host.innerHTML = `<div class="lwg"><div class="lwg-stage"><div class="lwg-world"><canvas aria-hidden="true"></canvas></div><div class="lwg-hud" tabindex="0" role="region" aria-label="J-Card on Meta glasses. Enter pauses, left and right change the song, up flips to the meaning."></div></div>
+    <div class="lwg-bar"><div class="lwg-set" role="group" aria-label="Neural Band gestures"><button type="button" data-k="ArrowLeft" aria-label="Swipe left">${a('M7.5 2.5 4 6l3.5 3.5')}Swipe</button><button type="button" data-k="Enter">Pinch</button><button type="button" data-k="ArrowUp">${a('M2.5 7.5 6 4l3.5 3.5')}Flip</button><button type="button" data-k="ArrowRight" aria-label="Swipe right">Swipe${a('M4.5 2.5 8 6l-3.500 3.500')}</button></div>
+    <div class="lwg-set" role="group" aria-label="What you are looking at"><button type="button" data-v="street" aria-pressed="true">Street</button><button type="button" data-v="snow" aria-pressed="false">Snow</button><button type="button" data-v="dusk" aria-pressed="false">Sunset</button></div></div></div>`;
+  const $ = q => host.querySelector(q), cv = $('canvas'), stage = $('.lwg-stage'), world = $('.lwg-world'), hud = $('.lwg-hud');
+  let k = 0, pos = 0, at = 0, on = false, auto = true, seen = false, lines = [], shift = 0, id = 0, V = null, end = 0; const now = () => pos + (on ? performance.now() - at : 0);
+  const run = v => { if (v === on) return; pos = now(); at = performance.now(); on = v; clearInterval(end); if (v) end = setInterval(() => { if (now() > GSONGS[k].durationMs) song(k + 1); }, 1000); };
+  function song(n) { k = (n + GSONGS.length) % GSONGS.length; const s = GSONGS[k], me = ++id; lines = []; shift = 0; pos = 0; at = performance.now(); V.track({ name: s.name, artist: s.artists[0], art: s.art, dur: s.durationMs, xmas: s.xmas });
+    engine().then(() => window.LyricWave.getLyrics(s)).then(r => { if (!r || r.kind !== 'synced' || !r.lines.length) throw 0; return r.lines; }).catch(() => FALLBACK.lines).then(L => { if (me !== id) return; lines = L.filter(l => !l.interlude).map(l => ({ t: l.t, text: l.roman || l.orig || '', orig: l.orig })).filter(l => l.text); const f = lines[s.xmas ? 5 : 0]; pos = f ? Math.max(0, f.t - 2200) : 0; at = performance.now(); if (V.side() === 'B') meaning().catch(() => {}).then(() => { if (me === id) V.lines(lines); }); V.lines(lines); }); }
+  const meaning = async () => { if (lines.some(l => l.en)) return true; await need('glass/langs.js'); const L = lines, e = await Langs.translate(L.map(l => l.orig || l.text)); L.forEach((l, i) => { if (e[i] && e[i].toLowerCase() !== l.text.toLowerCase()) l.en = e[i]; }); return L.some(l => l.en); };
+  const view = v => { host.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); drawView(cv, v); }; view('street');
+  need('glass/view.js').then(() => { V = GlassView(hud, { now, playing: () => on, shift: () => shift, nudge: ms => { shift += ms; }, meaning, toggle() { run(!on); auto = on; }, skip: d => { song(k + d); if (!on) { run(true); auto = true; V.sync(); } } }); on = seen; at = performance.now(); song(0); });
+  new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (!V) return; if (seen && auto) run(true); else if (!seen) run(false); V.sync(); }), { threshold: .3 }).observe(stage);
+  host.addEventListener('click', e => { const b = e.target.closest('.lwg-bar button'); if (!b || !V) return; if (b.dataset.v) view(b.dataset.v); else V.key(b.dataset.k); });
+  hud.addEventListener('keydown', e => { if (V && !e.repeat && V.key(e.key)) e.preventDefault(); });
+  stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = stage.getBoundingClientRect(); world.style.transform = 'translate(' + (((r.left - e.clientX) / r.width + .5) * 6).toFixed(2) + '%,' + (((r.top - e.clientY) / r.height + .5) * 5).toFixed(2) + '%)'; });
+  stage.addEventListener('pointerleave', () => { world.style.transform = ''; });
+};
 WIDGETS['lw-scripts'] = host => { host.innerHTML = `<div class="lws"><div><span>Original</span><b lang="hi">रात भर जागे हम</b></div><div class="on"><span>J-Card</span><b>Raat bhar jaage hum</b></div><div><span>Meaning</span><b>We stayed up all night</b></div></div>`; };
 WIDGETS['lw-brand'] = host => { host.innerHTML = `<div class="lwk">
   <svg class="lwk-tape" viewBox="0 0 900 440" role="img" aria-label="The J-Card logo drawn as a red cassette"><rect x="160" y="40" width="580" height="360" rx="26" fill="#d9232f"/><rect x="200" y="76" width="500" height="222" rx="12" fill="#fff0cc"/><text x="226" y="142" font-family="Rozha One" font-size="54" fill="#1d0b05">J-Card</text><path d="M200 172h500v14H200z" fill="#f7ab0a"/><rect x="290" y="190" width="320" height="92" rx="46" fill="#34140a"/><circle cx="340" cy="236" r="40" fill="#fff0cc"/><circle cx="340" cy="236" r="15" fill="#34140a"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(0 340 236)"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(60 340 236)"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(120 340 236)"/><circle cx="560" cy="236" r="40" fill="#fff0cc"/><circle cx="560" cy="236" r="15" fill="#34140a"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(0 560 236)"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(60 560 236)"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(120 560 236)"/><path d="M396 236q13-22 27 0t27 0 27 0 27 0" fill="none" stroke="#d9232f" stroke-width="7" stroke-linecap="round"/><path d="M290 400l22-62h276l22 62z" fill="#a81722"/><circle cx="372" cy="372" r="10" fill="#34140a"/><circle cx="528" cy="372" r="10" fill="#34140a"/></svg>
