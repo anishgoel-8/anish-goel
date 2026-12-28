@@ -2,19 +2,19 @@
    The same desk as the home page: warm umber ground, cream ink, vermilion for the studio, cobalt for links,
    Newsreader for everything you read, Fragment Mono only for tiny labels, the handwriting for asides.
    Everything is scoped under .kb, so the client sites and sample openings are untouched. */
-.kb{--bg:#17130f;--ink:#e4e1d6;--soft:#b3aa9c;--line:rgba(228,225,214,.14);--lamp:#ff7a45;--tide:#7c95ee;--acc:#ff7a45;--kb-orange:#ff5a1f;--kb-card:#211b16;--kb-ui:"Newsreader",Georgia,serif;--kb-mono:"Fragment Mono",ui-monospace,Menlo,monospace;--font:"Newsreader",Georgia,serif}
-html.kb{background:#17130f!important}
-html.kb body{font-family:"Newsreader",Georgia,serif}
-html.kb #abyss{background-color:#17130f!important;background-image:radial-gradient(70% 50% at 100% 0%,rgba(255,90,31,.06),transparent 70%),radial-gradient(rgba(228,225,214,.05) 1px,transparent 1.4px)!important;background-size:auto,16px 16px!important}
-.kb ::selection{background:#ff5a1f;color:#17130f}
+.kb{--bg:#121316;--ink:#ecebe7;--soft:#a7a6a1;--line:rgba(236,235,231,.14);--lamp:#ff7a45;--tide:#7c95ee;--acc:#ff7a45;--kb-orange:#e55a24;--kb-card:#1a1b1f;--kb-ui:"Archivo","Helvetica Neue",Arial,sans-serif;--kb-mono:"Archivo",sans-serif;--font:"Archivo","Helvetica Neue",Arial,sans-serif}
+html.kb{background:#121316!important}
+html.kb body{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+html.kb #abyss{background-color:#121316!important;background-image:radial-gradient(70% 50% at 100% 0%,rgba(229,90,36,.06),transparent 70%),radial-gradient(rgba(236,235,231,.05) 1px,transparent 1.4px)!important;background-size:auto,16px 16px!important}
+.kb ::selection{background:#e55a24;color:#121316}
 
 /* type: one serif for headings and reading, mono only for the small labels */
-.kb h1:not(.alike){font-family:"Newsreader",Georgia,serif!important;font-weight:500!important;letter-spacing:-.03em!important;line-height:.96!important;font-size:clamp(56px,7vw,112px)!important;font-stretch:normal!important}
+.kb h1:not(.alike){font-family:"Archivo","Helvetica Neue",Arial,sans-serif!important;font-weight:500!important;letter-spacing:-.03em!important;line-height:.96!important;font-size:clamp(56px,7vw,112px)!important;font-stretch:normal!important}
 .kb h1:not(.alike)::after{content:none!important}
-.kb .fh,.kb .howgo h2,.kb .say,.kb .done h2,.kb .ask h2,.ask.kb h2{font-family:"Newsreader",Georgia,serif!important;font-weight:500!important;letter-spacing:-.025em!important;font-stretch:normal!important}
+.kb .fh,.kb .howgo h2,.kb .say,.kb .done h2,.kb .ask h2,.ask.kb h2{font-family:"Archivo","Helvetica Neue",Arial,sans-serif!important;font-weight:500!important;letter-spacing:-.025em!important;font-stretch:normal!important}
 .kb .done h2{color:#ff7a45}
-.kb .card b,.kb .paths b,.kb .steps4 b,.kb .tier .amt b{font-family:"Newsreader",Georgia,serif!important;font-weight:500!important;font-stretch:normal!important;letter-spacing:-.02em!important}
-.kb legend,.kb .lab,.kb .tier .tn,.kb .kick,.kb .price-pill{font:400 12px/1.2 var(--kb-mono)!important;letter-spacing:.04em!important;text-transform:uppercase}
+.kb .card b,.kb .paths b,.kb .steps4 b,.kb .tier .amt b{font-family:"Archivo","Helvetica Neue",Arial,sans-serif!important;font-weight:500!important;font-stretch:normal!important;letter-spacing:-.02em!important}
+.kb legend,.kb .lab,.kb .tier .tn,.kb .kick,.kb .price-pill{font:400 12px/1.2 var(--kb-mono)!important;letter-spacing:.04em!important;text-transform:none}
 .kb legend,.kb .lab,.kb .kick{color:var(--soft)!important}
 .kb legend i{font:italic 400 14px/1 var(--kb-ui)!important;text-transform:none;letter-spacing:0}
 .kb .f label,.kb .note,.kb .status,.kb .fine,.kb .chips label,.kb .btn,.kb .lede,.kb p,.kb li{font-family:var(--kb-ui)!important}
@@ -23,12 +23,12 @@ html.kb #abyss{background-color:#17130f!important;background-image:radial-gradie
 
 /* surfaces: warm cards, hairlines, no glow */
 .kb .card,.kb .branch,.kb .done,.kb .steps4 li{background:var(--kb-card)!important;box-shadow:inset 0 0 0 1px var(--line)!important;border-radius:12px!important}
-.kb .pfnote,.kb .nego{background:rgba(255,90,31,.08)!important;box-shadow:inset 0 0 0 1px rgba(255,90,31,.35)!important;border-radius:10px!important}
+.kb .pfnote,.kb .nego{background:rgba(229,90,36,.08)!important;box-shadow:inset 0 0 0 1px rgba(229,90,36,.35)!important;border-radius:10px!important}
 
 /* buttons: printed blocks with soft corners. Cream first, vermilion on hover */
 .kb .btn{font-weight:600;border-radius:10px!important;white-space:nowrap}
-.kb .btn.solid,.kb .send .btn{background:#e4e1d6!important;color:#17130f!important;box-shadow:none!important}
-.kb .btn.solid:hover,.kb .send .btn:hover{background:#ff5a1f!important;color:#17130f!important}
+.kb .btn.solid,.kb .send .btn{background:#ecebe7!important;color:#121316!important;box-shadow:none!important}
+.kb .btn.solid:hover,.kb .send .btn:hover{background:#e55a24!important;color:#121316!important}
 .kb .btn:not(.solid):hover{box-shadow:inset 0 0 0 1.5px #ff7a45!important}
 .kb .direct .btn:hover span{color:var(--ink)}
 .kb .direct .btn{display:flex;gap:14px;min-width:0}
@@ -36,14 +36,14 @@ html.kb #abyss{background-color:#17130f!important;background-image:radial-gradie
 
 /* choices: selected = a cream page, like the ticked box on a form */
 .kb .paths label,.kb .chips label{position:relative;border-radius:10px!important}
-.kb .paths input:checked+label,.kb .chips input:checked+label{background:#e4e1d6!important;color:#17130f!important;box-shadow:none!important}
+.kb .paths input:checked+label,.kb .chips input:checked+label{background:#ecebe7!important;color:#121316!important;box-shadow:none!important}
 .kb .paths input:checked+label span{color:#4a3f34!important}
 .kb .paths label:hover,.kb .chips label:hover{box-shadow:inset 0 0 0 1.5px rgba(255,122,69,.6)!important}
 
 /* fields */
-.kb .f input,.kb .f textarea,.kb .f select{background-color:rgba(228,225,214,.04)!important;font-family:var(--kb-ui)!important;border-radius:10px!important}
-.kb .f input:focus,.kb .f textarea:focus,.kb .f select:focus{background-color:rgba(228,225,214,.07)!important;box-shadow:inset 0 0 0 2px #ff7a45!important}
-.kb .f select option{background:#211b16}
+.kb .f input,.kb .f textarea,.kb .f select{background-color:rgba(236,235,231,.04)!important;font-family:var(--kb-ui)!important;border-radius:10px!important}
+.kb .f input:focus,.kb .f textarea:focus,.kb .f select:focus{background-color:rgba(236,235,231,.07)!important;box-shadow:inset 0 0 0 2px #ff7a45!important}
+.kb .f select option{background:#1a1b1f}
 .kb :focus-visible{outline:2px solid #ff7a45!important;outline-offset:3px}
 .kb .ask,.ask.kb{background:var(--kb-card)!important;box-shadow:inset 0 0 0 1px var(--line),0 40px 90px -40px rgba(10,7,4,.8)!important}
 .kb .ask h2,.ask.kb h2{line-height:.98!important}
@@ -51,18 +51,18 @@ html.kb #abyss{background-color:#17130f!important;background-image:radial-gradie
 @media (max-width:860px){.kb .top{grid-template-columns:1fr!important;gap:16px!important}.kb .top .lede{max-width:none}}
 
 /* contact: the availability card is a page torn from the notebook, taped down */
-.kb aside .card.notebook{position:relative;background:repeating-linear-gradient(180deg,transparent 0 29px,rgba(23,19,15,.13) 29px 30px) 0 52px/100% calc(100% - 52px) no-repeat,#e4e1d6!important;color:#2a221b;border-radius:3px!important;padding:26px 24px 22px 44px!important;box-shadow:0 22px 40px -18px rgba(10,7,4,.75)!important;transform:rotate(-1deg)}
-.kb aside .card.notebook::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:1.5px;background:rgba(255,90,31,.55)}
-.kb aside .card.notebook::after{content:"";position:absolute;left:50%;top:-11px;width:90px;height:22px;margin-left:-45px;background:rgba(228,225,214,.5);transform:rotate(2deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.kb aside .card.notebook b{color:#17130f}
+.kb aside .card.notebook{position:relative;background:repeating-linear-gradient(180deg,transparent 0 29px,rgba(18,19,22,.13) 29px 30px) 0 52px/100% calc(100% - 52px) no-repeat,#ecebe7!important;color:#2a221b;border-radius:3px!important;padding:26px 24px 22px 44px!important;box-shadow:0 22px 40px -18px rgba(10,7,4,.75)!important;transform:rotate(-1deg)}
+.kb aside .card.notebook::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:1.5px;background:rgba(229,90,36,.55)}
+.kb aside .card.notebook::after{content:"";position:absolute;left:50%;top:-11px;width:90px;height:22px;margin-left:-45px;background:rgba(236,235,231,.5);transform:rotate(2deg);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.kb aside .card.notebook b{color:#121316}
 .kb aside .card.notebook p{color:#4a3f34!important;font:400 16px/30px var(--kb-ui)!important;margin:0!important}
 .kb aside .card.notebook .avail{font:400 30px/1.1 "Anish Hand",cursive!important;color:#d9480f!important;margin:2px 0 4px!important}
 @media (max-width:860px){.kb aside .card.notebook{transform:none}}
 
 /* the top bar is always dark on these pages, so its text is always light */
-.nav,.nav .me-link,.nav .btn{color:#e4e1d6!important}
+.nav,.nav .me-link,.nav .btn{color:#ecebe7!important}
 @media (min-width:821px){
-  html.kb #abyss::after{content:"";position:absolute;right:-6vw;bottom:-10vh;width:min(46vw,620px);aspect-ratio:1;background:#e4e1d6;opacity:.025;
+  html.kb #abyss::after{content:"";position:absolute;right:-6vw;bottom:-10vh;width:min(46vw,620px);aspect-ratio:1;background:#ecebe7;opacity:.025;
     -webkit-mask:url(images/brand/kathakrit-mark-orange.svg) center/contain no-repeat;mask:url(images/brand/kathakrit-mark-orange.svg) center/contain no-repeat;transform:rotate(-14deg)}
 }
 /* a computer already shows Résumé in the top bar, so the card doesn't repeat it */
@@ -70,22 +70,26 @@ html.kb #abyss{background-color:#17130f!important;background-image:radial-gradie
 
 /* pricing: three dark cards on the desk. A bevel on the top edge, a warm glow on the middle one, ticks in the lists, pill buttons */
 .kb .tiers{gap:20px!important;margin-top:44px}
-.kb .tier{background:linear-gradient(180deg,#251e18 0%,#1d1712 100%)!important;border-radius:22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(228,225,214,.1),0 34px 60px -34px rgba(10,7,4,.9)!important;color:var(--ink)}
-.kb .tier.sig{background:radial-gradient(120% 80% at 100% 0%,rgba(255,90,31,.2),transparent 58%),linear-gradient(180deg,#271e17 0%,#1d1712 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1.5px rgba(255,122,69,.55),0 40px 70px -34px rgba(255,90,31,.28),0 34px 60px -34px rgba(10,7,4,.9)!important}
+.kb .tier{background:linear-gradient(180deg,#251e18 0%,#1d1712 100%)!important;border-radius:22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(236,235,231,.1),0 34px 60px -34px rgba(10,7,4,.9)!important;color:var(--ink)}
+.kb .tier.sig{background:radial-gradient(120% 80% at 100% 0%,rgba(229,90,36,.2),transparent 58%),linear-gradient(180deg,#271e17 0%,#1d1712 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1.5px rgba(255,122,69,.55),0 40px 70px -34px rgba(229,90,36,.28),0 34px 60px -34px rgba(10,7,4,.9)!important}
 .kb .tier .tn{color:var(--soft)!important}
 .kb .tier.sig .tn{color:#ff8a5c!important}
 .kb .tier .amt b{color:#f4efe6;font-size:clamp(44px,4.4vw,66px)!important;line-height:.95}
 .kb .tier .amt span{color:var(--soft)}
-.kb .tier .what{color:#e4e1d6;font-size:17px}
+.kb .tier .what{color:#ecebe7;font-size:17px}
 .kb .tier ul{color:var(--soft)}
-.kb .tier .pick{border-radius:999px!important;background:#e4e1d6!important;color:#17130f!important;padding:0 24px;justify-content:center}
-.kb .tier.sig .pick{background:#ff5a1f!important;color:#17130f!important}
-.kb .tier .pick:hover{background:#ff7a45!important;color:#17130f!important}
+.kb .tier .pick{border-radius:999px!important;background:#ecebe7!important;color:#121316!important;padding:0 24px;justify-content:center}
+.kb .tier.sig .pick{background:#e55a24!important;color:#121316!important}
+.kb .tier .pick:hover{background:#ff7a45!important;color:#121316!important}
 .kb .price .fine,.kb.price .fine{margin-top:22px;max-width:62ch;color:var(--soft);font-size:16px;font-style:italic}
 /* the same row in every column lines up (name, price, words, list, button) */
 @media (min-width:901px){.kb .tiers{grid-template-rows:auto auto auto 1fr auto}.kb .tier{display:grid!important;grid-row:span 5;grid-template-rows:subgrid;align-content:start}.kb .tier .pick{align-self:end;justify-self:start}.kb .tier ul{align-content:start}}
 @media (max-width:900px){.kb .tiers{gap:16px!important}.kb .tier{padding:26px 22px 24px!important}.kb .tier .pick{width:100%;justify-content:center;white-space:nowrap}}
 /* dropdowns: the open list is dark with light text everywhere, never dark on dark */
 .kb select,.ask select,html.kb select{color-scheme:dark}
-.kb select option,.ask select option,html.kb select option{background:#211b16!important;color:#e4e1d6!important}
-.kb select option:checked,.ask select option:checked{background:#3a2e24!important;color:#fff!important}
+.kb select option,.ask select option,html.kb select option{background:#1a1b1f!important;color:#ecebe7!important}
+.kb select option:checked,.ask select option:checked{background:#2a2b30!important;color:#fff!important}
+/* redesign: flat cards, no glow */
+.sig{background:#1a1b1f!important;box-shadow:inset 0 0 0 1px rgba(229,90,36,.55)!important}
+.kb .card{transform:none!important;box-shadow:none!important}
+.kb .card .tape,.kb .tape{display:none!important}

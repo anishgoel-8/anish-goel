@@ -88,7 +88,7 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
     put(g, UI, 'Design', .14, WHITE, X0, y, FZ); put(g, UI, 'Prototype', .14, MUTED, X0 + .8, y, FZ); y -= .34;
     const d1 = rbox(PW, .012, .01, 0, LINE); d1.position.set(0, y, FZ); g.add(d1); y -= .2;
     put(g, UI, 'Frame', .1, MUTED, X0, y, FZ); y -= .18;
-    fit(put(g, HAND, p.name, .4, WHITE, X0, y, FZ, { depth: .07 }), PW - .4); y -= .52;
+    fit(put(g, UI, p.name, .36, WHITE, X0, y, FZ, { depth: .07 }), PW - .4); y -= .52;
     put(g, UI, 'Type', .1, MUTED, X0, y, FZ); y -= .19;
     const ty = `${p.label}, ${p.year}`; fit(put(g, UI, ty, .12, TXT, X0, y, FZ), PW - .4); y -= .3;
     if (p.award) {
@@ -275,15 +275,20 @@ export async function startSpace({ canvas, projects, onOpen, onEnd, onFocus }) {
 
   function tidyHomes() {
     const proj = pieces.filter(p => p.kind === 'project'), feat = pieces.filter(p => p.kind === 'feature'), title = pieces.find(p => p.kind === 'title');
-    const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 10.2, ch = 6, rows = Math.ceil(proj.length / cols);
+    const cols = camera.aspect < .9 ? 1 : camera.aspect < 1.4 ? 2 : 3, cw = 10.2, ch = 6;
+    // MYON and Cogniva lead: on wide screens they get their own row, a size up
+    const lead = cols >= 3 ? Math.min(2, proj.length) : 0, LS = 1.28, rest = proj.length - lead, rrows = Math.ceil(rest / cols), leadH = lead ? ch * LS : 0;
     const fcols = camera.aspect < .9 ? 2 : 4, fcw = 5.2, fch = 3.4, frows = Math.ceil(feat.length / fcols);
-    const totalH = 3 + rows * ch + 1.2 + frows * fch; let y = totalH / 2;
+    const totalH = 3 + leadH + rrows * ch + 1.2 + frows * fch; let y = totalH / 2;
     title.tidy = new THREE.Vector3(0, y - 1.4, 0); title.tscale = .85; y -= 3;
-    proj.forEach((p, i) => { const r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, proj.length - r * cols);
-      p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * cw, y - (r + .5) * ch, 0); p.tscale = 1; });
-    y -= rows * ch + 1.2;
+    proj.forEach((p, i) => {
+      if (i < lead) { p.tidy = new THREE.Vector3((i - (lead - 1) / 2) * cw * LS * .96, y - leadH / 2, 0); p.tscale = LS; return; }
+      const j = i - lead, r = Math.floor(j / cols), c = j % cols, inRow = Math.min(cols, rest - r * cols);
+      p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * cw, y - leadH - (r + .5) * ch, 0); p.tscale = 1; });
+    y -= leadH + rrows * ch + 1.2;
     feat.forEach((p, i) => { const r = Math.floor(i / fcols), c = i % fcols, inRow = Math.min(fcols, feat.length - r * fcols);
       p.tidy = new THREE.Vector3((c - (inRow - 1) / 2) * fcw, y - (r + .5) * fch, 0); p.tscale = .62; });
+    const rows = rrows + (lead ? LS : 0);
     const topH = 3 + rows * ch; // the title and the projects: what the first view fits
     if (cols === 1) return { w: cw * .92, h: 3.6 + ch * 1.4, cy: totalH / 2 - (3.6 + ch * 1.4) / 2 + .6 };   // phone: fill the width, pan down for more
     return { w: cols * cw, h: topH + 3.6, cy: totalH / 2 - topH / 2 + 1.1 };

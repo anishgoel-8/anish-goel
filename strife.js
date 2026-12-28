@@ -24,7 +24,7 @@ const css = `
   background: radial-gradient(circle, #ffd27a, #ff6a1f 40%, rgba(255, 60, 0, 0) 70%); opacity: calc(var(--p, 0) * var(--p, 0)); animation: sxPulse 2.6s ease-in-out infinite; mix-blend-mode: screen; }
 @keyframes sxPulse { 50% { transform: translate(-50%, -50%) scale(1.35); } }
 .sx-info { display: grid; gap: 14px; align-content: center; min-height: 260px; }
-.sx-info small { font: 700 11px/1 "Silkscreen", monospace; color: var(--gold); letter-spacing: .06em; }
+.sx-info small { font: 700 12px/1 "Silkscreen", monospace; color: var(--gold); letter-spacing: .06em; }
 .sx-info h3 { font-size: clamp(30px, 3vw, 46px); line-height: 1; font-weight: 900; font-stretch: 80%; letter-spacing: -.03em; margin: 0; }
 .sx-info p { margin: 0; color: var(--soft); font-size: 17px; line-height: 1.5; max-width: 38ch; }
 .sx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -454,7 +454,7 @@ html.sx-page .cs-beat:not(.cs-widget) img { box-shadow: 0 0 0 1px color-mix(in s
 .sx-lore { margin: 120px auto -40px; max-width: 900px; text-align: center; position: relative; }
 .sx-lore p { font-size: clamp(26px, 2.8vw, 44px); line-height: 1.12; font-weight: 800; font-stretch: 85%; letter-spacing: -.025em; text-wrap: balance; margin: 18px 0 0; }
 .sx-lore p em { font-style: normal; color: var(--kc); }
-.sx-lore small { font: 700 11px/1 "Silkscreen", monospace; letter-spacing: .08em; color: var(--kc); display: inline-flex; gap: 10px; align-items: center; }
+.sx-lore small { font: 700 12px/1 "Silkscreen", monospace; letter-spacing: .08em; color: var(--kc); display: inline-flex; gap: 10px; align-items: center; }
 .sx-lore small svg { width: 16px; height: 16px; }
 .sx-crown { padding: clamp(18px, 3vw, 36px); border-radius: 24px; background: radial-gradient(90% 90% at 30% 40%, color-mix(in srgb, var(--kc, #e0a64a) 16%, transparent), transparent 70%); transition: background .6s; box-shadow: inset 0 0 0 1px var(--line); }
 /* the team: the whole court, with the finished box */

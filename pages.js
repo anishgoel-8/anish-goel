@@ -163,10 +163,10 @@ const PAGES = {
   cogniva: {
     award: 'Honorary $2,000 scholarship, SCAD StartUp',
     meta: [['Role', 'UI design, visual identity, prototype, pitch'], ['Context', 'SCAD StartUp competition'], ['Team', '4 people']],
-    stats: [['1 in 4', 'seniors feel socially isolated in nursing homes'], ['3 in 4', 'nursing homes report critical staffing shortages'], ['$2,000', 'honorary scholarship awarded by the judges']],
+    stats: [['1 in 4', 'Americans 65 and older are socially isolated (National Academies, 2020)'], ['3 in 4', 'US nursing homes face moderate to high staff shortages (AHCA survey, 2023)']],
     sections: [
       { h: 'The gap', big: 'Staff don\'t have the time to give residents consistent, meaningful companionship.',
-        p: ['One in three seniors experience chronic loneliness. Limited human contact leads to emotional isolation, and isolation measurably harms mental and physical health. The technology to help existed, but nothing had made it feel personal, safe or social.'] },
+        p: ['Nearly a quarter of Americans 65 and older are socially isolated, and in nursing homes the people who could keep them company are stretched thin. Limited human contact leads to emotional isolation, and isolation measurably harms mental and physical health. The technology to help existed, but nothing had made it feel personal, safe or social.'] },
       { h: 'The product', p: ['Cogniva is an AI-powered social companion robot that learns a resident\'s interests, memories and routines, and uses them to help real connection happen.'],
         terms: [
           ['Life Link', 'Personal engagement based on the resident\'s interests, memories and routines.'],

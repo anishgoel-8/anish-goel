@@ -48,7 +48,7 @@
   .item .pic { border-radius: 20px !important; aspect-ratio: 4 / 3 !important; }
   .item .row1 { display: grid !important; grid-template-columns: 1fr; gap: 4px; margin-top: 14px !important; }
   .item h3 { font-size: 26px !important; }
-  .item .meta { order: -1; text-align: left !important; font: 700 10.5px/1 "Silkscreen", monospace !important; letter-spacing: .05em; color: var(--lamp) !important; text-transform: uppercase; }
+  .item .meta { order: -1; text-align: left !important; font: 700 10.5px/1 "Silkscreen", monospace !important; letter-spacing: .05em; color: var(--lamp) !important; text-transform:none; }
   .item p { font-size: 15.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
   /* ── home: about. The ID card lies flat, the work history opens on a tap ── */
@@ -132,7 +132,7 @@
   .pl-card .pl-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
   .pl-card .pl-pic.contain img { object-fit: contain; padding: 8%; }
   .pl-card .meta { display: grid; gap: 4px; padding: 14px 18px 16px; transition: opacity .3s; }
-  .pl-card small { font: 700 10px/1.2 "Silkscreen", monospace; letter-spacing: .05em; color: var(--lamp, #e9b44c); text-transform: uppercase; }
+  .pl-card small { font: 700 10px/1.2 "Silkscreen", monospace; letter-spacing: .05em; color: var(--lamp, #e9b44c); text-transform:none; }
   .pl-card b { font: 800 26px/1 "Archivo", sans-serif; font-stretch: 82%; letter-spacing: -.02em; }
   .pl-card em { justify-self: start; margin-top: 4px; font-style: normal; font-size: 12px; padding: 3px 9px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line, rgba(236, 228, 208, .2)); }
   .pl-ctl { position: relative; z-index: 200; display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 6px; }

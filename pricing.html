@@ -135,7 +135,7 @@
   .tier { display: flex; flex-direction: column; gap: 16px; padding: clamp(26px, 3vw, 40px); border-radius: 28px; background: rgba(12, 26, 31, .88); box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px -40px rgba(0, 0, 0, .8); transition: box-shadow .3s, transform .3s var(--ease); }
   .tier.sig { background: radial-gradient(120% 90% at 100% 0%, rgba(233, 180, 76, .18), transparent 60%), rgba(12, 26, 31, .92); }
   .tier.on { box-shadow: inset 0 0 0 2px var(--lamp), 0 40px 90px -40px rgba(0, 0, 0, .8); transform: translateY(-4px); }
-  .tier .tn { font: 700 13px/1 "Silkscreen", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  .tier .tn { font: 700 13px/1 "Silkscreen", monospace; letter-spacing: .08em; text-transform:none; color: var(--soft); }
   .tier.sig .tn, .tier.on .tn { color: var(--lamp); }
   .tier .amt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
   .tier .amt b { font-size: clamp(48px, 5vw, 76px); font-weight: 800; font-stretch: 80%; letter-spacing: -.035em; line-height: .9; }
@@ -161,14 +161,14 @@
   .card .btn { margin-top: 14px; height: 42px; padding: 0 18px; font-size: 15px; }
   @media (max-width: 1000px) { .tiers { grid-template-columns: 1fr; max-width: 620px; } .steps4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .steps4 { grid-template-columns: 1fr; } .nego { border-radius: 16px; align-items: flex-start; } .nego::before { margin-top: 7px; } }
-.fnote{margin:12px 0 0;font-size:13px;line-height:1.5;color:#b3aa9c}.fnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.fnote{margin:12px 0 0;font-size:13px;line-height:1.5;color:#a7a6a1}.fnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #121316; }</style>
-<link rel="stylesheet" href="mobile.css?v=3" />
-<link rel="stylesheet" href="paper-theme.css?v=5" />
-<link rel="stylesheet" href="brand-theme.css?v=12" />
-<link rel="stylesheet" href="navbar.css?v=22" />
+<link rel="stylesheet" href="mobile.css?v=4" />
+<link rel="stylesheet" href="paper-theme.css?v=6" />
+<link rel="stylesheet" href="brand-theme.css?v=14" />
+<link rel="stylesheet" href="navbar.css?v=23" />
 <style>body::after{content:"";position:fixed;inset:0;z-index:350;pointer-events:none;background:url(images/grain.webp) 0 0/128px 128px repeat;opacity:.015}</style>
 </head>
 <body>
@@ -305,7 +305,7 @@
   </div>
 </footer>
 
-<script src="cut.js?v=9"></script>
+<script src="cut.js?v=10"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -372,7 +372,7 @@ form.addEventListener('submit', async e => {
 });
 })();
 </script>
-<script src="mobile.js?v=8" defer></script>
+<script src="mobile.js?v=9" defer></script>
 <script src="brand-bg.js?v=3" defer></script>
 </body>
 </html>

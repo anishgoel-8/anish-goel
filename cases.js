@@ -269,13 +269,13 @@ const CASES = {
   cogniva: {
     kind: 'ux',
     hook: 'A robot that helps residents find each other.',
-    sub: 'An AI companion for nursing homes that learns a resident\'s interests, memories and routines. Our team of four won a $2,000 scholarship.',
+    sub: 'An AI companion for nursing homes that learns a resident\'s interests, memories and routines. Built by a team of four.',
     reel: { img: 'cogniva/4.jpg', bg: '#4b4b4b' },
     part: [['Role', 'UI design, identity, prototype, pitch'], ['Team', '4 people'], ['Context', 'SCAD StartUp competition'], ['Tools', 'Figma, Canva']],
     did: ['Designed the product UI in Figma.', 'Named it and built its identity.', 'Built a cardboard prototype for the judges.', 'Pitched it.'],
     beats: [
-      { tag: 'Problem', claim: 'Staff don\'t have time for company.', desc: 'One in three seniors feel chronically lonely, and isolation harms mental and physical health. Care staff are stretched too thin to sit and talk.',
-        nums: [['1 in 4', 'seniors feel isolated in nursing homes'], ['3 in 4', 'homes report critical staff shortages']] },
+      { tag: 'Problem', claim: 'Staff don\'t have time for company.', desc: 'Isolation harms mental and physical health, and nearly a quarter of Americans 65 and older are socially isolated. Care staff are stretched too thin to sit and talk.',
+        nums: [['1 in 4', 'Americans 65+ socially isolated (National Academies, 2020)'], ['3 in 4', 'US nursing homes short of staff (AHCA, 2023)']] },
       { tag: 'Solution', claim: 'Three ways to connect.', desc: 'Cogniva learns what each resident loves, then uses it three ways. Pick a mode and answer it the way a resident would.', widget: 'cogniva-modes' },
       { tag: 'Identity', claim: 'Warm, but clinical enough.', desc: 'The name, the palette and the type, for healthcare. Friendly enough for residents, calm enough for a care home.', img: 'cogniva/10.jpg' },
     ],
