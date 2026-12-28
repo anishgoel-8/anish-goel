@@ -114,3 +114,12 @@ nav.tabbar a{color:#a7a6a1}
   html[data-world]:not([data-world=paper]) body::before{content:"";position:fixed;left:0;right:0;top:0;height:60px;background:#121316;border-bottom:1px solid rgba(236,235,231,.08);z-index:399}
   html[data-world]:not([data-world=paper]) .fg-top,html[data-world]:not([data-world=paper]) .ar-top{top:60px}
 }
+/* round 2: desktop menu is plain words on the right of the top bar, no pill */
+@media (min-width:769px){
+  nav.tabbar{left:auto!important;right:24px!important;transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;gap:4px!important}
+  nav.tabbar a{background:transparent!important;padding:0 12px!important;color:#a7a6a1!important}
+  nav.tabbar a:hover{color:#ecebe7!important}
+  nav.tabbar a[aria-current]{color:#ecebe7!important;background:transparent!important}
+  nav.tabbar a[aria-current]::after{display:block!important;left:12px!important;right:12px!important;width:auto!important;margin:0!important;bottom:4px!important;height:2px!important;background:#e55a24!important}
+  nav.tabbar a[data-t=resume],nav.tabbar a[href^="resume/"]{color:#ef7a4c!important}
+}

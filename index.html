@@ -694,9 +694,30 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 @media (min-width:761px) and (max-width:1100px){.xgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}}
 /* redesign: the UX file keeps Grid, Free space and Go down; drawing tools and canvas colours are gone */
 .uxtools .tl:not([data-tool="move"]),.uxcv,.uxbar .uxsep{display:none!important}
+
+/* round 2: quiet card label, a spin hint, a richer best-work row, Extras with a little life */
+.w3-sub{display:block;font-size:13px;color:#a7a6a1;margin-bottom:4px}
+.w3-arena::after{content:"Drag or tap the card to spin it";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:13px;color:#7c7b77;white-space:nowrap;pointer-events:none}
+.best-grid{gap:20px}
+.bw{position:relative}
+.bw-big .bw-ph{aspect-ratio:4/3}
+.bw-big b{font-size:clamp(26px,2.4vw,34px)!important;letter-spacing:-.01em}
+.bw-big .bw-p{font-size:17px}
+.bw-ph{background:#0d0e10}
+.bw .bw-tx::after{content:"\2192";position:absolute;right:20px;bottom:20px;font-size:20px;color:#7c7b77;transition:transform .2s,color .2s}
+.bw:hover .bw-tx::after{transform:translateX(4px);color:#ecebe7}
+.bw-tx{padding-right:48px!important}
+.bw:hover{transform:translateY(-3px)}.bw{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,background-color .2s}
+.xgrid .x{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s!important}
+.xgrid .x:hover{transform:translateY(-4px) rotate(-.6deg)!important}
+.xgrid .x:nth-child(even):hover{transform:translateY(-4px) rotate(.6deg)!important}
+.xgrid .x .im{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.xgrid .x:hover .im{transform:scale(1.03)}
+.x .sites{font-family:var(--hand)!important;font-weight:400;font-size:clamp(28px,2.4vw,36px)!important;color:#ef7a4c}
+@media (prefers-reduced-motion:reduce){.bw:hover,.xgrid .x:hover{transform:none!important}}
+@media (max-width:760px){.w3-arena::after{content:"Tap the card to flip it";bottom:-2px}}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
-<link rel="stylesheet" href="navbar.css?v=23" />
+<link rel="stylesheet" href="navbar.css?v=24" />
 </head>
 <body class="mode-pick">
 <a class="skip" href="#ux">Skip to the work</a>
@@ -728,13 +749,13 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 <line x1="150" y1="140" x2="190" y2="112" stroke="#3f63d8" stroke-width="3"/><circle cx="190" cy="112" r="7" fill="#1e1e1e" stroke="#3f63d8" stroke-width="3"/><rect x="143" y="133" width="14" height="14" fill="#3f63d8"/></svg>
             <div class="w3-sheen" id="w3SheenA" aria-hidden="true"></div>
             
-            <div class="w3-face-bot"><div><h2>UX Design</h2></div></div>
+            <div class="w3-face-bot"><div><small class="w3-sub">5 projects</small><h2>UX Design</h2></div></div>
           </div>
           <div class="w3-face w3-back">
             <svg class="mk" viewBox="0 0 240 240" aria-hidden="true"><path d="M122.73081924577373 195.0Q107.1261378413524 195.0 93.86215864759427 189.34330299089726Q80.59817945383614 183.68660598179451 70.65019505851754 173.54356306892066Q60.702210663198954 163.4005201560468 55.14304291287386 149.74642392717814Q49.583875162548765 136.09232769830948 49.583875162548765 119.90247074122236Q49.583875162548765 103.71261378413523 54.94798439531859 89.96098829648894Q60.31209362808842 76.20936280884264 70.16254876462938 66.16384915474643Q80.01300390117035 56.118335500650204 93.27698309492848 50.5591677503251Q106.5409622886866 45.0 122.14564369310793 45.0Q137.75032509752924 45.0 150.13654096228868 50.266579973992194Q162.5227568270481 55.53315994798439 171.10533159947983 64.21326397919375Q179.68790637191154 72.89336801040312 183.39401820546163 83.23146944083224L159.79193758127437 94.5448634590377Q155.6957087126138 83.23146944083224 145.94278283485045 76.20936280884266Q136.1898569570871 69.18725617685305 122.14564369310793 69.18725617685305Q108.49154746423926 69.18725617685305 98.0559167750325 75.62418725617685Q87.62028608582574 82.06111833550065 81.86605981794537 93.37451235370611Q76.11183355006501 104.68790637191157 76.11183355006501 119.90247074122236Q76.11183355006501 135.11703511053315 82.06111833550065 146.52795838751626Q88.01040312093627 157.93888166449935 98.54356306892066 164.37581274382313Q109.07672301690506 170.81274382314695 122.73081924577373 170.81274382314695Q133.84915474642392 170.81274382314695 143.21196358907673 166.42392717815343Q152.5747724317295 162.03511053315992 158.23146944083226 153.94018205461637Q163.88816644993497 145.84525357607282 163.88816644993497 134.72691807542262V123.60858257477243L175.9817945383615 134.14174252275683H122.14564369310793V111.71001300390117H190.4161248374512V126.33940182054616Q190.4161248374512 143.11443433029908 184.7594278283485 155.98829648894667Q179.10273081924578 168.86215864759427 169.44733420026006 177.54226267880364Q159.79193758127437 186.222366710013 147.69830949284784 190.61118335500652Q135.6046814044213 195.0 122.73081924577373 195.0Z" fill="#ecebe7"/><path d="M106.0 96.0 L146.0 120 L106.0 144.0 Z" fill="#e55a24"/></svg>
             <div class="w3-sheen" id="w3SheenB" aria-hidden="true"></div>
             
-            <div class="w3-face-bot"><div><h2>Games</h2></div></div>
+            <div class="w3-face-bot"><div><small class="w3-sub">4 games</small><h2>Games</h2></div></div>
           </div>
           <div class="w3-edge-l" aria-hidden="true"></div><div class="w3-edge-r" aria-hidden="true"></div>
         </div>
@@ -1096,7 +1117,7 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
         keepGoing = true; } }
     renderFrame(); if (keepGoing) rafId = requestAnimationFrame(loop); }
   renderFrame();
-  arena.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; touched = true; dragging = true; target = null; vel = 0; lastX = downX = e.clientX; downT = e.timeStamp; arena.setPointerCapture && arena.setPointerCapture(e.pointerId); });
+  arena.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; touched = true; userSpun = true; dragging = true; target = null; vel = 0; lastX = downX = e.clientX; downT = e.timeStamp; arena.setPointerCapture && arena.setPointerCapture(e.pointerId); });
   // with a mouse you don't need to press: moving across the card spins it, a quick move flicks it, it settles when you stop
   let hoverX = null;
   let downX = 0, downT = 0;
@@ -1106,7 +1127,7 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
       // slow moves hold the card in 3D (it leans toward the pointer); a quick flick sideways spins it
       lean = ((e.clientX - r.left) / r.width - 0.5) * 22; tiltX = ((e.clientY - r.top) / r.height - 0.5) * -16;
       const now = e.timeStamp; if (hoverX !== null) { const dx = e.clientX - hoverX, sp = Math.abs(dx) / Math.max(1, now - hoverT);
-        if (sp > 1.1) { touched = true; target = null; vel = vel * .4 + dx * .28; wake(); } }
+        if (sp > 1.1) { touched = true; last = performance.now(); target = null; vel = vel * .4 + dx * .28; wake(); } }
       hoverX = e.clientX; hoverT = now; }
     renderFrame(); });
   arena.addEventListener('pointerleave', () => { hoverX = null; lean = 0; tiltX = 3; renderFrame(); });
@@ -1114,14 +1135,15 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
     if (e && e.type === 'pointerup' && e.pointerType !== 'mouse' && Math.abs(e.clientX - downX) < 8 && e.timeStamp - downT < 300) { vel = 0; spin(); return; }
     if (Math.abs(vel) < 0.4) { const nearest = Math.round(angle / 180) * 180; target = nearest + (nearest % 360 === 0 ? -8 : 8); } wake(); };
   arena.addEventListener('pointerup', release); arena.addEventListener('pointercancel', release);
-  const spin = () => { touched = true; const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake(); };
+  let userSpun = false;
+  const spin = () => { touched = true; userSpun = true; const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake(); };
   $('#w3SpinBtn').addEventListener('click', spin);
   // the card turns itself every few seconds so first-time visitors see both sides; it stops for good once someone spins it, and waits while it's hovered, focused, off screen or the tab is hidden
   { let over = false, seen = true, last = performance.now();
     arena.addEventListener('pointerenter', () => { over = true; }); arena.addEventListener('pointerleave', () => { over = false; last = performance.now(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(arena);
     const auto = setInterval(() => {
-      if (touched || RM) return clearInterval(auto);
+      if (userSpun || RM) return clearInterval(auto);
       if (over || !seen || document.hidden || dragging || target !== null || document.body.classList.contains('kl-wait') || stage.contains(document.activeElement)) { last = performance.now(); return; }
       if (performance.now() - last < 4200) return;
       last = performance.now(); const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake();
