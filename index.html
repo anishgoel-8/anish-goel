@@ -1131,9 +1131,9 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
     arena.addEventListener('pointerenter', () => { over = true; }); arena.addEventListener('pointerleave', () => { over = false; last = performance.now(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(arena);
     const auto = setInterval(() => {
-      if (userSpun || RM) return clearInterval(auto);
-      if (over || !seen || document.hidden || dragging || target !== null || document.body.classList.contains('kl-wait') || stage.contains(document.activeElement)) { last = performance.now(); return; }
-      if (performance.now() - last < 4200) return;
+      if (userSpun) return clearInterval(auto);
+      if (!seen || document.hidden || dragging || target !== null || document.body.classList.contains('kl-wait')) { last = performance.now(); return; }
+      if (performance.now() - last < 3500) return;
       last = performance.now(); const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake();
     }, 400); }
   // anywhere on the landing opens the side that is up (buttons and links keep their own job; a drag or flick is not a click; on phones a tap on the card flips it)
