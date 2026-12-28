@@ -334,7 +334,7 @@
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #121316; }</style>
 <link rel="stylesheet" href="mobile.css?v=3" />
-<link rel="stylesheet" href="navbar.css?v=22" />
+<link rel="stylesheet" href="navbar.css?v=21" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -348,7 +348,7 @@
     <a class="l" href="contact.html">Contact</a>
     <a class="l" href="portfolios.html">Portfolios</a>
     <a class="l" href="pricing.html">Pricing</a>
-    <a class="btn solid" href="resume/Anish_Goel_Resume.pdf?v=4" target="_blank" rel="noopener">Résumé</a>
+    <a class="btn solid" href="resume/Anish_Goel_Resume.pdf?v=3" target="_blank" rel="noopener">Résumé</a>
   </div>
 </header>
 
@@ -386,7 +386,6 @@ const id = window.PROJECT_ID || new URLSearchParams(location.search).get('p');
 const i = WORK.findIndex(p => p.id === id), p = WORK[i], main = $('#main');
 
 if (!p) {
-  location.replace('404.html');
   main.innerHTML = `<div class="wrap missing"><h1>Not here</h1><p class="pitch">That project doesn't exist. All of the work is on the home page.</p><div class="cta"><a class="btn solid" href="index.html#work">See all work</a></div></div>`;
 } else {
   const g = PAGES[p.id] || {}, next = WORK[(i + 1) % WORK.length];
