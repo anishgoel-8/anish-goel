@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Three directions for the redesign</title>
+<style>
+@font-face{font-family:"Archivo";src:url(fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Anish Hand";src:url(fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{background:#0b0b0d;color:#ecebe7;font:400 16px/1.5 "Archivo",system-ui,sans-serif;padding:32px 20px 80px}
+.intro{max-width:1240px;margin:0 auto 32px}
+.intro h1{font-size:28px;font-weight:500}
+.intro p{color:#a7a6a1;margin-top:8px;max-width:70ch}
+.opt{max-width:1240px;margin:0 auto 56px}
+.opt>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:12px}
+.opt>header b{font-size:20px;font-weight:500}
+.opt>header span{color:#a7a6a1;font-size:15px}
+.frame{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+/* shared mock structure */
+.m{--bg:#121316;--s1:#1a1b1f;--s2:#24252a;--ink:#ecebe7;--soft:#a7a6a1;--mute:#7c7b77;--line:rgba(236,235,231,.09);--acc:#e55a24;--ux:#7c95ee;--head:"Archivo",sans-serif;--hw:500;
+  background:var(--bg);color:var(--ink);font-family:"Archivo",sans-serif}
+.m .top{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 32px;border-bottom:1px solid var(--line)}
+.m .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.m .brand img{width:24px;height:24px}
+.m .brand span{font:400 26px/1 "Anish Hand",cursive}
+.m nav{display:flex;gap:28px;font-size:15px}
+.m nav a{color:var(--soft);text-decoration:none}
+.m nav a.on{color:var(--ink)}
+.m nav a.cv{color:var(--acc)}
+.m .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 32px 40px}
+.m .kicker{font-size:15px;color:var(--soft)}
+.m h2{font:var(--hw) clamp(40px,5vw,64px)/1.02 var(--head);letter-spacing:-.02em;margin-top:12px}
+.m .role{margin-top:16px;font-size:20px;color:var(--ink)}
+.m .role i{font-style:normal;color:var(--ux)}.m .role em{font-style:normal;color:var(--acc)}
+.m .hand{font:400 30px/1.1 "Anish Hand",cursive;color:var(--ux);margin-top:12px}
+.m .acts{display:flex;gap:12px;margin-top:28px}
+.m .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:10px;font-size:16px;text-decoration:none}
+.m .btn.p{background:var(--ink);color:var(--bg)}
+.m .btn.s{border:1px solid var(--line);color:var(--ink)}
+.m .card{justify-self:center;width:min(300px,100%);aspect-ratio:5/7;border-radius:20px;background:var(--s1);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;padding:24px}
+.m .card small{font-size:14px;color:var(--soft)}
+.m .card img{width:58%;justify-self:center;align-self:center}
+.m .card b{font:var(--hw) 28px/1.1 var(--head)}
+.m .best{padding:8px 32px 48px}
+.m .best h3{font:var(--hw) 22px/1.2 var(--head);margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline}
+.m .best h3 a{font:400 15px "Archivo",sans-serif;color:var(--soft);text-decoration:none}
+.m .grid{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:16px}
+.m .w{background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.m .w .ph{aspect-ratio:16/10;background:var(--s2);overflow:hidden}
+.m .w .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.m .w .tx{padding:16px 18px 18px}
+.m .w .tg{font-size:13px;color:var(--mute)}
+.m .w .tg.u{color:var(--ux)}.m .w .tg.g{color:var(--acc)}
+.m .w b{display:block;font:var(--hw) 20px/1.2 var(--head);margin-top:4px}
+.m .w p{font-size:15px;color:var(--soft);margin-top:6px;line-height:1.45}
+.m .grid .w:nth-child(n+3) .ph{aspect-ratio:4/3}
+.m .grid .w:nth-child(n+3) b{font-size:17px}
+/* B: keep Newsreader for headings */
+.mB{--head:"Newsreader",Georgia,serif;--hw:500}
+.mB h2{letter-spacing:-.01em}
+/* C: daylight, light paper */
+.mC{--bg:#f4f2ee;--s1:#ffffff;--s2:#e9e6e0;--ink:#121316;--soft:#55554f;--mute:#6f6e68;--line:rgba(18,19,22,.12);--acc:#c2451a;--ux:#3a5bd0}
+.mC .card{background:#121316;color:#ecebe7;border-color:#121316}.mC .card small{color:#a7a6a1}
+.mC .btn.p{background:#121316;color:#f4f2ee}
+@media (max-width:820px){.m .hero{grid-template-columns:1fr;padding:32px 20px}.m .card{width:240px}.m .grid{grid-template-columns:1fr 1fr}.m .top{padding:0 20px}.m nav{display:none}.m .best{padding:8px 20px 32px}}
+.note{max-width:1240px;margin:8px auto 0;color:#a7a6a1;font-size:15px}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Three directions for the redesign</h1>
+  <p>Same content in each: your name, the flip card, what you do, and the new best-work row under it. Only the colours and type change. Your logo kit colours (charcoal #121316, vermilion #E55A24) run through all three. Pick one, then I build the whole site in it on a preview.</p>
+</div>
+
+<!-- A -->
+<section class="opt"><header><b>A. Charcoal, one sans</b><span>What the review asked for. Archivo for everything, handwriting only for your name and one line.</span></header>
+<div class="frame"><div class="m">
+  <div class="top"><a class="brand" href="#"><img src="images/brand/kit/svg/kathakrit-mark.svg" alt=""><span>Anish Goel</span></a><nav><a class="on" href="#">Home</a><a href="#">UX</a><a href="#">Games</a><a href="#">Studio</a><a href="#">Contact</a><a class="cv" href="#">Résumé</a></nav></div>
+  <div class="hero"><div><p class="kicker">SCAD, Interactive Design and Game Development</p><h2>I tell stories</h2><p class="role"><i>UX designer</i> and <em>game developer</em></p><p class="hand">some you tap through</p><div class="acts"><a class="btn p" href="#">Open the UX file</a><a class="btn s" href="#">See the games</a></div></div>
+  <div class="card"><small>UX</small><img src="images/brand/ux-mark-transparent.svg" alt=""><b>UX Design</b></div></div>
+  <div class="best"><h3>Best work <a href="#">All projects</a></h3><div class="grid">
+    <a class="w" href="#"><div class="ph"><img src="images/myon/myon-product-mockup.webp" alt=""></div><div class="tx"><span class="tg u">UX</span><b>MYON</b><p>Figma to a live front end in 48 hours, Figbuild 2026</p></div></a>
+    <a class="w" href="#"><div class="ph"><img src="images/covers/cogniva-wide.webp" alt=""></div><div class="tx"><span class="tg u">UX</span><b>Cogniva</b><p>$2,000 SCAD StartUp award</p></div></a>
+    <a class="w" href="#"><div class="ph"><img src="images/dishcover/redesign/cover-image-1.webp" alt=""></div><div class="tx"><span class="tg u">UX</span><b>DishCover</b><p>European Product Design Award 2026</p></div></a>
+    <a class="w" href="#"><div class="ph"><img src="images/hooker/itch-banner.webp" alt=""></div><div class="tx"><span class="tg g">Game</span><b>Hooker</b><p>Unity platformer, team of four</p></div></a>
+  </div></div>
+</div></div></section>
+
+<!-- B -->
+<section class="opt"><header><b>B. Charcoal, your serif for headings</b><span>Same as A, but headings stay in Newsreader, the font you picked. Softer, more editorial.</span></header>
+<div class="frame"><div class="m mB">
+  <div class="top"><a class="brand" href="#"><img src="images/brand/kit/svg/kathakrit-mark.svg" alt=""><span>Anish Goel</span></a><nav><a class="on" href="#">Home</a><a href="#">UX</a><a href="#">Games</a><a href="#">Studio</a><a href="#">Contact</a><a class="cv" href="#">Résumé</a></nav></div>
+  <div class="hero"><div><p class="kicker">SCAD, Interactive Design and Game Development</p><h2>I tell stories</h2><p class="role"><i>UX designer</i> and <em>game developer</em></p><p class="hand">some you tap through</p><div class="acts"><a class="btn p" href="#">Open the UX file</a><a class="btn s" href="#">See the games</a></div></div>
+  <div class="card"><small>UX</small><img src="images/brand/ux-mark-transparent.svg" alt=""><b>UX Design</b></div></div>
+  <div class="best"><h3>Best work <a href="#">All projects</a></h3><div class="grid">
+    <a class="w" href="#"><div class="ph"><img src="images/myon/myon-product-mockup.webp" alt=""></div><div class="tx"><span class="tg u">UX</span><b>MYON</b><p>Figma to a live front end in 48 hours, Figbuild 2026</p></div></a>
+    <a class="w" href="#"><div class="ph"><img src="images/covers/cogniva-wide.webp" alt=""></div><div class="tx"><span class="tg u">UX</span><b>Cogniva</b><p>$2,000 SCAD StartUp award</p></div></a>
+    <a class="w" href="#"><div class="ph"><img src="images/dishcover/redesign/cover-image-1.webp" alt=""></div><div class="tx"><span class="tg u">UX</span><b>DishCover</b><p>European Product Design Award 2026</p></div></a>
+    <a class="w" href="#"><div class="ph"><img src="images/hooker/itch-banner.webp" alt=""></div><div class="tx"><span class="tg g">Game</span><b>Hooker</b><p>Unity platformer, team of four</p></div></a>
+  </div></div>
+</div></div></section>
+
+<!-- C -->
+<section class="opt"><header><b>C. Daylight</b><span>A light page in off-white with charcoal ink. The flip card stays dark so it pops. Most different from today.</span></header>
+<div class="frame"><div class="m mC">
+  <div class="top"><a class="brand" href="#"><img src="images/brand/kit/svg/kathakrit-mark.svg" alt=""><span>Anish Goel</span></a><nav><a class="on" href="#">Home</a><a href="#">UX</a><a href="#">Games</a><a href="#">Studio</a><a href="#">Contact</a><a class="cv" href="#">Résumé</a></nav></div>
+  <div class="hero"><div><p class="kicker">SCAD, Interactive Design and Game Development</p><h2>I tell stories</h2><p class="role"><i>UX designer</i> and <em>game developer</em></p><p class="hand">some you tap through</p><div class="acts"><a class="btn p" href="#">Open the UX file</a><a class="btn s" href="#">See the games</a></div></div>
+  <div class="card"><small>UX</small><img src="images/brand/ux-mark-transparent.svg" alt=""><b>UX Design</b></div></div>
+  <div class="best"><h3>Best work <a href="#">All projects</a></h3><div class="grid">
+    <a class="w" href="#"><div class="ph"><img src="images/myon/myon-product-mockup.webp" alt=""></div><div class="tx"><span class="tg u">UX</span><b>MYON</b><p>Figma to a live front end in 48 hours, Figbuild 2026</p></div></a>
+    <a class="w" href="#"><div class="ph"><img src="images/covers/cogniva-wide.webp" alt=""></div><div class="tx"><span class="tg u">UX</span><b>Cogniva</b><p>$2,000 SCAD StartUp award</p></div></a>
+    <a class="w" href="#"><div class="ph"><img src="images/dishcover/redesign/cover-image-1.webp" alt=""></div><div class="tx"><span class="tg u">UX</span><b>DishCover</b><p>European Product Design Award 2026</p></div></a>
+    <a class="w" href="#"><div class="ph"><img src="images/hooker/itch-banner.webp" alt=""></div><div class="tx"><span class="tg g">Game</span><b>Hooker</b><p>Unity platformer, team of four</p></div></a>
+  </div></div>
+</div></div></section>
+<p class="note">These are still pictures of the direction, not the finished site. The card will still flip and turn on its own, and on phones the menu stays at the bottom with icons.</p>
+</body>
+</html>
