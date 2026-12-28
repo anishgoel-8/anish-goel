@@ -89,8 +89,8 @@ const CASES = {
     "hook": "Sing along in the script you actually read.",
     "sub": "A Spotify lyrics player for Windows, Android and Meta glasses, named after the paper card in a cassette case where the lyrics were printed.",
     "reel": {
-      "img": "jcard/brand-lockup.jpg",
-      "bg": "#1d0b05"
+      "img": "jcard/logo-wave.jpg",
+      "bg": "#0c0c0e"
     },
     "part": [
       [
@@ -114,7 +114,7 @@ const CASES = {
       "Designed every screen and Scene.",
       "Built the lyrics engine.",
       "Wrote the Hindi and Punjabi to Hinglish converter.",
-      "Designed the cassette brand."
+      "Designed the logo and brand."
     ],
     "beats": [
       {
@@ -130,21 +130,25 @@ const CASES = {
         "widget": "lw-scripts"
       },
       {
-        "tag": "Timing",
-        "claim": "Each word lights up as it’s sung.",
-        "desc": "Lyrics that don’t match the song’s length are rejected. Slowed versions get stretched timing.",
-        "img": "jcard/app-phone.jpg",
-        "phone": true
+        "tag": "Scenes",
+        "claim": "Every word lands on the beat.",
+        "desc": "It swells as it’s sung, then shrinks for the next one. Ad-libs echo behind it.",
+        "widget": "lw-stage"
       },
       {
-        "tag": "Scenes",
-        "claim": "Every song gets a stage.",
-        "desc": "Colours come from the cover.",
-        "pairs": [["", "jcard/scene-desk.jpg"]]
+        "tag": "In the app",
+        "claim": "The cover paints the room.",
+        "desc": "The Don Toliver Scene on my second monitor.",
+        "pairs": [
+          [
+            "",
+            "jcard/scene-wide.jpg"
+          ]
+        ]
       },
       {
         "tag": "More Scenes",
-        "claim": "Six ways to see one line.",
+        "claim": "Six more ways to see one line.",
         "phones": [
           "jcard/scene-visual.jpg",
           "jcard/scene-sleeve.jpg",
@@ -162,23 +166,18 @@ const CASES = {
       },
       {
         "tag": "Brand",
-        "claim": "Old Hindi songs lived on tape.",
-        "desc": "So the app borrows the bright colours and fat letters of their J-cards.",
+        "claim": "The J is one bar of the sound wave.",
+        "desc": "The name comes from the card in a cassette case, where the lyrics were printed. The logo shows what the app does with them.",
         "widget": "lw-brand"
-      },
-      {
-        "tag": "Night",
-        "claim": "It puts you to sleep, then wakes you up.",
-        "desc": "The music fades out on a timer. In the morning, a mix starts quietly.",
-        "phones": [
-          "jcard/app-sleep-ask.jpg",
-          "jcard/app-wake.jpg"
-        ]
       },
       {
         "tag": "Also inside",
         "claim": "The rest of the player.",
         "cards": [
+          [
+            "Sleep and wake",
+            "Music fades out at night. A mix starts quietly in the morning."
+          ],
           [
             "Stats and Wrapped",
             "Any year, any time."
@@ -188,12 +187,8 @@ const CASES = {
             "Lyrics on one, cover on the other."
           ],
           [
-            "Phone and PC",
-            "Paired over Wi-Fi, no cloud."
-          ],
-          [
-            "Ear comfort",
-            "Softer sound for sharp earphones."
+            "Festive looks",
+            "Christmas, New Year and Diwali."
           ]
         ]
       }

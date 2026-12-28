@@ -1,9 +1,9 @@
-/* J-Card's page, in J-Card's own brand, Cassette: dark brown shell, mango for the word being sung, tape red, cream; Rozha One and Mukta.
+/* J-Card's page, in J-Card's own look: black, white, amber for the word being sung, Plus Jakarta Sans (Mukta for Hindi). The glasses part keeps that app's cassette.
    And the app itself, working on the page: a beat with widget: 'lyric-wave' gets a live player that runs a real
    song's synced lyrics (pulled by the J-Card engine from LRCLIB) on the song's own timing. No audio here. */
 (() => {
 const isLW = () => window.PROJECT_ID === 'lyricwave' || new URLSearchParams(location.search).get('p') === 'lyricwave';
-const AMBER = '#f7ab0a', NIGHT = '#1d0b05', INDIGO = '#d9232f', PLUM = '#8a2a12';
+const AMBER = '#f7ab0a', NIGHT = '#08080a', INDIGO = '#f7ab0a', PLUM = '#1c1c1f';
 // sound: the official video on YouTube plays the full song for everyone. Its intro shifts the song, so the lyrics need
 // YT_MAP: [video ms, album ms] pairs, tapped by ear through the song, since the video's cut runs at its own pace. Until it's set (open the page with ?calibrate=1), the
 // sound button stays hidden and the demo runs silent on the song's own timing.
@@ -23,12 +23,13 @@ const css = `
 @font-face { font-family: "Rozha One"; src: url(fonts/rozha-400.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Rozha One"; src: url(fonts/rozha-400-hindi.woff2) format("woff2"); unicode-range: U+0900-097F, U+200C-200D; font-display: swap; }
 @property --f { syntax: "<number>"; inherits: false; initial-value: 0; }
-html.lw-page { --bg: ${NIGHT}; --lamp: ${AMBER}; --raise: #34140a; --line: rgba(255, 255, 255, .12); }
+@font-face { font-family: "Jakarta LW"; src: url(fonts/jakarta-latin.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+html.lw-page { --lwf: "Jakarta LW", "Mukta", system-ui, sans-serif; --bg: ${NIGHT}; --lamp: ${AMBER}; --raise: #17171a; --line: rgba(255, 255, 255, .12); }
 html.lw-page body { background: ${NIGHT}; }
-html.lw-page #abyss { background: radial-gradient(60vmax 60vmax at -10% -10%, rgba(217, 35, 47, .55), transparent 60%), radial-gradient(55vmax 55vmax at 110% 30%, rgba(247, 171, 10, .32), transparent 60%), radial-gradient(50vmax 50vmax at 20% 110%, rgba(217, 35, 47, .28), transparent 60%), ${NIGHT}; }
-html.lw-page .cs-top h1, html.lw-page .cs-hook, html.lw-page .cs-beat h2, html.lw-page .cs-out, html.lw-page .cs-out *, html.lw-page .lwd { font-family: "Mukta", "Archivo", sans-serif; font-stretch: 100%; }
-html.lw-page .cs-top h1 { display: flex; align-items: center; gap: .22em; font-size: clamp(46px, 5.4vw, 92px); font-weight: 800; letter-spacing: -.045em; text-transform: lowercase; white-space: nowrap; }
-html.lw-page .cs-top h1 .lw-ic { width: .9em; height: .9em; flex: none; border-radius: 22%; box-shadow: 0 18px 50px -14px rgba(217, 35, 47, .9); }
+html.lw-page #abyss { background: radial-gradient(60vmax 60vmax at -10% -10%, rgba(245, 155, 12, .2), transparent 60%), radial-gradient(55vmax 55vmax at 110% 30%, rgba(120, 90, 255, .16), transparent 60%), radial-gradient(50vmax 50vmax at 20% 110%, rgba(245, 155, 12, .1), transparent 60%), ${NIGHT}; }
+html.lw-page .cs-top h1, html.lw-page .cs-hook, html.lw-page .cs-beat h2, html.lw-page .cs-out, html.lw-page .cs-out *, html.lw-page .lwd { font-family: var(--lwf); font-stretch: 100%; }
+html.lw-page .cs-top h1 { display: flex; align-items: center; gap: .22em; font-size: clamp(46px, 5.4vw, 92px); font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
+html.lw-page .cs-top h1 .lw-ic { width: .9em; height: .9em; flex: none; border-radius: 22%; box-shadow: 0 18px 50px -14px rgba(245, 155, 12, .9); }
 html.lw-page .cs-top h1 .lw-wm { --f: 0; padding-bottom: .12em; margin-bottom: -.12em; background: linear-gradient(90deg, ${AMBER} calc(var(--f) * 64%), #fff calc(var(--f) * 64%)); -webkit-background-clip: text; background-clip: text; color: transparent; transition: --f 1.6s cubic-bezier(.3, .7, .2, 1) .3s; }
 html.lw-page .cs-top h1.lit .lw-wm { --f: 1; }
 html.lw-page .cs-hook { font-weight: 800; letter-spacing: -.03em; }
@@ -38,9 +39,9 @@ html.lw-page .cs-reel, html.lw-page .cs-beat img { border-radius: 20px; }
 /* the lyrics fade out at the top and bottom edges, as in the app, so no line is ever sliced */
 .lwd-lyrics { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 78%, transparent 100%); }
 /* every desktop screenshot sits in an app window, lit from behind in the brand colours */
-html.lw-page .lw-win { position: relative; display: block; border-radius: 16px; overflow: hidden; background: #26100a;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 30px 80px -34px rgba(217, 35, 47, .75), 0 50px 110px -50px rgba(247, 171, 10, .55); }
-html.lw-page .lw-win .lw-bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; background: #34140a; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .06); }
+html.lw-page .lw-win { position: relative; display: block; border-radius: 16px; overflow: hidden; background: #101012;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .09), 0 30px 80px -34px rgba(245, 155, 12, .75), 0 50px 110px -50px rgba(247, 171, 10, .55); }
+html.lw-page .lw-win .lw-bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; background: #17171a; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .06); }
 html.lw-page .lw-win .lw-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } html.lw-page .lw-win .lw-bar i:nth-child(2) { background: #febc2e; } html.lw-page .lw-win .lw-bar i:nth-child(3) { background: #28c840; }
 html.lw-page .lw-win .lw-bar span { margin-left: 10px; font: 700 11px/1 "Mukta", sans-serif; color: rgba(255, 255, 255, .45); }
 html.lw-page .lw-win img { display: block; width: 100%; height: auto; border-radius: 0 !important; max-height: none !important; }
@@ -49,7 +50,7 @@ html.lw-page .cs-fig:not(.phone) { background: transparent; overflow: visible; b
 /* the same rhythm all the way down */
 html.lw-page .cs-beat { margin-top: 150px; }
 html.lw-page .cs-tag { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: rgba(247, 171, 10, .1); box-shadow: inset 0 0 0 1px rgba(247, 171, 10, .32); }
-html.lw-page .cs-cards > div, html.lw-page .cs-nums > div { background: linear-gradient(160deg, rgba(217, 35, 47, .2), rgba(247, 171, 10, .07)) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09) !important; }
+html.lw-page .cs-cards > div, html.lw-page .cs-nums > div { background: linear-gradient(160deg, rgba(245, 155, 12, .2), rgba(247, 171, 10, .07)) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09) !important; }
 /* the Hinglish comparison: two big shots, side by side */
 html.lw-page .cs-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
 html.lw-page .cs-pairs figure { padding: 0; background: none; box-shadow: none; }
@@ -67,7 +68,7 @@ html.lw-page .cs-beat h2.sung.done .fw { -webkit-text-fill-color: currentColor; 
 .lwd:focus-visible { box-shadow: 0 0 0 2px ${AMBER}, 0 50px 100px -40px rgba(0, 0, 0, .9); }
 .lwd-bg { position: absolute; inset: -20%; z-index: -1; background: var(--art) center / cover; filter: blur(60px) saturate(1.6) brightness(.5); opacity: .8; }
 .lwd-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(29, 11, 5, .35), rgba(29, 11, 5, .75)); }
-.lwd-cover { width: 100%; aspect-ratio: 1; border-radius: 18px; object-fit: cover; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); background: #34140a; }
+.lwd-cover { width: 100%; aspect-ratio: 1; border-radius: 18px; object-fit: cover; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); background: #17171a; }
 .lwd-title { display: block; margin-top: 18px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
 .lwd-artist { display: block; margin-top: 2px; font-size: 15px; color: rgba(255, 255, 255, .62); }
 .lwd-seek { position: relative; height: 18px; margin-top: 14px; cursor: pointer; touch-action: none; }
@@ -162,21 +163,39 @@ html.lw-page .lw-device .lw-btnL { position: absolute; left: -4px; top: 30%; wid
 }
 @media (prefers-reduced-motion: reduce) { .lwd-track, .lwd-ln { transition: none; } }
 /* Cassette on the demo: flat brown, round cover, red scrubber, cream text */
-.lwd { color: #fff0cc; font-family: "Mukta", sans-serif; } .lwd-bg { display: none; } .lwd:not(.phone)::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: ${INDIGO}; }
-.lwd .lwd-cover { border-radius: 10px; } .lwd-seek i { background: ${INDIGO}; } .lwd-title, .lwd-ln { font-family: "Rozha One", serif; font-weight: 400; letter-spacing: 0; }
-.lwd-ln { color: #b08a68; } .lwd-ln.on { color: #fff0cc; filter: none; } .lwd-ln.on .w { background-image: linear-gradient(90deg, ${AMBER} calc(var(--f) * 112% - 12%), #fff0cc calc(var(--f) * 112%)); }
-.lwd-ctl .pp { background: ${AMBER}; } .lwd-ctl .pp:hover { background: #fff0cc; }
+.lwd { color: #ffffff; font-family: "Mukta", sans-serif; } .lwd-bg { display: none; }; }
+.lwd .lwd-cover { border-radius: 10px; } .lwd-seek i { background: ${INDIGO}; } .lwd-title, .lwd-ln { font-family: var(--lwf); font-weight: 800; letter-spacing: 0; }
+.lwd-ln { color: #8b8790; } .lwd-ln.on { color: #ffffff; filter: none; } .lwd-ln.on .w { background-image: linear-gradient(90deg, ${AMBER} calc(var(--f) * 112% - 12%), #ffffff calc(var(--f) * 112%)); }
+.lwd-ctl .pp { background: ${AMBER}; } .lwd-ctl .pp:hover { background: #ffffff; }
 /* more than three phones: rows of three instead of one long strip */
 @media (min-width: 761px) { html.lw-page .cs-phones:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; overflow: visible; } html.lw-page .cs-phones:has(> :nth-child(4)) img { width: 100%; height: auto !important; max-height: none; } }
+/* this page is drawn as a Figma file: its frames become J-Card's stage */
+html.lw-page .fg-canvas :is(h1, h2, p, .btn, a, li, b) { font-family: var(--lwf) !important; } html.lw-page .fg-canvas .cs-cards * { font-family: var(--lwf) !important; } html.lw-page .fg-canvas .cs-tag { margin-bottom: 14px; }
+html.lw-page .fg-canvas h1 { font-weight: 800 !important; letter-spacing: -.055em !important; } html.lw-page .fg-canvas h2 { font-weight: 800 !important; letter-spacing: -.04em !important; line-height: 1.04 !important; }
+html.lw-page .fg-canvas .fg-hook { font-weight: 700 !important; letter-spacing: -.025em !important; } html.lw-page .fg-canvas .fg-frame > .fg-box { background: radial-gradient(70% 420px at 88% 0, rgba(247, 171, 10, .13), transparent 70%), #0d0d0f !important; border-color: rgba(255, 255, 255, .1) !important; }
+html.lw-page .fg-canvas #cover > .fg-box { background: radial-gradient(70% 90% at 82% 110%, rgba(247, 171, 10, .3), transparent 70%), linear-gradient(#141417, #060607) !important; } html.lw-page .fg-hero .cs-reel { background: none !important; box-shadow: none !important; } html.lw-page .fg-hero .lwj { background: none; box-shadow: none; aspect-ratio: 1; width: 100%; max-width: none; } html.lw-page .fg-hero .lwj svg { height: 86%; }
+/* the logo at the top: its bars move like sound */
+.lwj { display: grid; place-items: center; aspect-ratio: 16 / 8.6; border-radius: 22px; overflow: hidden; position: relative; background: radial-gradient(60% 80% at 50% 110%, rgba(247, 171, 10, .28), transparent 70%), linear-gradient(#17171a, #050506); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.lwj svg { height: 74%; width: auto; overflow: visible; } .lwj .b { transform-box: fill-box; transform-origin: 50% 50%; animation: lwjb 1.5s ease-in-out infinite alternate; } .lwj .b2 { animation-duration: 1.1s; animation-delay: -.5s; } .lwj .b0 { animation-duration: 1.8s; animation-delay: -.9s; } .lwj .b3 { animation-duration: 1.3s; animation-delay: -.2s; } .lwj .b4 { animation-duration: 1.65s; animation-delay: -1.1s; }
+@keyframes lwjb { from { transform: scaleY(.62); } to { transform: scaleY(1.22); } } .lwj:not(.go) .b { animation-play-state: paused; }
+/* the live stage */
+.lwt { margin-top: 30px; } .lwt-st { --a: #ffd3c4; --b: #f2a08c; --d: #c9c02f; container-type: size; position: relative; aspect-ratio: 16 / 8.4; border-radius: 20px; overflow: hidden; background: #050506; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); font-family: var(--lwf); }
+.lwt-glow { position: absolute; inset: -20%; background: radial-gradient(38% 46% at 26% 32%, color-mix(in oklab, var(--b) 46%, transparent), transparent 70%), radial-gradient(34% 40% at 84% 78%, color-mix(in oklab, var(--d) 34%, transparent), transparent 70%); animation: lwtg 14s ease-in-out infinite alternate; } @keyframes lwtg { to { transform: translate(5%, -4%) scale(1.08); } }
+.lwt-ln { position: absolute; inset: 7% 6%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqh; } .lwt-w { font-weight: 800; letter-spacing: -.045em; line-height: 1.02; white-space: nowrap; max-width: none; padding: 0 .06em .08em; background: linear-gradient(#fff, var(--a) 45%, var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; transition: font-size .34s cubic-bezier(.2, .9, .3, 1.15); animation: lwtp .3s cubic-bezier(.2, 1.3, .4, 1); }
+.lwt-w.alt { background-image: linear-gradient(90deg, var(--b), var(--d)); } @keyframes lwtp { from { transform: scale(.55); opacity: 0; } }
+.lwt-e { position: absolute; font-weight: 800; letter-spacing: -.03em; font-size: 9cqh; line-height: 1; max-width: none; color: var(--d); animation: lwte 1.15s cubic-bezier(.2, .8, .3, 1) both; } .lwt-e:nth-of-type(2) { animation-delay: .13s; } .lwt-e:nth-of-type(3) { animation-delay: .26s; } @keyframes lwte { 0% { opacity: 0; transform: scale(.5); } 22% { opacity: var(--o); transform: scale(var(--z)); } 100% { opacity: 0; transform: scale(calc(var(--z) * 1.12)); } }
+.lwt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; } .lwt-bar p { margin: 0; font-size: 15px; color: #b6b3b8; } .lwt-cv { width: 52px; height: 52px; padding: 0; border: 0; border-radius: 10px; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); transition: transform .16s; } .lwt-cv:hover { transform: scale(1.06); } .lwt-cv[aria-pressed="true"] { outline: 3px solid #fff; outline-offset: 3px; } .lwt-cv:focus-visible, .lwt-pp:focus-visible { outline: 3px solid ${AMBER}; outline-offset: 3px; }
+.lwt-pp { margin-left: auto; height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .12); color: #fff; font: 700 15px/1 var(--lwf); cursor: pointer; } .lwt-pp:hover { background: rgba(255, 255, 255, .2); }
+@media (max-width: 760px) { .lwt-st { aspect-ratio: 1 / 1.05; } .lwt-e { font-size: 7cqh; } .lwj { aspect-ratio: 1 / .8; } } @media (prefers-reduced-motion: reduce) { .lwt-glow, .lwj .b, .lwt-w { animation: none; } }
 /* the brand profile */
-.lwk, .lws { container-type: inline-size; margin-top: 28px; border-radius: 14px; overflow: hidden; background: #1d0b05; color: #fff0cc; font-family: "Mukta", sans-serif; }
+.lwk, .lws { container-type: inline-size; margin-top: 28px; border-radius: 14px; overflow: hidden; background: #0c0c0e; color: #ffffff; font-family: "Mukta", sans-serif; }
 html.lw-page .cs-pairs[data-n="1"] { display: block; } html.lw-page .cs-pairs[data-n="1"] figure, html.lw-page .cs-pairs[data-n="1"] img { width: 100%; max-width: none; height: auto; }
 @media (min-width: 761px) { html.lw-page .cs-cards:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; } }
-.lwk-tape { display: block; width: 100%; height: auto; background: #34140a; } .lwk-cols { display: grid; grid-template-columns: repeat(4, 1fr); }
+.lwk-tape { display: block; width: 100%; height: auto; background: #17171a; } .lwk-cols { display: grid; grid-template-columns: repeat(4, 1fr); }
 .lwk-cols div { height: 132px; padding: 0 20px 16px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 15px; line-height: 1.35; } .lwk-cols b { font-size: 18px; }
-.lwk-row { display: grid; grid-template-columns: 1.2fr 1.2fr .8fr; } .lwk-row > div { padding: 30px 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-height: 210px; } .lwk-row p { margin: 0; font-size: 15px; line-height: 1.4; color: #d9b995; }
-.lwk-a { font: 400 46px/1.15 "Rozha One", serif; color: #f7ab0a; } .lwk-b { font: 800 40px/1.15 "Mukta", sans-serif; } .lwk-row img { width: 104px; height: 104px; border-radius: 8px; object-fit: cover; }
-.lws div { padding: 24px 28px; display: grid; grid-template-columns: 130px 1fr; align-items: baseline; gap: 16px; } .lws div + div { border-top: 1px solid #47200f; } .lws span { font-size: 15px; color: #d9b995; } .lws b { font: 400 clamp(26px, 6cqw, 44px)/1.2 "Rozha One", serif; } .lws .on b { color: #f7ab0a; }
+.lwk-row { display: grid; grid-template-columns: 1.2fr 1.2fr .8fr; } .lwk-row > div { padding: 30px 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-height: 210px; } .lwk-row p { margin: 0; font-size: 15px; line-height: 1.4; color: #b6b3b8; }
+.lwk-a { font: 800 46px/1.15 var(--lwf); color: #f7ab0a; } .lwk-b { font: 800 40px/1.15 "Mukta", sans-serif; } .lwk-row img { width: 104px; height: 104px; border-radius: 8px; object-fit: cover; }
+.lws div { padding: 24px 28px; display: grid; grid-template-columns: 130px 1fr; align-items: baseline; gap: 16px; } .lws div + div { border-top: 1px solid #2a2a2e; } .lws span { font-size: 15px; color: #b6b3b8; } .lws b { font: 800 clamp(26px, 6cqw, 44px)/1.2 var(--lwf); } .lws .on b { color: #f7ab0a; }
 @container (max-width: 640px) { .lwk-cols { grid-template-columns: 1fr 1fr; } .lwk-cols div { height: 108px; } .lwk-row { grid-template-columns: 1fr; } .lwk-row > div { min-height: 0; } .lws div { grid-template-columns: 1fr; gap: 4px; padding: 18px 20px; } }
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -403,23 +422,46 @@ WIDGETS['lw-glasses'] = host => {
   stage.addEventListener('pointerleave', () => { world.style.transform = ''; });
 };
 WIDGETS['lw-scripts'] = host => { host.innerHTML = `<div class="lws"><div><span>Original</span><b lang="hi">रात भर जागे हम</b></div><div class="on"><span>J-Card</span><b>Raat bhar jaage hum</b></div><div><span>Meaning</span><b>We stayed up all night</b></div></div>`; };
-WIDGETS['lw-brand'] = host => { host.innerHTML = `<div class="lwk">
-  <svg class="lwk-tape" viewBox="0 0 900 440" role="img" aria-label="The J-Card logo drawn as a red cassette"><rect x="160" y="40" width="580" height="360" rx="26" fill="#d9232f"/><rect x="200" y="76" width="500" height="222" rx="12" fill="#fff0cc"/><text x="226" y="142" font-family="Rozha One" font-size="54" fill="#1d0b05">J-Card</text><path d="M200 172h500v14H200z" fill="#f7ab0a"/><rect x="290" y="190" width="320" height="92" rx="46" fill="#34140a"/><circle cx="340" cy="236" r="40" fill="#fff0cc"/><circle cx="340" cy="236" r="15" fill="#34140a"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(0 340 236)"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(60 340 236)"/><path d="M340 199v13M340 260v13" stroke="#34140a" stroke-width="8" transform="rotate(120 340 236)"/><circle cx="560" cy="236" r="40" fill="#fff0cc"/><circle cx="560" cy="236" r="15" fill="#34140a"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(0 560 236)"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(60 560 236)"/><path d="M560 199v13M560 260v13" stroke="#34140a" stroke-width="8" transform="rotate(120 560 236)"/><path d="M396 236q13-22 27 0t27 0 27 0 27 0" fill="none" stroke="#d9232f" stroke-width="7" stroke-linecap="round"/><path d="M290 400l22-62h276l22 62z" fill="#a81722"/><circle cx="372" cy="372" r="10" fill="#34140a"/><circle cx="528" cy="372" r="10" fill="#34140a"/></svg>
-  <div class="lwk-cols"><div style="background:#f7ab0a;color:#1d0b05"><b>Mango</b>The word being sung</div><div style="background:#c91d29;color:#fff"><b>Tape red</b>Where you are</div><div style="background:#fff0cc;color:#1d0b05"><b>Label cream</b>Text</div><div style="background:#34140a"><b>Shell brown</b>Background</div></div>
-  <div class="lwk-row"><div><span class="lwk-a">Raat bhar<br>रात भर</span><p>Rozha One for lyrics. Drawn for both scripts.</p></div><div><span class="lwk-b">Play, search, sleep</span><p>Mukta for buttons. Plain, and easy to read small.</p></div><div><img src="${SONG.cover}" alt="" width="104" height="104" /><p>Cover art stays square, the way it was printed.</p></div></div></div>`; };
+const LOGO = `<div class="lwj" role="img" aria-label="The J-Card logo: a white J with two amber sound bars"><svg viewBox="6 12 88 74" aria-hidden="true"><defs><linearGradient id="blp" x2="0" y2="1"><stop stop-color="#26262b"/><stop offset="1" stop-color="#0a0a0c"/></linearGradient><linearGradient id="rlp" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient><linearGradient id="mlp" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="70"><stop stop-color="#ffd15e"/><stop offset="1" stop-color="#f59b0c"/></linearGradient></defs><g fill="none" stroke-width="9.4" stroke-linecap="round" transform="translate(-3.500 2.500)"><path d="M62 20V58A17 17 0 0 1 28 58" stroke="#fff"/><path class="b" d="M45 35V54" stroke="url(#mlp)"/><path class="b b2" d="M79 34V61" stroke="url(#mlp)"/></g></svg></div>`;
+const goWhenSeen = el => new IntersectionObserver(es => es.forEach(e => el.classList.toggle('go', e.isIntersecting))).observe(el);
+WIDGETS['lw-brand'] = host => { host.innerHTML = `<div class="lwk">${LOGO.replace(/lp\b/g, 'lq')}
+  <div class="lwk-cols"><div style="background:#f7ab0a;color:#0c0c0e"><b>Amber</b>The word being sung</div><div style="background:#ffffff;color:#0c0c0e"><b>White</b>Text</div><div style="background:#1c1c1f"><b>Panel</b>Everything you can press</div><div style="background:#000"><b>Black</b>The room around the song</div></div>
+  <div class="lwk-row"><div><span class="lwk-a">Raat bhar<br>रात भर</span><p>Plus Jakarta Sans for lyrics, with Mukta for Hindi.</p></div><div><span class="lwk-b">Play, search, sleep</span><p>The same two for buttons, so nothing competes with the words.</p></div><div><img src="${SONG.cover}" alt="" width="104" height="104" /><p>Cover art brings the rest of the colour.</p></div></div></div>`; goWhenSeen(host.querySelector('.lwj')); };
+
+/* the live stage: words grow as they land and shrink as the next one takes over; ad-libs echo behind them. The lines are my own. */
+WIDGETS['lw-stage'] = host => {
+  const COVERS = [['Sunset', '#ffe0d2', '#f2a08c', '#d6c636', 'linear-gradient(150deg,#f2a08c,#7a2f24 60%,#d6c636)'], ['Midnight', '#dfe6ff', '#8ea6ff', '#5fe0d0', 'linear-gradient(150deg,#101a4a,#8ea6ff 70%,#5fe0d0)'], ['Neon', '#ffe0f4', '#ff7ac8', '#a98bff', 'linear-gradient(150deg,#ff7ac8,#37104a 55%,#a98bff)'], ['Mango', '#fff0c8', '#ffc23d', '#ff7a45', 'linear-gradient(150deg,#ffc23d,#ff7a45 60%,#5a1d08)']];
+  const LINES = [['Raat bhar', 'jaage', 'hum', 'haan!'], ['Sheher', 'poora', 'so gaya', ''], ['Volume', 'badha', 'de', 'aur!'], ['Yeh gaana', 'apna', 'hai', 'hey!']];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  host.innerHTML = `<div class="lwt"><div class="lwt-st" role="img" aria-label="Lyrics landing one word at a time, in the colours of the chosen cover"><div class="lwt-glow"></div><div class="lwt-ln" aria-hidden="true"></div></div><div class="lwt-bar">${COVERS.map((c, i) => `<button type="button" class="lwt-cv" style="background:${c[4]}" aria-label="${c[0]} cover" aria-pressed="${!i}"></button>`).join('')}<p>Pick a cover. The stage takes its colours.</p><button type="button" class="lwt-pp">Pause</button></div></div>`;
+  const st = host.querySelector('.lwt-st'), ln = host.querySelector('.lwt-ln'), pp = host.querySelector('.lwt-pp'), cv = [...host.querySelectorAll('.lwt-cv')];
+  const dye = i => { const c = COVERS[i]; ['--a', '--b', '--d'].forEach((k, n) => st.style.setProperty(k, c[n + 1])); cv.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); };
+  cv.forEach((b, i) => b.addEventListener('click', () => dye(i))); dye(0);
+  let l = 0, w = 0, on = !still, seen = false, timer = 0;
+  const size = () => { const W = [...ln.children], n = W.length; W.forEach((e, i) => { const big = i === n - 1, cap = 88 / Math.max(3, e.textContent.length * .58); e.style.fontSize = `min(${big ? 38 : 38 - (n - 1 - i) * 9 - 4}cqh, ${(cap * (big ? 1 : .72)).toFixed(1)}cqw)`; }); };
+  const put = () => { const L = LINES[l]; if (w === 0) { ln.textContent = ''; st.querySelectorAll('.lwt-e').forEach(e => e.remove()); }
+    if (w < 3) { const e = document.createElement('span'); e.className = 'lwt-w' + (w === 1 ? ' alt' : ''); e.textContent = L[w]; ln.append(e); size(); w++; return w === 3 ? 420 : 460; }
+    if (w === 3 && L[3]) { w = 4; for (let k = 0; k < 3; k++) { const e = document.createElement('span'); e.className = 'lwt-e'; e.textContent = L[3]; const left = l % 2; e.style.cssText = `${left ? 'left' : 'right'}:${5 + k * 2.5}%;top:${14 + k * 11}%;--o:${1 - k * .34};--z:${1 + k * .24};animation-delay:${k * .13}s`; st.append(e); } return 1250; }
+    w = 0; l = (l + 1) % LINES.length; return L[3] ? 60 : 1000; };
+  const run = () => { clearTimeout(timer); if (on && seen) timer = setTimeout(run, put()); };
+  pp.addEventListener('click', () => { on = !on; pp.textContent = on ? 'Pause' : 'Play'; run(); }); if (still) { pp.textContent = 'Play'; put(); put(); put(); }
+  new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v !== seen) { seen = v; run(); } }, { threshold: .25 }).observe(st);
+};
 
 /* ── the page wears the brand ── */
 if (isLW()) {
   document.documentElement.classList.add('lw-page');
   const dress = () => {
-    const h1 = document.querySelector('.cs-top h1'); if (!h1) return false;
-    if (!h1.querySelector('.lw-wm')) {
-      h1.innerHTML = `<img class="lw-ic" src="images/jcard/icon.svg" alt="" /><span class="lw-wm">${h1.textContent.trim()}</span>`;
+    const h1 = document.querySelector('.cs-top h1, .fg-hero h1'); if (!h1) return false;
+    if (h1.closest('.cs-top') && !h1.querySelector('.lw-wm')) {
+      h1.innerHTML = `<img class="lw-ic" src="images/jcard/icon-wave.svg" alt="" /><span class="lw-wm">${h1.textContent.trim()}</span>`;
       requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('lit')));
     }
+    const hi = document.querySelector('.fg-hero img'); if (hi) { const d = document.createElement('div'); d.innerHTML = LOGO; const n = d.firstElementChild; hi.replaceWith(n); goWhenSeen(n); }
+    const rl = document.querySelector('.cs-reel'); if (rl && !rl.closest('.fg-hero') && !rl.querySelector('.lwj')) { rl.innerHTML = LOGO; goWhenSeen(rl.firstElementChild); }
     document.querySelectorAll('.cs-reel img, .cs-fig:not(.phone) img, .cs-pairs img').forEach(im => { if (im.closest('.lw-win') || im.closest('.lwd')) return; const w = document.createElement('span'); w.className = 'lw-win'; w.innerHTML = '<span class="lw-bar" aria-hidden="true"><i></i><i></i><i></i><span>J-Card</span></span>'; im.replaceWith(w); w.appendChild(im); });
     document.querySelectorAll('.cs-fig.phone img, .cs-phones img').forEach(im => { if (im.parentElement.classList.contains('lw-device')) return; const d = document.createElement('span'); d.className = 'lw-device'; d.innerHTML = '<i class="lw-btnL" aria-hidden="true"></i>'; im.replaceWith(d); d.appendChild(im); });
-    const w = document.querySelector('[data-widget="lyric-wave"]'); if (w) { const sec = w.closest('section'); if (sec) sec.id = 'try'; }
+    const w = document.querySelector('[data-widget="lyric-wave"]'); if (w) { const sec = w.closest('section'); if (sec && !document.getElementById('try')) { const a = document.createElement('span'); a.id = 'try'; sec.prepend(a); } }
     // claims are sung into view
     const heads = [...document.querySelectorAll('.cs-beat h2')].filter(h => !h.dataset.fw);
     heads.forEach(h => { h.dataset.fw = 1; h.innerHTML = h.textContent.split(/(\s+)/).map(x => /^\s+$/.test(x) ? x : `<span class="fw">${x}</span>`).join(''); });
@@ -433,6 +475,6 @@ if (isLW()) {
     heads.forEach(h => io.observe(h));
     return true;
   };
-  if (!dress()) { const mo = new MutationObserver(() => { if (dress()) mo.disconnect(); }); mo.observe(document.documentElement, { childList: true, subtree: true }); }
+  dress(); { let q = 0; const mo = new MutationObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(dress); }); mo.observe(document.documentElement, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 6000); } // the page is drawn once from its saved copy and again by case.js
 }
 })();
