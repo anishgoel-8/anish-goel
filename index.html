@@ -679,6 +679,10 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 @media (min-width:1101px){.xgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important}}
 @media (min-width:761px) and (max-width:1100px){.xgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}}
 @media (prefers-reduced-motion:reduce){.bw:hover,.xgrid .x:hover{transform:none!important}.bw-ph img,.xgrid .x .im{transition:none}}
+
+/* the card keeps its own type: typewriter labels, serif titles and the big faded letter */
+.w3-face-top,.w3-face-top span{font-family:"Fragment Mono",ui-monospace,Menlo,monospace!important}
+.w3-face-bot h2,.w3-watermark{font-family:"Newsreader",Georgia,serif!important}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
 <link rel="stylesheet" href="navbar.css?v=24" />
@@ -1090,7 +1094,7 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
         keepGoing = true; } }
     renderFrame(); if (keepGoing) rafId = requestAnimationFrame(loop); }
   renderFrame();
-  arena.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; touched = true; dragging = true; target = null; vel = 0; lastX = downX = e.clientX; downT = e.timeStamp; arena.setPointerCapture && arena.setPointerCapture(e.pointerId); });
+  arena.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; touched = true; userSpun = true; dragging = true; target = null; vel = 0; lastX = downX = e.clientX; downT = e.timeStamp; arena.setPointerCapture && arena.setPointerCapture(e.pointerId); });
   // with a mouse you don't need to press: moving across the card spins it, a quick move flicks it, it settles when you stop
   let hoverX = null;
   let downX = 0, downT = 0;
@@ -1108,8 +1112,19 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
     if (e && e.type === 'pointerup' && e.pointerType !== 'mouse' && Math.abs(e.clientX - downX) < 8 && e.timeStamp - downT < 300) { vel = 0; spin(); return; }
     if (Math.abs(vel) < 0.4) { const nearest = Math.round(angle / 180) * 180; target = nearest + (nearest % 360 === 0 ? -8 : 8); } wake(); };
   arena.addEventListener('pointerup', release); arena.addEventListener('pointercancel', release);
-  const spin = () => { touched = true; const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake(); };
+  let userSpun = false;
+  const spin = () => { touched = true; userSpun = true; const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake(); };
   $('#w3SpinBtn').addEventListener('click', spin);
+  // the card keeps turning every few seconds so visitors see both sides; a real spin (drag, tap, button, keys) stops it; it waits while hovered, focused, off screen or the tab is hidden
+  { let over = false, seen = true, last = performance.now();
+    arena.addEventListener('pointerenter', () => { over = true; }); arena.addEventListener('pointerleave', () => { over = false; last = performance.now(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(arena);
+    const auto = setInterval(() => {
+      if (userSpun || RM) return clearInterval(auto);
+      if (over || !seen || document.hidden || dragging || target !== null || document.body.classList.contains('kl-wait') || stage.contains(document.activeElement)) { last = performance.now(); return; }
+      if (performance.now() - last < 4200) return;
+      last = performance.now(); const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake();
+    }, 400); }
   // anywhere on the landing opens the side that is up (buttons and links keep their own job; a drag or flick is not a click; on phones a tap on the card flips it)
   { let sx = 0, sy = 0; stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
     stage.addEventListener('click', e => { if (e.target.closest('a,button,input,nav,h1')) return; if (Math.hypot(e.clientX - sx, e.clientY - sy) > 6) return;
