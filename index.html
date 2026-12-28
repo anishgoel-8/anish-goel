@@ -1097,13 +1097,15 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
     sheenA.style.setProperty('--sh-x', sheenShift.toFixed(1) + '%'); sheenB.style.setProperty('--sh-x', (-sheenShift).toFixed(1) + '%');
     applyAtmosphere(); }
   function wake(){ if (!rafId) rafId = requestAnimationFrame(loop); }
-  function loop(){ rafId = 0; let keepGoing = false;
+  function loop(now){ rafId = 0; let keepGoing = false; const dt = lastT ? Math.min(50, now - lastT) : 16; lastT = now;
+    if (!dragging && target === null && Math.abs(vel) <= 0.05 && now > resumeAt && !document.hidden && !document.body.classList.contains('kl-wait')) {
+      if (seen) { angle += dt * 0.012; keepGoing = true; } }
     if (!dragging) {
       if (target !== null) { const diff = target - angle; angle += diff * 0.11; if (Math.abs(diff) < 0.08) { angle = target; target = null; if (navigator.vibrate && matchMedia('(hover:none)').matches) try { navigator.vibrate(8); } catch (_) {} } else keepGoing = true; }
       else if (Math.abs(vel) > 0.05) { angle += vel; vel *= 0.93;
-        if (Math.abs(vel) <= 0.35) { const nearest = Math.round(angle / 180) * 180; target = nearest + (nearest % 360 === 0 ? -8 : 8); vel = 0; }
+        if (Math.abs(vel) <= 0.35) { vel = 0; holdAuto(); }
         keepGoing = true; } }
-    renderFrame(); if (keepGoing) rafId = requestAnimationFrame(loop); }
+    renderFrame(); if (keepGoing) rafId = requestAnimationFrame(loop); else { lastT = 0; if (!dragging && seen && !document.hidden) setTimeout(wake, Math.max(60, resumeAt - performance.now())); } }
   renderFrame();
   arena.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; touched = true; userSpun = true; dragging = true; target = null; vel = 0; lastX = downX = e.clientX; downT = e.timeStamp; arena.setPointerCapture && arena.setPointerCapture(e.pointerId); });
   // with a mouse you don't need to press: moving across the card spins it, a quick move flicks it, it settles when you stop
@@ -1126,19 +1128,18 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
   let userSpun = false;
   const spin = () => { touched = true; userSpun = true; const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake(); };
   $('#w3SpinBtn').addEventListener('click', spin);
-  // the card keeps turning every few seconds so visitors see both sides; a real spin (drag, tap, button, keys) stops it; it waits while hovered, focused, off screen or the tab is hidden
-  { let over = false, seen = true, last = performance.now();
-    arena.addEventListener('pointerenter', () => { over = true; }); arena.addEventListener('pointerleave', () => { over = false; last = performance.now(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(arena);
-    const auto = setInterval(() => {
-      if (userSpun) return clearInterval(auto);
-      if (!seen || document.hidden || dragging || target !== null || document.body.classList.contains('kl-wait')) { last = performance.now(); return; }
-      if (performance.now() - last < 3500) return;
-      last = performance.now(); const nextFace = (Math.round(angle / 180) + 1) * 180; target = nextFace + (nextFace % 360 === 0 ? -8 : 8); wake();
-    }, 400); }
+  // the card turns slowly on its own, like a 3D model on a turntable; it pauses while someone drags or spins it and picks up again a moment later
+  let resumeAt = 0, seen = true, lastT = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) wake(); }).observe(arena);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  const holdAuto = () => { resumeAt = performance.now() + 2600; };
+  arena.addEventListener('pointerdown', holdAuto); $('#w3SpinBtn').addEventListener('click', holdAuto);
+  addEventListener('pointerup', () => { if (resumeAt) holdAuto(); });
+  setTimeout(wake, 300);
   // anywhere on the landing opens the side that is up (buttons and links keep their own job; a drag or flick is not a click; on phones a tap on the card flips it)
   { let sx = 0, sy = 0; stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
     stage.addEventListener('click', e => { if (e.target.closest('a,button,input,nav,h1')) return; if (Math.hypot(e.clientX - sx, e.clientY - sy) > 6) return;
+      const hb = document.querySelector('.w3-bottom'); if (hb && e.clientY >= hb.getBoundingClientRect().top) return;
       if (e.target.closest('#w3Arena') && e.pointerType !== 'mouse' && matchMedia('(hover:none)').matches) return;
       cta.click(); }); }
   window.flipTo = s => { if ((s === 'gm') !== (side === 'gm')) spin(); };
