@@ -556,7 +556,7 @@ html.gaming{overflow:hidden}
 .w3-back{transform:rotateY(180deg) translateZ(11px);background:radial-gradient(90% 70% at 50% 40%,#4a1c0c,#120d0b 75%);color:#fff}
 .w3-face .mk{position:absolute;left:50%;top:44%;width:58%;height:auto;transform:translate(-50%,-50%)}.w3-face .mk-g{width:46%;top:45%}
 .w3-sheen{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(108deg, rgba(236,242,244,0.0) 24%, rgba(236,242,244,0.008) 28.4%, rgba(236,242,244,0.0256) 32.8%, rgba(236,242,244,0.0544) 37.0%, rgba(236,242,244,0.0928) 41.4%, rgba(236,242,244,0.1312) 45.8%, rgba(236,242,244,0.16) 50%, rgba(236,242,244,0.1312) 54.2%, rgba(236,242,244,0.0928) 58.6%, rgba(236,242,244,0.0544) 63.0%, rgba(236,242,244,0.0256) 67.2%, rgba(236,242,244,0.008) 71.6%, rgba(236,242,244,0.0) 76%);opacity:var(--sh-op,.25);transform:translateX(var(--sh-x,0%))}
-.w3-rim{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}.w3-rim i{position:absolute;inset:-8px;border-radius:24px;background:#d6d4cd;backface-visibility:visible}
+.w3-rim{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}.w3-rim i{position:absolute;inset:-8px;border-radius:24px;background:#d6d4cd;backface-visibility:visible;box-shadow:0 0 0 .5px #d6d4cd}.w3-face{will-change:transform}
 
 
 .w3-face-top,.w3-face-bot{position:relative;z-index:4;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -740,7 +740,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
             <div class="w3-face-top"><span>Side B · Games</span><span>4 games</span></div>
             <div class="w3-face-bot"><div><h2>Game Design</h2></div></div>
           </div>
-          <div class="w3-rim" aria-hidden="true"><i style="transform:translateZ(-10px)"></i><i style="transform:translateZ(-8px)"></i><i style="transform:translateZ(-6px)"></i><i style="transform:translateZ(-4px)"></i><i style="transform:translateZ(-2px)"></i><i style="transform:translateZ(0px)"></i><i style="transform:translateZ(2px)"></i><i style="transform:translateZ(4px)"></i><i style="transform:translateZ(6px)"></i><i style="transform:translateZ(8px)"></i><i style="transform:translateZ(10px)"></i></div>
+          <div class="w3-rim" aria-hidden="true"><i style="transform:translateZ(-9px)"></i><i style="transform:translateZ(-5.4px)"></i><i style="transform:translateZ(-1.8px)"></i><i style="transform:translateZ(1.8px)"></i><i style="transform:translateZ(5.4px)"></i><i style="transform:translateZ(9px)"></i></div>
         </div>
         <div class="w3-floor-shadow" id="w3Shadow" aria-hidden="true"></div>
         <p class="w3-phint" aria-hidden="true">Swipe or tap to flip</p>
@@ -1090,8 +1090,10 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
     cta.href = isGame ? '#games' : '#ux'; cta.dataset.go = isGame ? 'games' : 'ux'; cta.textContent = isGame ? 'See the games' : 'Open the UX file';
     land.classList.toggle('s-gm', isGame);
     }
+  let frameN = 0;
   function renderFrame(){
     slab.style.transform = `rotateX(${tiltX.toFixed(1)}deg) rotateY(${(angle + lean).toFixed(2)}deg)`;
+    if (!dragging && target === null && Math.abs(vel) <= 0.05 && (frameN = (frameN + 1) % 4)) { applyAtmosphere(); return; }
     const rad = angle * Math.PI / 180, cos = Math.abs(Math.cos(rad));
     floorShadow.style.setProperty('--sh-scale', (0.35 + cos * 0.72).toFixed(3));
     floorShadow.style.setProperty('--sh-dx', ((0.5 - sunT) * 52).toFixed(1) + 'px');
