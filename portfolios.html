@@ -1152,7 +1152,7 @@ if (document.getElementById('form')) {   // only where this piece is on the page
 <script src="cut.js?v=9"></script>
 <script src="mobile.js?v=8" defer></script>
 <script src="portfolios-phone.js?v=4" defer></script>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three-0.164.1.module.js"}}</script>
 <script type="module">
 // Mudit's products, turned the same way as my own 3D pieces: model-viewer, a soft studio light and shadow,
 // a slow turn that you can grab. Dressed in his colours, not mine. "Take it apart" moves the parts inside the model.
@@ -1160,7 +1160,7 @@ const view = document.getElementById('mvView'); if (view) {
   let started = false;
   const go = async () => {
     if (started) return; started = true;
-    if (!customElements.get('model-viewer')) await import('https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js');
+    if (!customElements.get('model-viewer')) await import('./vendor/model-viewer-3.5.0.min.js');
     const THREE = await import('three');
     const STYLE = { 'aerion-one': 'tower', 'watch-table': 'layers', 'stove-concept-2': 'layers', cochlear: 'layers' }; let current = 'aerion-one';
     const load = document.getElementById('mvLoad'), apartBtn = document.getElementById('mvApart');

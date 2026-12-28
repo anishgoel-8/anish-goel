@@ -51,7 +51,7 @@ ITEMS.forEach(o => { o.pics = Array.from({ length: o.n }, (_, i) => `${I}a${o.w}
   document.body.appendChild(box);
   const $ = id => document.getElementById(id);
   let cur = 0, mode = '3d', pic = 0, opener = null, mvLoaded = false;
-  const loadMV = () => { if (mvLoaded) return; mvLoaded = true; const s = document.createElement('script'); s.type = 'module'; s.src = 'https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(s); };
+  const loadMV = () => { if (mvLoaded) return; mvLoaded = true; const s = document.createElement('script'); s.type = 'module'; s.src = './vendor/model-viewer-3.5.0.min.js'; document.head.appendChild(s); };
   function render() {
     const o = ITEMS[cur], [rn, rc] = R[o.r];
     box.style.setProperty('--rc', rc);
