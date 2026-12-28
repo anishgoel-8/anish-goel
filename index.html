@@ -683,6 +683,10 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 /* the card keeps its own type: typewriter labels, serif titles and the big faded letter */
 .w3-face-top,.w3-face-top span{font-family:"Fragment Mono",ui-monospace,Menlo,monospace!important}
 .w3-face-bot h2,.w3-watermark{font-family:"Newsreader",Georgia,serif!important}
+
+/* the card's two faces get their light back: a cobalt glow behind the A, a vermilion glow behind the G */
+.w3-front{background:radial-gradient(85% 65% at 50% 42%,rgba(63,99,216,.32),transparent 72%),radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px) 0 0/18px 18px,#121419!important}
+.w3-back{background:radial-gradient(90% 70% at 50% 42%,#5a210d,#150f0c 76%)!important}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
 <link rel="stylesheet" href="navbar.css?v=24" />
