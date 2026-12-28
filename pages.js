@@ -210,10 +210,10 @@ const PAGES = {
   },
 
   rov: {
-    meta: [['Role', 'Web and graphic designer'], ['Status', 'Ongoing'], ['Where', 'Savannah, GA']],
+    meta: [['Role', 'Web and graphic designer'], ['When', 'Sep 2025 to Jun 2026'], ['Where', 'Savannah, GA']],
     sections: [
-      { h: 'The work', big: 'At Range of View Studios I turn the studio\'s ideas into clear visual communication, across its website and everything that carries its brand.' },
-      { h: 'What I work on', list: [
+      { h: 'The work', big: 'At Range of View Studios I turned the studio\'s ideas into clear visual communication, across its website and everything that carried its brand.' },
+      { h: 'What I worked on', list: [
         'Web design: building and maintaining the studio\'s site.',
         'Graphic design: visual assets for screen and print.',
         'Brand collateral that holds together across touchpoints.',
