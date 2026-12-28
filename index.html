@@ -1469,5 +1469,12 @@ body::after{content:"";position:fixed;inset:0;z-index:350;pointer-events:none;ba
 }
 @media (max-width:768px){.xgrid{align-items:stretch}}
 </style>
+<script>
+/* the Résumé tab follows what you're looking at: the UX file opens the UX résumé, the games shelf the game résumé */
+(() => { const R = { ux: 'resume/Anish_Goel_Resume_UX.pdf?v=1', game: 'resume/Anish_Goel_Resume_Game.pdf?v=1', all: 'resume/Anish_Goel_Resume.pdf?v=3' };
+  const set = () => { const b = document.body.classList, u = b.contains('mode-ux') ? R.ux : b.contains('mode-game') ? R.game : R.all;
+    document.querySelectorAll('nav.tabbar a[href^="resume/"]').forEach(a => { if (a.getAttribute('href') !== u) a.setAttribute('href', u); }); };
+  new MutationObserver(set).observe(document.body, { attributes: true, attributeFilter: ['class'] }); set(); })();
+</script>
 </body>
 </html>
