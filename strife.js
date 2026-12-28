@@ -34,6 +34,11 @@ const css = `
 
 /* 2. the hand: a fan of face-down cards. Hover lifts, click turns */
 .sx-hand { margin-top: 30px; }
+.sx-hwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.sx-read { margin: 0; display: grid; place-items: center; min-height: 260px; }
+.sx-read p { color: #a7a6a1; font-size: 15px; text-align: center; }
+.sx-read img { width: min(100%, 300px); height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+@media (max-width: 760px) { .sx-hwrap { grid-template-columns: 1fr; } .sx-read { min-height: 0; } }
 .sx-fan { position: relative; height: clamp(300px, 34vw, 470px); margin-bottom: clamp(40px, 5vw, 80px); }
 .sx-card { --w: clamp(110px, 15vw, 210px); position: absolute; left: 50%; bottom: 0; width: var(--w); aspect-ratio: 472 / 672; margin-left: calc(var(--w) / -2); border: 0; padding: 0; background: none; cursor: pointer;
   transform-origin: 50% 160%; transform: rotate(var(--r)) translateY(var(--y, 0)); transition: transform .6s cubic-bezier(.2, .9, .25, 1.15); z-index: var(--z); }
@@ -153,7 +158,7 @@ function board(el) {
     b.addEventListener('pointerleave', () => built && idle());
     b.addEventListener('click', () => {
       if (!built) return;
-      if (fallen.has(i)) { fallen.delete(i); b.classList.remove('out'); } else { fallen.add(i); b.classList.add('out'); }
+      if (fallen.has(i)) { fallen.delete(i); b.classList.remove('out'); } else { if (fallen.size >= ks.length - 1) return; fallen.add(i); b.classList.add('out'); }
       ks.forEach(x => x.classList.remove('taker'));
       if (!fallen.size) return idle();
       const alive = ks.map((_, j) => j).filter(j => !fallen.has(j));
@@ -181,9 +186,9 @@ const HAND = [
   ['card-caravan', 'card-back-situation', 'The Trade Caravan', 'A situation. The only card that moves the merchant.'],
 ];
 function hand(el) {
-  el.innerHTML = `<div class="sx sx-hand"><div class="sx-fan"></div>
+  el.innerHTML = `<div class="sx sx-hand"><div class="sx-hwrap"><div class="sx-fan"></div><figure class="sx-read" aria-live="polite"><p>Turn a card over and read it here.</p><img alt="" hidden /></figure></div>
     <div class="sx-bar"><span class="sx-say" aria-live="polite">Six cards, face down. Click one to turn it over.</span><button type="button" class="sx-btn ghost sx-deal">Shuffle and deal again</button></div></div>`;
-  const fan = el.querySelector('.sx-fan'), say = el.querySelector('.sx-say');
+  const fan = el.querySelector('.sx-fan'), say = el.querySelector('.sx-say'), rd = el.querySelector('.sx-read img'), rp = el.querySelector('.sx-read p');
   let order = HAND.map((_, i) => i);
   const lay = () => {
     const n = order.length, spread = innerWidth < 700 ? 13 : 11;
@@ -194,6 +199,7 @@ function hand(el) {
       b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip');
       setTimeout(() => b.classList.toggle('up', up), still ? 0 : 250);
       b.setAttribute('aria-label', up ? c[2] : 'Turn over a card');
+      if (up) { rd.src = `${I}${c[0]}.png`; rd.alt = c[2]; rd.hidden = false; rp.hidden = true; }
       const n = fan.querySelectorAll('.up').length + (up ? 1 : -1);
       say.textContent = up ? `${c[2]}: ${c[3]}` : n ? `${n} of 6 turned.` : 'Six cards, face down. Click one to turn it over.';
     }));
@@ -316,7 +322,7 @@ window.WIDGETS = Object.assign(window.WIDGETS || {}, { 'strife-board': board, 's
 /* 4. the crown: the four sovereigns on the diamond, which is also the map. Drag the crown onto one to meet their kingdom */
 const crownCss = `
 .sx-crown { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 34px; }
-.sx-cstage { position: relative; touch-action: none; user-select: none; }
+.sx-cstage { position: relative; touch-action: none; user-select: none; overflow: hidden; }
 .sx-cstage svg { width: 100%; height: auto; display: block; overflow: visible; }
 .sx-q { fill: transparent; stroke: transparent; stroke-width: 6; cursor: pointer; transition: fill .45s, stroke .3s; }
 .sx-q:hover, .sx-q.hot { stroke: #e0a64a; fill: rgba(255, 240, 200, .08); filter: drop-shadow(0 0 18px rgba(224, 166, 74, .7)); }
@@ -379,7 +385,7 @@ function crown(el) {
   const qs = [...el.querySelectorAll('.sx-q')];
   let ruler = -1;
   const toPx = ([x, y]) => { const b = svg.getBoundingClientRect(), s = stage.getBoundingClientRect(); return [b.left - s.left + x / 1400 * b.width, b.top - s.top + y / 998 * b.height]; };
-  const place = (x, y) => { piece.style.transform = `translate(${x - piece.clientWidth / 2}px, ${y - piece.clientHeight / 2}px)`; };
+  const place = (x, y) => { const s = stage.getBoundingClientRect(), hw = piece.clientWidth / 2, hh = piece.clientHeight / 2; x = Math.max(hw, Math.min(s.width - hw, x)); y = Math.max(hh, Math.min(s.height - hh, y)); piece.style.transform = `translate(${x - piece.clientWidth / 2}px, ${y - piece.clientHeight / 2}px)`; };
   const home = () => { const s = stage.getBoundingClientRect(); place(s.width * .9, s.height * .12); piece.classList.add('home'); };
   const picks = () => `<div class="sx-picks" role="group" aria-label="Crown a sovereign">${CROWN.map(q => `<button type="button" data-k="${q.k}" aria-pressed="${q.k === ruler}">${esc(LORE[[3, 1, 0, 2][q.k]].n.replace('The ', ''))}</button>`).join('')}</div>`;
   function crownIt(k) {

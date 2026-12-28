@@ -556,9 +556,9 @@ html.gaming{overflow:hidden}
 .w3-back{transform:rotateY(180deg) translateZ(11px);background:radial-gradient(90% 70% at 50% 40%,#4a1c0c,#120d0b 75%);color:#fff}
 .w3-face .mk{position:absolute;left:50%;top:44%;width:58%;height:auto;transform:translate(-50%,-50%)}.w3-face .mk-g{width:46%;top:45%}
 .w3-sheen{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(108deg, rgba(236,242,244,0.0) 24%, rgba(236,242,244,0.008) 28.4%, rgba(236,242,244,0.0256) 32.8%, rgba(236,242,244,0.0544) 37.0%, rgba(236,242,244,0.0928) 41.4%, rgba(236,242,244,0.1312) 45.8%, rgba(236,242,244,0.16) 50%, rgba(236,242,244,0.1312) 54.2%, rgba(236,242,244,0.0928) 58.6%, rgba(236,242,244,0.0544) 63.0%, rgba(236,242,244,0.0256) 67.2%, rgba(236,242,244,0.008) 71.6%, rgba(236,242,244,0.0) 76%);opacity:var(--sh-op,.25);transform:translateX(var(--sh-x,0%))}
-.w3-edge-l,.w3-edge-r{position:absolute;top:18px;bottom:18px;width:22px;background:linear-gradient(90deg,#181a20,#2b2d34 50%,#181a20);backface-visibility:visible}
-.w3-edge-l::after,.w3-edge-r::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.08)}
-.w3-edge-l{left:-19px;transform:rotateY(-90deg)}.w3-edge-r{right:-19px;transform:rotateY(90deg)}
+.w3-rim{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}.w3-rim i{position:absolute;inset:-8px;border-radius:24px;background:#d6d4cd;backface-visibility:visible}
+
+
 .w3-face-top,.w3-face-bot{position:relative;z-index:4;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .w3-face-top{font:600 10.5px var(--ui);letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(to bottom,rgba(20,16,12,.5),transparent)}
 .w3-front .w3-face-top{color:#7c95ee}.w3-back .w3-face-top{color:#ff6a33}
@@ -698,7 +698,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 @media (min-width:761px){.w3-bottom{box-sizing:border-box;width:calc(min(100% + 96px,1560px) - 2*var(--gut));margin-left:calc((100% + 96px - min(100% + 96px,1560px))/2 + var(--gut) - 48px)}}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
-<link rel="stylesheet" href="navbar.css?v=24" />
+<link rel="stylesheet" href="navbar.css?v=25" />
 </head>
 <body class="mode-pick">
 <a class="skip" href="#ux">Skip to the work</a>
@@ -740,7 +740,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
             <div class="w3-face-top"><span>Side B · Games</span><span>4 games</span></div>
             <div class="w3-face-bot"><div><h2>Game Design</h2></div></div>
           </div>
-          <div class="w3-edge-l" aria-hidden="true"></div><div class="w3-edge-r" aria-hidden="true"></div>
+          <div class="w3-rim" aria-hidden="true"><i style="transform:translateZ(-10px)"></i><i style="transform:translateZ(-8px)"></i><i style="transform:translateZ(-6px)"></i><i style="transform:translateZ(-4px)"></i><i style="transform:translateZ(-2px)"></i><i style="transform:translateZ(0px)"></i><i style="transform:translateZ(2px)"></i><i style="transform:translateZ(4px)"></i><i style="transform:translateZ(6px)"></i><i style="transform:translateZ(8px)"></i><i style="transform:translateZ(10px)"></i></div>
         </div>
         <div class="w3-floor-shadow" id="w3Shadow" aria-hidden="true"></div>
         <p class="w3-phint" aria-hidden="true">Swipe or tap to flip</p>
@@ -876,7 +876,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 <footer class="foot wrap"><span class="ksig"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill-rule="evenodd" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg><b>Kathakrit</b><i>stories, crafted</i></span><span>My name is in my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
 
 <script src="work.js?v=91" defer></script>
-<script src="webp.js?v=91" defer></script>
+<script src="webp.js?v=92" defer></script>
 <script type="module">
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);

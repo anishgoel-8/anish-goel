@@ -60,7 +60,7 @@
     if (b.pairs) below += `<div class="cs-pairs" data-n="${b.pairs.length}">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l ? '' : '')}</figure>`).join('')}</div>`;
     if (b.phones) below += `<div class="cs-phones">${b.phones.map(x => zb(x)).join('')}</div>`;
     const wide = !fig;
-    const t = `<div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}${extra}</div>`;
+    const t = `<div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.by ? `<p class="cs-desc cs-by">Drawn by <a href="${esc(b.by[1])}" target="_blank" rel="noopener"><b>${esc(b.by[0])}</b></a>.</p>` : ''}${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}${extra}</div>`;
     return { cls: '', html: `<div class="${rowCls}${wide ? ' wide' : ''}${!wide && k % 2 ? ' flip' : ''}">${t}${fig}</div>${below}` };
   };
   // a project with no written case yet tells its story from its page notes
@@ -142,11 +142,8 @@
       <header class="ar-top"><span>Games</span><span>${esc(p.name)}</span></header>
       ${full ? `<section class="ar-full" style="--rb:${esc(r.bg || '#111')};--bgimg:url('${src(r.img)}')"><div class="bd" aria-hidden="true"></div><img src="${src(r.img)}" alt="${esc(p.name)} box art" fetchpriority="high" /></section>` : ''}
       <section class="ar-hero">
-        <div class="ar-cab">
-          <div class="ar-marq"><h1 class="${p.name.length > 12 ? 'long' : ''}">${esc(p.name)}</h1></div>
-          ${full ? '' : `<div class="ar-screen">${reel}</div>`}
-        </div>
-        <div class="ar-panel"><div><p class="ar-crumb"><a href="index.html#games">Games</a> / ${esc(p.label)} / ${esc(p.year)}</p><p class="ar-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="ar-sub">${esc(c.sub)}</p>` : ''}</div>${cta}</div>
+        ${full ? '' : `<div class="ar-cab"><div class="ar-screen">${reel}</div></div>`}
+        <div class="ar-panel"><div><p class="ar-crumb"><a href="index.html#games">Games</a> / ${esc(p.label)} / ${esc(p.year)}</p><h1 class="ar-title">${esc(p.name)}</h1><p class="ar-hook">${esc(c.hook || p.line)}</p>${c.sub ? `<p class="ar-sub">${esc(c.sub)}</p>` : ''}${(c.part && c.part[0]) ? `<p class="ar-role"><span>My part</span>${esc(c.part[0][1])}</p>` : ''}</div>${cta}</div>
       </section>
       <div class="ar-hud">
         ${g.stats ? `<div class="ar-stats">${g.stats.map(([a, b]) => `<div class="ar-stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
@@ -155,7 +152,7 @@
       </div>
       <div class="ar-lvl">
         ${lvls}
-        <section class="ar-out"><p class="over">How it ended</p><p>${esc(c.outcome || p.result || '')}</p></section>
+        <section class="ar-out"><p class="over">The result</p><p>${esc(c.outcome || p.result || '')}</p></section>
         ${more.length ? `<section class="ar-more"><h2>MORE FROM THE GAME</h2><div class="cs-wall">${more.map(x => zb(x)).join('')}</div></section>` : ''}
         ${credits.length ? `<div class="ar-end">${credits.map(s => `<section><h3>${esc(s.h)}</h3>${s.people ? people(s.people) : ''}${s.tools ? `<ul class="cs-tools">${s.tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}</div>` : ''}
         <a class="ar-next" href="work-${next.id}.html" style="--nacc:${nAcc}"><div><small>NEXT GAME</small><b>${esc(next.name)}</b><em>Open it &#9654;</em></div><div class="pv"><img src="${esc(nImg)}" alt="" loading="lazy" /></div></a>

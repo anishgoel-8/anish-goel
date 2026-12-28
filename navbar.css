@@ -20,7 +20,7 @@ nav.tabbar a.tres{background:transparent;color:#ecebe7;box-shadow:inset 0 0 0 1p
 nav.tabbar a.tres:hover,nav.tabbar a.tres:focus-visible{background:transparent;color:#ff7a45}
 nav.tabbar a:focus-visible{outline:2px solid #3f63d8;outline-offset:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-html[data-world] nav.tabbar{top:auto;bottom:18px}
+html[data-world] nav.tabbar{top:12px;bottom:auto}
 @media (min-width:821px){
   html[data-world] body{padding-bottom:80px}
   .nav ul,.nav .bar > a.l{display:none!important}   /* the pill replaces the old text links */
@@ -103,3 +103,17 @@ select{color-scheme:dark}
 select option,select optgroup{background-color:#1a1b1f;color:#ecebe7}
 :where(img[width][height]){height:auto}
 :where(main p,main figcaption,main dd) a:where(:not([class])){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* desktop: the menu sits at the top on every page; project pages give their top bar room for it */
+@media (min-width:821px){
+html[data-world] .fg-top,html[data-world] .ar-top,html[data-world] .pp-top{height:72px!important}
+html[data-world] .fg-file{visibility:hidden}
+html[data-world] .pp-top{display:flex!important;justify-content:flex-start!important}
+html[data-world] .fg-panel{top:72px!important;height:calc(100svh - 72px)!important}
+html[data-world] .fg-shell{min-height:calc(100svh - 72px)}
+html[data-world] body{padding-bottom:0}}
+/* desktop: the menu sits at the top of every page; the project pages' own top bars make room for it */
+@media (min-width:821px){html[data-world] .fg-top,html[data-world] .ar-top,html[data-world] .pp-top{height:72px!important}
+html[data-world] .fg-file,html[data-world] .pp-me{visibility:hidden}html[data-world] body{padding-bottom:0}}
+@media (min-width:821px){nav.tabbar,html[data-world] nav.tabbar{left:auto!important;right:32px!important;transform:none!important}
+nav.tabbar svg{display:none!important}nav.tabbar a{gap:0}
+html[data-world] .ar-top>span:last-child,html[data-world] .fg-r{visibility:hidden}}
