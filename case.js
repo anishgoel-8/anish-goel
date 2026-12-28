@@ -57,7 +57,7 @@
     if (b.list) extra += `<ul class="cs-list">${b.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
     if (b.nums) extra += `<div class="cs-nums">${b.nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
     if (b.cards) below += `<div class="cs-cards${b.tall ? ' tall' : ''}">${b.cards.map(([t, d, im]) => `<div><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}${im ? `<img src="${src(im)}" alt="${esc(t)}" data-zoom="${src(im)}" loading="lazy" />` : ''}</div>`).join('')}</div>`;
-    if (b.pairs) below += `<div class="cs-pairs" data-n="${b.pairs.length}">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l ? '' : '')}</figure>`).join('')}</div>`;
+    if (b.pairs) below += `<div class="cs-pairs" data-n="${b.pairs.length}">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l)}</figure>`).join('')}</div>`;
     if (b.phones) below += `<div class="cs-phones">${b.phones.map(x => zb(x)).join('')}</div>`;
     const wide = !fig;
     const t = `<div class="t"><p class="cs-tag">${esc(b.tag)}</p><h2>${esc(b.claim)}</h2>${b.desc ? `<p class="cs-desc">${esc(b.desc)}</p>` : ''}${extra}</div>`;
@@ -91,7 +91,7 @@
       <header class="fg-top">
         <div class="fg-l"><span class="fg-logo" aria-hidden="true"><i style="background:#f24e1e"></i><i style="background:#ff7262"></i><i style="background:#a259ff"></i><i style="background:#1abcfe"></i></span></div>
         <nav class="fg-file" aria-label="Breadcrumb"><span>Anish's files</span><i>/</i><span>UX</span><i>/</i><b>${esc(p.name)}</b></nav>
-        <div class="fg-r"><span class="fg-av" title="Anish Goel" aria-hidden="true">AG</span></div>
+        <div class="fg-r"><img class="fg-av" src="images/brand/kathakrit-mark-orange.svg" width="28" height="28" alt="" aria-hidden="true" /></div>
       </header>
       <nav class="fg-chips" aria-label="Frames">${frames.map(([fid, name]) => `<a href="#${fid}" data-f="${fid}">${esc(name.length > 26 ? name.slice(0, 24) + '…' : name)}</a>`).join('')}</nav>
       <div class="fg-shell">

@@ -6,40 +6,39 @@
 <title>Page not found, Anish Goel</title>
 <meta name="robots" content="noindex" />
 <link rel="icon" href="images/brand/kathakrit-favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="images/brand/kathakrit-favicon-512.png" />
-<link href="/fonts/contact.css" rel="stylesheet" />
 <style>
-  :root { --bg: #071014; --ink: #ece4d0; --soft: #8f9c98; --lamp: #e9b44c; --line: rgba(236, 228, 208, .18); }
-  * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; }
-  body { display: grid; place-items: center; padding: 24px 16px; font: 400 17px/1.55 "Archivo", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
-    background: var(--bg) radial-gradient(rgba(236, 228, 208, .07) 1px, transparent 1.4px) 7px 7px / 14px 14px; }
-  main { width: min(640px, 100%); }
-  .code { font: 700 clamp(88px, 26vw, 200px)/.9 "Silkscreen", monospace; color: var(--lamp); letter-spacing: -.02em; }
-  .code span { display: inline-block; animation: hop 1.6s steps(2) infinite; animation-delay: calc(var(--i) * .2s); }
-  @keyframes hop { 50% { transform: translateY(-.06em); } }
-  h1 { margin-top: 26px; font-size: clamp(28px, 4vw, 40px); font-weight: 800; font-stretch: 80%; letter-spacing: -.02em; line-height: 1.05; }
-  p { margin-top: 10px; color: var(--soft); max-width: 46ch; }
-  nav.go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-  nav.go a { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; text-decoration: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: background .3s, color .3s; }
-  nav.go a:first-child { background: var(--ink); color: var(--bg); box-shadow: none; }
-  nav.go a:hover { background: var(--lamp); color: var(--bg); box-shadow: none; }
-  nav.go a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { .code span { animation: none; } }
+  @font-face{font-family:"Newsreader";src:url(/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+  @font-face{font-family:"Anish Hand";src:url(/fonts/hand/anish-hand.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Fragment Mono";src:url(/fonts/fragment-mono.woff2) format("woff2");font-display:swap}
+  :root{--bg:#17130f;--ink:#e4e1d6;--soft:#b3aa9c;--acc:#ff5a1f;--line:rgba(228,225,214,.14)}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{display:grid;place-items:center;padding:24px 16px;font:400 18px/1.55 "Newsreader",Georgia,serif;color:var(--ink);background:var(--bg)}
+  main{width:min(620px,100%)}
+  .code{font:400 clamp(96px,24vw,180px)/.9 "Anish Hand",cursive;color:var(--acc)}
+  h1{margin-top:18px;font-size:clamp(30px,4.2vw,42px);font-weight:500;line-height:1.1}
+  p{margin-top:12px;color:var(--soft);max-width:46ch}
+  nav.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  nav.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:16px}
+  nav.go a:first-child{background:var(--ink);color:#17130f;border-color:var(--ink)}
+  nav.go a:hover{border-color:var(--ink)}
+  nav.go a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .ksig{display:none}
 </style>
-<link rel="stylesheet" href="navbar.css?v=21" />
+<link rel="stylesheet" href="navbar.css?v=22" />
 </head>
 <body>
 <main>
-  <div class="code" aria-hidden="true"><span style="--i:0">4</span><span style="--i:1">0</span><span style="--i:2">4</span></div>
+  <div class="code" aria-hidden="true">404</div>
   <h1>This page doesn't exist.</h1>
   <p>This story has no page here. The link might be old or have a typo. Everything I've made is on the home page.</p>
-  <p style="margin-top:28px"><span class="ksig"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill-rule="evenodd" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg><b>Kathakrit</b><i>stories, crafted</i></span></p>
+  
   <nav class="go" aria-label="Where to go instead">
     <a href="/">Go to the home page</a>
-    <a href="/index.html#work">See the work</a>
+    <a href="/index.html#ux">See the work</a>
     <a href="/contact.html">Contact me</a>
   </nav>
 </main>
-<script src="mobile.js?v=6" defer></script>
+<script src="mobile.js?v=8" defer></script>
 </body>
 </html>

@@ -334,7 +334,7 @@
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #121316; }</style>
 <link rel="stylesheet" href="mobile.css?v=3" />
-<link rel="stylesheet" href="navbar.css?v=21" />
+<link rel="stylesheet" href="navbar.css?v=22" />
 </head>
 <body>
 <div id="abyss" aria-hidden="true"></div>
@@ -343,7 +343,7 @@
 <header class="nav">
   <div class="bar">
     <a class="me-link" href="index.html">Anish<span class="sn">&nbsp;Goel</span></a>
-    <a class="l" href="index.html#work" aria-current="true">Work</a>
+    <a class="l" href="index.html#ux" aria-current="true">Work</a>
     <a class="l" href="index.html#about">About</a>
     <a class="l" href="contact.html">Contact</a>
     <a class="l" href="portfolios.html">Portfolios</a>
@@ -370,9 +370,9 @@
 </dialog>
 
 <script src="cut.js?v=9"></script>
-<script src="work.js?v=91"></script>
-<script src="pages.js?v=91"></script>
-<script src="cases.js?v=91"></script>
+<script src="work.js?v=92"></script>
+<script src="pages.js?v=92"></script>
+<script src="cases.js?v=92"></script>
 <script src="strife.js?v=17"></script>
 <script src="cogniva.js?v=6"></script>
 <script src="buko.js?v=2"></script>
@@ -386,7 +386,7 @@ const id = window.PROJECT_ID || new URLSearchParams(location.search).get('p');
 const i = WORK.findIndex(p => p.id === id), p = WORK[i], main = $('#main');
 
 if (!p) {
-  main.innerHTML = `<div class="wrap missing"><h1>Not here</h1><p class="pitch">That project doesn't exist. All of the work is on the home page.</p><div class="cta"><a class="btn solid" href="index.html#work">See all work</a></div></div>`;
+  location.replace('/404.html');
 } else {
   const g = PAGES[p.id] || {}, next = WORK[(i + 1) % WORK.length];
   document.title = `${p.name}, by Anish Goel`;
@@ -449,7 +449,7 @@ if (!p) {
   const opening = full ? `<section class="cs-full" style="--rb:${r.bg || p.bg || '#0c1a1f'};--bgimg:url('${src(r.img)}')"><div class="bd" aria-hidden="true"></div><img src="${src(r.img)}" alt="${esc(p.name)}" fetchpriority="high" /><a class="cue" href="#intro">Scroll</a></section>
   <div class="wrap cs-top after-full" id="intro">
     <div>
-      <p class="cs-crumb"><a class="u" href="index.html#work">Work</a> / ${esc(p.label)}, ${esc(p.year)}</p>
+      <p class="cs-crumb"><a class="u" href="index.html#ux">Work</a> / ${esc(p.label)}, ${esc(p.year)}</p>
       <h1 class="${p.name.length > 14 ? 'long' : ''}">${esc(p.name)}</h1>
       ${p.award ? `<p class="cs-award">${esc(g.award || p.award)}</p>` : ''}
     </div>
@@ -460,7 +460,7 @@ if (!p) {
     </div>
   </div>` : `<div class="wrap cs-top">
     <div>
-      <p class="cs-crumb"><a class="u" href="index.html#work">Work</a> / ${esc(p.label)}, ${esc(p.year)}</p>
+      <p class="cs-crumb"><a class="u" href="index.html#ux">Work</a> / ${esc(p.label)}, ${esc(p.year)}</p>
       <h1 class="${p.name.length > 14 ? 'long' : ''}">${esc(p.name)}</h1>
       ${p.award ? `<p class="cs-award">${esc(g.award || p.award)}</p>` : ''}
       <p class="cs-hook">${esc(c.hook || p.line)}</p>
@@ -529,7 +529,7 @@ if (!p) {
 const onScroll = () => document.documentElement.classList.toggle('scrolled', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 </script>
-<script src="mobile.js?v=6" defer></script>
+<script src="mobile.js?v=8" defer></script>
 <script src="float-cta.js?v=5" defer></script>
 <script src="alts.js?v=91"></script>
 </body>

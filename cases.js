@@ -349,12 +349,12 @@ const CASES = {
   rov: {
     kind: 'brand',
     hook: 'The studio\'s site, and everything with its name on it.',
-    sub: 'I design and maintain Range of View Studios\' website, and make its graphics for screen and print.',
+    sub: 'I designed and maintained Range of View Studios\' website, and made its graphics for screen and print.',
     reel: { img: 'rov/rov-logo.png', bg: '#0b0f11' },
-    part: [['Role', 'Web and graphic designer'], ['Status', 'Ongoing'], ['Where', 'Savannah, GA'], ['Tools', 'Figma']],
-    did: ['Build and maintain the site.', 'Make the visual assets.', 'Keep the brand consistent.', 'Help set the creative direction.'],
+    part: [['Role', 'Web and graphic designer'], ['When', 'Sep 2025 to Jun 2026'], ['Where', 'Savannah, GA'], ['Tools', 'Figma']],
+    did: ['Built and maintained the site.', 'Made the visual assets.', 'Kept the brand consistent.', 'Helped set the creative direction.'],
     beats: [],
-    outcome: 'Ongoing, at rovstudios.com.',
+    outcome: 'Sep 2025 to Jun 2026, at rovstudios.com.',
     more: [],
   },
 

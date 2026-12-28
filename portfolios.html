@@ -356,13 +356,14 @@
     #clay { padding-bottom: 96px; }
   }
   @media (max-width: 820px) { #clay { padding-bottom: 96px; } }
+.fnote{margin:12px 0 0;font-size:13px;line-height:1.5;color:#b3aa9c}.fnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #121316; }</style>
 <link rel="stylesheet" href="mobile.css?v=3" />
 <link rel="stylesheet" href="paper-theme.css?v=5" />
 <link rel="stylesheet" href="brand-theme.css?v=12" />
-<link rel="stylesheet" href="navbar.css?v=21" />
+<link rel="stylesheet" href="navbar.css?v=22" />
 <style>body::after{content:"";position:fixed;inset:0;z-index:350;pointer-events:none;background:url(images/grain.webp) 0 0/128px 128px repeat;opacity:.015}</style>
 </head>
 <body>
@@ -569,6 +570,7 @@
         <div class="f full"><label for="fMsg"><span>What you make, and what you want the site to do</span><span id="count">0 / 600</span></label><textarea id="fMsg" name="message" required maxlength="600" placeholder="I'm an illustrator. I need a site that gets me picture-book work."></textarea></div>
         <div class="hp" aria-hidden="true"><label for="fHp">Leave this empty</label><input id="fHp" name="_honey" type="text" tabindex="-1" autocomplete="off" /></div>
         <div class="send"><button class="btn" type="submit" id="sendBtn">Send to Anish</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
+        <p class="fnote">Your message reaches my inbox through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>. I only use your details to reply.</p>
       </form>
     </section>
   </div>
@@ -1132,9 +1134,9 @@ if (document.getElementById('form')) {   // only where this piece is on the page
     btn.disabled = true; btn.textContent = 'Sending…'; say('');
     const mailto = `mailto:${TO}?subject=${encodeURIComponent('Portfolio build for ' + name)}&body=${encodeURIComponent(($('#fPkg').value ? 'Package: ' + $('#fPkg').value + '\n\n' : '') + message + '\n\n' + name + '\n' + email)}`;
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${TO}`, {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, package: $('#fPkg').value || 'Not sure yet', message, _subject: `Portfolio build for ${name}` + ($('#fPkg').value ? `: ${$('#fPkg').value}` : ''), _template: 'table', _captcha: 'false' })
+        body: JSON.stringify({ access_key: 'bd7b5b49-a58f-429c-8d06-c9ccaa8e6367', from_name: 'Anish Goel portfolio', subject: `Portfolio build for ${name}` + ($('#fPkg').value ? `: ${$('#fPkg').value}` : ''), replyto: email, Name: name, Email: email, Package: $('#fPkg').value || 'Not sure yet', Message: message, botcheck: '' })
       });
       const d = await r.json().catch(() => ({}));
       if (r.ok && String(d.success) === 'true') { form.reset(); count.textContent = '0 / 600'; btn.textContent = 'Sent'; say(`Sent. I'll write back to ${email} within a day.`, 'ok'); return; }
@@ -1148,7 +1150,7 @@ if (document.getElementById('form')) {   // only where this piece is on the page
 })();
 </script>
 <script src="cut.js?v=9"></script>
-<script src="mobile.js?v=6" defer></script>
+<script src="mobile.js?v=8" defer></script>
 <script src="portfolios-phone.js?v=4" defer></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>
 <script type="module">
