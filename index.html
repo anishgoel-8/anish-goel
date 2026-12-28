@@ -687,6 +687,15 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 /* the card's two faces get their light back: a cobalt glow behind the A, a vermilion glow behind the G */
 .w3-front{background:radial-gradient(85% 65% at 50% 42%,rgba(63,99,216,.32),transparent 72%),radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px) 0 0/18px 18px,#121419!important}
 .w3-back{background:radial-gradient(90% 70% at 50% 42%,#5a210d,#150f0c 76%)!important}
+
+/* landing tune-up: navy UX face, quieter giant letters, bigger handwriting line, bolder headline, the role in plain view */
+.w3-front{background:radial-gradient(85% 65% at 50% 42%,rgba(63,99,216,.38),transparent 72%),radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px) 0 0/18px 18px,#0f1a36!important}
+.w3-watermark{opacity:.035!important}
+.w3-h{font-weight:600!important}
+.w3-h .serif{font-size:.75em!important}
+.w3-dna{font:500 15px/1.3 "Archivo",sans-serif!important;letter-spacing:0!important;opacity:1!important;color:#ecebe7;display:inline-flex!important}
+@media (max-width:760px){.w3-dna{font-size:14px!important;margin-top:6px}}
+@media (min-width:761px){.w3-bottom{box-sizing:border-box;width:calc(min(100% + 96px,1560px) - 2*var(--gut));margin-left:calc((100% + 96px - min(100% + 96px,1560px))/2 + var(--gut) - 48px)}}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
 <link rel="stylesheet" href="navbar.css?v=24" />
@@ -723,13 +732,13 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 <line x1="150" y1="140" x2="190" y2="112" stroke="#3f63d8" stroke-width="3"/><circle cx="190" cy="112" r="7" fill="#1e1e1e" stroke="#3f63d8" stroke-width="3"/><rect x="143" y="133" width="14" height="14" fill="#3f63d8"/></svg>
             <div class="w3-sheen" id="w3SheenA" aria-hidden="true"></div>
             <div class="w3-face-top"><span>Side A · UX</span><span>5 frames</span></div>
-            <div class="w3-face-bot"><div><h2>UX Design</h2></div><a class="w3-face-link" href="#ux" data-go="ux" aria-label="Open the UX file">→</a></div>
+            <div class="w3-face-bot"><div><h2>UX Design</h2></div></div>
           </div>
           <div class="w3-face w3-back">
             <svg class="mk" viewBox="0 0 240 240" aria-hidden="true"><path d="M122.73081924577373 195.0Q107.1261378413524 195.0 93.86215864759427 189.34330299089726Q80.59817945383614 183.68660598179451 70.65019505851754 173.54356306892066Q60.702210663198954 163.4005201560468 55.14304291287386 149.74642392717814Q49.583875162548765 136.09232769830948 49.583875162548765 119.90247074122236Q49.583875162548765 103.71261378413523 54.94798439531859 89.96098829648894Q60.31209362808842 76.20936280884264 70.16254876462938 66.16384915474643Q80.01300390117035 56.118335500650204 93.27698309492848 50.5591677503251Q106.5409622886866 45.0 122.14564369310793 45.0Q137.75032509752924 45.0 150.13654096228868 50.266579973992194Q162.5227568270481 55.53315994798439 171.10533159947983 64.21326397919375Q179.68790637191154 72.89336801040312 183.39401820546163 83.23146944083224L159.79193758127437 94.5448634590377Q155.6957087126138 83.23146944083224 145.94278283485045 76.20936280884266Q136.1898569570871 69.18725617685305 122.14564369310793 69.18725617685305Q108.49154746423926 69.18725617685305 98.0559167750325 75.62418725617685Q87.62028608582574 82.06111833550065 81.86605981794537 93.37451235370611Q76.11183355006501 104.68790637191157 76.11183355006501 119.90247074122236Q76.11183355006501 135.11703511053315 82.06111833550065 146.52795838751626Q88.01040312093627 157.93888166449935 98.54356306892066 164.37581274382313Q109.07672301690506 170.81274382314695 122.73081924577373 170.81274382314695Q133.84915474642392 170.81274382314695 143.21196358907673 166.42392717815343Q152.5747724317295 162.03511053315992 158.23146944083226 153.94018205461637Q163.88816644993497 145.84525357607282 163.88816644993497 134.72691807542262V123.60858257477243L175.9817945383615 134.14174252275683H122.14564369310793V111.71001300390117H190.4161248374512V126.33940182054616Q190.4161248374512 143.11443433029908 184.7594278283485 155.98829648894667Q179.10273081924578 168.86215864759427 169.44733420026006 177.54226267880364Q159.79193758127437 186.222366710013 147.69830949284784 190.61118335500652Q135.6046814044213 195.0 122.73081924577373 195.0Z" fill="#ecebe7"/><path d="M106.0 96.0 L146.0 120 L106.0 144.0 Z" fill="#e55a24"/></svg>
             <div class="w3-sheen" id="w3SheenB" aria-hidden="true"></div>
             <div class="w3-face-top"><span>Side B · Games</span><span>4 games</span></div>
-            <div class="w3-face-bot"><div><h2>Game Design</h2></div><a class="w3-face-link" href="#games" data-go="games" aria-label="Walk into the arcade">→</a></div>
+            <div class="w3-face-bot"><div><h2>Game Design</h2></div></div>
           </div>
           <div class="w3-edge-l" aria-hidden="true"></div><div class="w3-edge-r" aria-hidden="true"></div>
         </div>
@@ -739,7 +748,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
       <div class="w3-bottom">
         <div class="w3-title-block">
           <p class="w3-h">I tell stories <span class="serif" id="w3SubWord">some you tap through</span></p>
-          <span class="w3-dna"><i aria-hidden="true"></i><span id="w3DnaTxt">Side A / UX · Figma, research, front end</span></span>
+          <span class="w3-dna"><i aria-hidden="true"></i><span id="w3DnaTxt">UX designer and game developer</span></span>
         </div>
         <div class="w3-right-ctrl">
           <div class="w3-action-row">
@@ -1076,10 +1085,9 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
     const s = isGame ? 'gm' : 'ux'; if (s === side) return; side = s;
     mark.textContent = isGame ? 'PLAY' : 'UX';
     subWord.textContent = isGame ? 'some you play' : 'some you tap through';
-    dnaTxt.textContent = isGame ? 'Side B / Games · Unity, Twine, Processing' : 'Side A / UX · Figma, research, front end';
     cta.href = isGame ? '#games' : '#ux'; cta.dataset.go = isGame ? 'games' : 'ux'; cta.textContent = isGame ? 'See the games' : 'Open the UX file';
     land.classList.toggle('s-gm', isGame);
-    front.querySelector('a').tabIndex = isGame ? -1 : 0; back.querySelector('a').tabIndex = isGame ? 0 : -1; }
+    }
   function renderFrame(){
     slab.style.transform = `rotateX(${tiltX.toFixed(1)}deg) rotateY(${(angle + lean).toFixed(2)}deg)`;
     const rad = angle * Math.PI / 180, cos = Math.abs(Math.cos(rad));
@@ -1144,20 +1152,20 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
       const real = document.querySelector('.brandmk .wname'), copy = real.cloneNode(true);
       copy.innerHTML = copy.innerHTML.replace(/wo-name/g, 'wo-name-l'); copy.style.setProperty('--at', '0s');
       let span = 0; copy.querySelectorAll('.wo path').forEach(pt => { const d = parseFloat(pt.style.getPropertyValue('--d')) || 0, t = parseFloat(pt.style.getPropertyValue('--t')) || 0; span = Math.max(span, d + t); });
-      const WRITE = 1.25, sp = span ? WRITE / span : 1; copy.style.setProperty('--sp', sp); $('#klName').appendChild(copy);
+      const WRITE = .55, sp = span ? WRITE / span : 1; copy.style.setProperty('--sp', sp); $('#klName').appendChild(copy);
       const N = $('#klN'), t0 = performance.now(); let done = document.readyState === 'complete', shown = 0;
       addEventListener('load', () => { done = true; }, { once: true });
-      const tick = now => { const el = now - t0, goal = (done && el > WRITE * 1000) || el > 2600 ? 100 : Math.min(95, el / (WRITE * 10));
+      const tick = now => { const el = now - t0, goal = (done && el > WRITE * 1000) || el > 1100 ? 100 : Math.min(95, el / (WRITE * 10));
         shown += (goal - shown) * (goal === 100 ? .3 : .2); const v = goal === 100 && shown > 98.5 ? 100 : Math.min(99, Math.round(shown));
         N.textContent = v; L.style.setProperty('--p', v + '%'); L.setAttribute('aria-valuenow', v);
         if (v < 100) return requestAnimationFrame(tick);
         setTimeout(() => {   // the written name flies to the page's name, then the page shows through
           const a = copy.getBoundingClientRect(), b = real.getBoundingClientRect();
-          copy.animate([{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})` }], { duration: 520, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished.then(() => {
+          copy.animate([{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})` }], { duration: 340, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }).finished.then(() => {
             real.classList.add('kl-written'); document.body.classList.remove('kl-wait');
             L.classList.add('done'); slab.style.opacity = ''; slab.classList.add('intro');
-            setTimeout(() => { slab.classList.remove('intro'); L.remove(); renderFrame(); }, 450); });
-          N.style.opacity = 0; L.querySelector('.kl-bar').style.opacity = 0; }, 320); };
+            setTimeout(() => { slab.classList.remove('intro'); L.remove(); renderFrame(); }, 260); });
+          N.style.opacity = 0; L.querySelector('.kl-bar').style.opacity = 0; }, 100); };
       requestAnimationFrame(tick); } }
 }
 /* the phone UX file */
