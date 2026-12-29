@@ -11,7 +11,7 @@ const CASES = {
     kind: 'game',
     hook: 'You died at 2:07 a.m. A voice sends you back one week.',
     sub: 'Keep Iris and Naomi alive. A visual novel I wrote and built in Twine, with six endings.',
-    reel: { video: 'demortuis/play-session.mp4', poster: 'demortuis/title-share.jpg', label: 'Watch a play session' },
+    reel: { video: 'demortuis/play-session.mp4', poster: 'demortuis/title.webp', label: 'Watch a play session' },
     part: [['Role', 'Writer, designer and developer'], ['Built in', 'Twine'], ['Team', 'Me, with character art by Ishan Iyer'], ['Year', '2026']],
     did: ['Wrote the story.', 'Designed the systems: two meters and timed texts.', 'Built it in Twine.', 'Shot all 31 backgrounds on my own campus.'],
     beats: [
