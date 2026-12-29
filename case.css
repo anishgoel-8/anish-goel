@@ -491,3 +491,6 @@ html[data-world=paper]{--ui:"Archivo","Helvetica Neue",Arial,sans-serif;--fig:"A
 :is([data-world=arcade],[data-world=figma]) .cs-pairs img{aspect-ratio:auto!important;flex:none!important}
 /* box art melts into the page instead of sitting in a hard rectangle */
 .ar-full img{-webkit-mask-image:radial-gradient(120% 95% at 50% 40%,#000 62%,transparent 100%);mask-image:radial-gradient(120% 95% at 50% 40%,#000 62%,transparent 100%)}
+.cs-home{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;transition:background .2s}
+.cs-home:hover{background:rgba(255,255,255,.08)}.cs-home svg{width:30px;height:30px}
+.cs-home:focus-visible{outline:2px solid #3f63d8;outline-offset:2px}

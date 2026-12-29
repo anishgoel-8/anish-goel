@@ -212,7 +212,7 @@ const CASES = {
     kind: 'ux',
     hook: 'See which muscle is really doing the work.',
     sub: 'A muscle-activation app, designed in Figma and shipped as a working front end in 48 hours at Figbuild 2026.',
-    reel: { img: 'myon/myon-product-mockup.png', bg: '#000' },
+    reel: { img: 'myon/myon.jpg', bg: '#000' },
     part: [['Role', 'UI and UX, front end, visual identity'], ['Team', '2 people'], ['Time', '48 hours'], ['Tools', 'Figma, Figma Make, TypeScript, Tailwind']],
     did: ['Mapped the flow in Figma.', 'Prototyped it in Figma Make.', 'Built it in TypeScript and Tailwind.', 'Designed the identity.'],
     beats: [
