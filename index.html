@@ -885,7 +885,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 <footer class="foot wrap"><span class="ksig"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill-rule="evenodd" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg><b>Kathakrit</b><i>stories, crafted</i></span><span>My name is in my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
 
 <script src="work.js?v=93" defer></script>
-<script src="webp.js?v=92" defer></script>
+<script src="webp.js?v=93" defer></script>
 <script type="module">
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
@@ -958,7 +958,7 @@ function landStep(){
 /* UX world */
 const ux = $('#ux');
 const UXP = ['myon','cogniva','dishcover','heard','lyricwave'];
-const COVER = { myon:'images/hc/myon.jpg', dishcover:'images/hc/dishcover.jpg' };
+const COVER = { myon:'images/hc/myon-logo.jpg', dishcover:'images/hc/dishcover.jpg' };
 const NOTE = { myon:'shipped a real front end in 48 hrs', cogniva:'designing for people who never asked for tech', dishcover:'won the EPDA with my team', heard:'a delivery tracker, but for being heard', lyricwave:'Hindi songs, in Hinglish, word by word' };
 const SIZE = { myon:'390 × 844', cogniva:'1280 × 800', dishcover:'390 × 844', heard:'1440 × 900', lyricwave:'1920 × 1080' };
 const projects = UXP.map(id => { const w = WORK.find(x => x.id === id); return { ...w, cover: COVER[id] || w.cover, note: NOTE[id], size: SIZE[id] }; });

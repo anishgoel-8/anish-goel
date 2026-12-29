@@ -51,10 +51,10 @@ const CASES = {
       { tag: 'Rewards', claim: 'Beat a boss, keep its power.', desc: 'Each win changes how you play the next level, so the order you pick matters.',
         cards: [['Hardy\'s Spikes', 'Fire his spike lash yourself. It sets enemies on fire.', 'hooker/unlock-hardy.webp'], ['Poison Hook', 'Oscar\'s teeth on your hook. Every hook hit poisons.', 'hooker/unlock-poison.webp'],
                 ['Siren\'s Chain', 'Pull an enemy to you and hold it. Bosses get stunned.', 'hooker/unlock-chain.webp'], ['Ariel', 'Free her from the jail in level 2. She calls down a column of light.', 'hooker/cast-ariel.webp']] },
-      { tag: 'Levels', claim: 'A boat between every level.', desc: 'After each boss you sail on. From the boat you can go back to any level you have already cleared.', img: 'hooker/shipyard-2.png' },
+      { tag: 'Levels', claim: 'A boat between every level.', desc: 'After each boss you sail on. From the boat you can go back to any level you have already cleared.', img: 'hooker/ocean.png' },
     ],
     outcome: 'Finished: a tutorial, four levels, four bosses and an ending. Free to play on itch.io.',
-    more: ['hooker/itch-shot-1.jpg', 'hooker/itch-shot-3.jpg', 'hooker/ocean.png'],
+    more: ['hooker/itch-shot-1.jpg', 'hooker/itch-shot-3.jpg'],
   },
 
   marlowe: {
