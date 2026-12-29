@@ -57,7 +57,7 @@
     if (b.img) fig = `<figure class="cs-fig${b.phone ? ' phone' : ''}" data-zoom="${src(b.img)}">${img(b.img, b.cap || b.claim || '')}</figure>`;
     if (b.list) extra += `<ul class="cs-list">${b.list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
     if (b.nums) extra += `<div class="cs-nums">${b.nums.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
-    if (b.cards) below += `<div class="cs-cards${b.tall ? ' tall' : ''}">${b.cards.map(([t, d, im]) => `<div><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}${im ? `<img src="${src(im)}" alt="${esc(t)}" data-zoom="${src(im)}" loading="lazy" />` : ''}</div>`).join('')}</div>`;
+    if (b.cards) below += `<div class="cs-cards${b.tall ? ' tall' : ''}">${b.cards.map(([t, d, im, w]) => `<div${w ? ' class="wide"' : ''}><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}${im ? `<img src="${src(im)}" alt="${esc(t)}" data-zoom="${src(im)}" loading="lazy" />` : ''}</div>`).join('')}</div>`;
     if (b.pairs) below += `<div class="cs-pairs" data-n="${b.pairs.length}">${b.pairs.map(([l, im]) => `<figure data-zoom="${src(im)}">${l ? `<figcaption>${esc(l)}</figcaption>` : ''}${img(im, l ? '' : '')}</figure>`).join('')}</div>`;
     if (b.phones) below += `<div class="cs-phones">${b.phones.map(x => zb(x)).join('')}</div>`;
     const wide = !fig;

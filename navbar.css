@@ -130,6 +130,8 @@ html:active-view-transition-type(game)::view-transition-old(root){animation:none
 html:active-view-transition-type(studio)::view-transition-new(root){animation:vt-studio .65s cubic-bezier(.77,0,.18,1) both}
 html:active-view-transition-type(studio)::view-transition-old(root){animation:none}
 html:active-view-transition-type(talk)::view-transition-new(root){animation-name:vt-talk}
+html:active-view-transition-type(extras)::view-transition-new(root){animation:vt-extras .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-extras{from{opacity:0;transform:translateY(-28px) rotate(-.6deg)}}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
 @keyframes vt-home{from{opacity:0;transform:scale(.97)}}

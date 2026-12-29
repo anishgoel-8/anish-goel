@@ -698,7 +698,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 @media (min-width:761px){.w3-bottom{box-sizing:border-box;width:calc(min(100% + 96px,1560px) - 2*var(--gut));margin-left:calc((100% + 96px - min(100% + 96px,1560px))/2 + var(--gut) - 48px)}}
 </style>
 <script>try{if((sessionStorage.getItem('pxcut')==='1'||!sessionStorage.getItem('ktIntro'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('cutin')}catch(e){}</script>
-<link rel="stylesheet" href="navbar.css?v=27" />
+<link rel="stylesheet" href="navbar.css?v=28" />
 <style>
 /* extras: a clear hover, lift, light border, picture leans in, the title takes the accent */
 .xgrid .x{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .35s!important}
@@ -885,7 +885,7 @@ html[data-cvlight="1"] .uxhint,html[data-cvlight="1"] .skipux{color:#4a4640}
 <footer class="foot wrap"><span class="ksig"><svg viewBox="10 10 180 180" aria-hidden="true"><path fill-rule="evenodd" d="M28.97 21.37Q117.84 46.35 175.69 95.8L95.83 95.8A13.5 13.5 0 1 0 95.83 104.2L175.69 104.2Q117.84 153.65 28.97 178.63Q24.03 180.02 24.96 175.04Q39.04 100 24.96 24.96Q24.03 19.98 28.97 21.37Z"/></svg><b>Kathakrit</b><i>stories, crafted</i></span><span>My name is in my own handwriting, turned into a font.</span><span>© 2026 Anish Goel</span></footer>
 
 <script src="work.js?v=93" defer></script>
-<script src="webp.js?v=93" defer></script>
+<script src="webp.js?v=94" defer></script>
 <script type="module">
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
@@ -916,14 +916,21 @@ function go(m){
   if ((m === 'ux' || m === 'all' || m === 'game') && !PHONE.matches && !RM && document.body.classList.contains('mode-pick') && scrollY < innerHeight * .5) return enterUX(m);
   if (m === 'pick') resetLand();
   setMode(m); landStep(); setTimeout(landStep, 50); setTimeout(navState, 60); setTimeout(navState, 900); requestAnimationFrame(() => {
-  if (m === 'pick') return scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  if (m === 'pick') return scrollTo({ top: 0, behavior: RM || window.__vtNow ? 'auto' : 'smooth' });
   const el = document.getElementById(m === 'game' ? 'games' : m === 'extras' ? 'extras' : PHONE.matches ? 'uxm' : 'ux');
   const top = m === 'game' || m === 'extras' || PHONE.matches ? el.getBoundingClientRect().top + scrollY : el.getBoundingClientRect().top + scrollY + innerHeight * .02;
-  scrollTo({ top, behavior: RM ? 'auto' : 'smooth' }); }); }
+  scrollTo({ top, behavior: RM || window.__vtNow ? 'auto' : 'smooth' }); }); }
+/* menu tabs: each one opens with its own page transition (styles in navbar.css) */
+function goVT(m){
+  const big = (m === 'ux' || m === 'all' || m === 'game') && !PHONE.matches && document.body.classList.contains('mode-pick') && scrollY < innerHeight * .5;
+  if (RM || big || !document.startViewTransition) return go(m);
+  const type = m === 'game' ? 'game' : m === 'pick' ? 'home' : m === 'extras' ? 'extras' : 'ux';
+  try { document.startViewTransition({ update: () => new Promise(r => { window.__vtNow = true; go(m); requestAnimationFrame(() => requestAnimationFrame(() => { window.__vtNow = false; r(); })); }), types: [type] }); } catch (e) { go(m); }
+}
 document.addEventListener('click', e => { const a = e.target.closest('[data-go],[data-mode]'); if (!a) return; e.preventDefault();
-  if (a.dataset.mode) return go(a.dataset.mode);
+  if (a.dataset.mode) return goVT(a.dataset.mode);
   const want = a.dataset.go === 'ux' ? 'ux' : 'game', cur = document.body.classList.contains('mode-all') ? 'all' : want;
-  go(cur === 'all' ? 'all' : want); });
+  goVT(cur === 'all' ? 'all' : want); });
 
 /* landing → UX: a live preview of the Figma file opens out of the UX column and fills the screen */
 const wrap = $('#landwrap'), layer = $('#uxlayer'), cvs = $('#uxgl'), uxCell = document.getElementById('flip');
@@ -1207,7 +1214,7 @@ onScroll();
 { let t = 0; const warm = () => { clearTimeout(t); t = setTimeout(() => { ['pointermove','keydown','touchstart','wheel'].forEach(k => removeEventListener(k, warm)); if (!world) (window.requestIdleCallback || setTimeout)(() => { if (!world) bootWorld(); }); }, 3000); };
   ['pointermove','keydown','touchstart','wheel'].forEach(t => addEventListener(t, warm, { passive: true })); }
 </script>
-<script src="cut.js?v=13"></script>
+<script src="cut.js?v=14"></script>
 <script>(()=>{const k=document.getElementById('kname');if(!k)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){k.classList.add('on');return}
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){k.classList.add('on');io.disconnect()}},{threshold:.1,rootMargin:'0px 0px 15% 0px'});io.observe(k);
