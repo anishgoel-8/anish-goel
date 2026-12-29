@@ -148,7 +148,7 @@
   #mudit { --rbg: #0e0e0f; --rink: #ecebe6; background: #0e0e0f; color: #ecebe6; }
   #mudit .wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); padding-top: 88px; padding-bottom: 88px; }
   #mudit h2 { font-weight: 900; font-stretch: 85%; letter-spacing: -.04em; }
-  #mudit .tag { color: #ff5a1f; font-weight: 600; }
+  #mudit .tag { color: #e55a24; font-weight: 600; }
   #mudit .why { color: rgba(236, 235, 230, .72); }
   #mudit .win { position: relative; border-radius: 16px; overflow: hidden; background: #18181a; box-shadow: 0 0 0 1px rgba(236, 235, 230, .12), 0 40px 80px -30px #000; }
   #mudit .bar { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; background: #161618; color: #ecebe6; font-size: 13px; border-bottom: 1px solid rgba(236, 235, 230, .08); }
@@ -160,14 +160,14 @@
   #mudit .tabs { position: absolute; left: 14px; top: 14px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
   #mudit .tabs button { padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #ecebe6; background: rgba(14, 14, 15, .7); box-shadow: inset 0 0 0 1px rgba(236, 235, 230, .18); }
   #mudit .tabs button[aria-pressed="true"] { background: #ecebe6; color: #0e0e0f; }
-  #mudit .apart { position: absolute; right: 14px; bottom: 14px; z-index: 2; padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 14px; color: #0e0e0f; background: #ff5a1f; }
+  #mudit .apart { position: absolute; right: 14px; bottom: 14px; z-index: 2; padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 14px; color: #0e0e0f; background: #e55a24; }
   #mudit .apart[aria-pressed="true"] { background: #ecebe6; }
   #mudit .viewer-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; padding: 9px 16px; border-radius: 999px; background: rgba(20, 20, 22, .78); color: #ecebe6; font-size: 13px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s; backdrop-filter: blur(8px); }
   #mudit .viewer-hint.on { opacity: 1; }
   #mudit .mvm { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
   #mudit .load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; font-size: 14px; color: rgba(236, 235, 230, .6); }
   #mudit .keys { grid-column: 2; margin-top: -4px; }
-  #mudit .keys .visit { background: #ff5a1f; color: #0e0e0f; box-shadow: none; }
+  #mudit .keys .visit { background: #e55a24; color: #0e0e0f; box-shadow: none; }
   #mudit .keys .visit:hover { background: #ecebe6; }
   @media (max-width: 860px) { #mudit .wrap { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 64px; } #mudit .keys { grid-column: auto; } #mudit .view { aspect-ratio: 4 / 4.2; } #mudit .tabs button { font-size: 12px; padding: 6px 10px; } }
   /* Jonas: centred, like a model on a plinth, and the block gets the whole floor */
@@ -246,7 +246,7 @@
   .price-pill:hover { background: var(--acc); }
   #fPkg { width: 100%; height: 50px; padding: 0 14px; border-radius: 14px; border: 0; font: inherit; color: var(--ink); background: rgba(7, 16, 20, .7); box-shadow: inset 0 0 0 1px var(--line); }
   #fPkg:focus { outline: none; box-shadow: inset 0 0 0 2px var(--acc); }
-  #fPkg { color-scheme: dark; } #fPkg option { color: #e4e1d6; background: #211b16; }
+  #fPkg { color-scheme: dark; } #fPkg option { color: #ecebe7; background: #1a1b1f; }
   @media (max-width: 1000px) { .tiers { grid-template-columns: 1fr; max-width: 620px; } }
   @media (max-width: 760px) { .price .nego { border-radius: 16px; align-items: flex-start; } .price .nego::before { margin-top: 7px; flex: none; } .price { padding-top: 80px; } .price-pill { bottom: 86px; } }
   @media (prefers-reduced-motion: reduce) { .price-pill { transition: opacity .2s; } }
@@ -359,10 +359,10 @@
 </style>
 <script>try { if (sessionStorage.getItem('pxcut') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cutin'); } catch (e) {}</script>
 <style>html.cutin::after { content: ""; position: fixed; inset: 0; z-index: 600; background: #121316; }</style>
-<link rel="stylesheet" href="mobile.css?v=3" />
-<link rel="stylesheet" href="paper-theme.css?v=5" />
-<link rel="stylesheet" href="brand-theme.css?v=12" />
-<link rel="stylesheet" href="navbar.css?v=21" />
+<link rel="stylesheet" href="mobile.css?v=6" />
+<link rel="stylesheet" href="paper-theme.css?v=8" />
+<link rel="stylesheet" href="brand-theme.css?v=15" />
+<link rel="stylesheet" href="navbar.css?v=25" />
 <style>body::after{content:"";position:fixed;inset:0;z-index:350;pointer-events:none;background:url(images/grain.webp) 0 0/128px 128px repeat;opacity:.015}</style>
 </head>
 <body>
@@ -1147,8 +1147,8 @@ if (document.getElementById('form')) {   // only where this piece is on the page
 }
 })();
 </script>
-<script src="cut.js?v=9"></script>
-<script src="mobile.js?v=6" defer></script>
+<script src="cut.js?v=12"></script>
+<script src="mobile.js?v=9" defer></script>
 <script src="portfolios-phone.js?v=4" defer></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js","three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"}}</script>
 <script type="module">
@@ -1318,6 +1318,6 @@ const view = document.getElementById('mvView'); if (view) {
 }
 </script>
 <script src="brand-bg.js?v=3" defer></script>
-<script src="float-cta.js?v=5" defer></script>
+<script src="float-cta.js?v=8" defer></script>
 </body>
 </html>
