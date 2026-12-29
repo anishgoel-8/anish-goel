@@ -1105,8 +1105,8 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
     if (!dragging && target === null && Math.abs(vel) <= 0.05 && now > resumeAt && !document.hidden) {
       if (seen) { angle += dt * 0.018; keepGoing = true; } }
     if (!dragging) {
-      if (target !== null) { const diff = target - angle; angle += diff * 0.11; if (Math.abs(diff) < 0.08) { angle = target; target = null; if (navigator.vibrate && matchMedia('(hover:none)').matches) try { navigator.vibrate(8); } catch (_) {} } else keepGoing = true; }
-      else if (Math.abs(vel) > 0.05) { angle += vel; vel *= 0.93;
+      if (target !== null) { const diff = target - angle; angle += diff * 0.06; if (Math.abs(diff) < 0.08) { angle = target; target = null; if (navigator.vibrate && matchMedia('(hover:none)').matches) try { navigator.vibrate(8); } catch (_) {} } else keepGoing = true; }
+      else if (Math.abs(vel) > 0.05) { vel = Math.max(-5, Math.min(5, vel)); angle += vel; vel *= 0.9;
         if (Math.abs(vel) <= 0.35) { vel = 0; holdAuto(); }
         keepGoing = true; } }
     renderFrame(); if (keepGoing) rafId = requestAnimationFrame(loop); else { lastT = 0; if (!dragging && seen && !document.hidden) setTimeout(wake, Math.max(60, resumeAt - performance.now())); } }
@@ -1116,12 +1116,12 @@ const GAMES = ['hooker','demortuis','strife','marlowe'].map(id => { const w = WO
   let hoverX = null;
   let downX = 0, downT = 0;
   arena.addEventListener('pointermove', e => { const r = arena.getBoundingClientRect(); if (e.pointerType === 'mouse' || dragging) tiltX = ((e.clientY - r.top) / r.height - 0.5) * -12;
-    if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; vel = dx * 0.58; angle += vel; }
+    if (dragging) { const dx = e.clientX - lastX; lastX = e.clientX; vel = dx * 0.4; angle += vel; }
     else if (e.pointerType === 'mouse') {
       // slow moves hold the card in 3D (it leans toward the pointer); a quick flick sideways spins it
       lean = ((e.clientX - r.left) / r.width - 0.5) * 22; tiltX = ((e.clientY - r.top) / r.height - 0.5) * -16;
       const now = e.timeStamp; if (hoverX !== null) { const dx = e.clientX - hoverX, sp = Math.abs(dx) / Math.max(1, now - hoverT);
-        if (sp > 1.1) { touched = true; target = null; vel = vel * .4 + dx * .28; wake(); } }
+        if (sp > 1.1) { touched = true; target = null; vel = vel * .4 + dx * .12; wake(); } }
       hoverX = e.clientX; hoverT = now; }
     renderFrame(); });
   arena.addEventListener('pointerleave', () => { hoverX = null; lean = 0; tiltX = 3; renderFrame(); });
