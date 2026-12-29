@@ -1,6 +1,6 @@
 # Anish Goel
 
-> UX designer and game developer studying Interactive Design and Game Development (BFA, minor in UX Design) at SCAD, the Savannah College of Art and Design. He designs apps in Figma, builds front ends in TypeScript, HTML, CSS and JavaScript, and makes games in Unity, Twine and Processing. He ships games and the portfolio websites he builds for artists and designers under the name Kathakrit ("story maker").
+> Game developer and UX designer studying Interactive Design and Game Development (BFA, minor in UX Design) at SCAD, the Savannah College of Art and Design. He designs apps in Figma, builds front ends in TypeScript, HTML, CSS and JavaScript, and makes games in Unity, Twine and Processing. He ships games and the portfolio websites he builds for artists and designers under the name Kathakrit ("story maker").
 
 - Site: https://anish-goel.vercel.app/
 - Email: the.kathakrit@gmail.com
