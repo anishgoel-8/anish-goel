@@ -172,8 +172,8 @@ const CASES = {
       },
       {
         "tag": "Glasses",
-        "claim": "A cassette playing in your view.",
-        "desc": "On Meta’s display glasses there are no buttons to look at. Pinch to pause, swipe to change song, or flip the tape to see what the line means.",
+        "claim": "Just the line, floating in your view.",
+        "desc": "On Meta’s display glasses there are no buttons to look at. Pinch to pause, swipe to change song, or swipe up to see what the line means.",
         "widget": "lw-glasses"
       },
       {
