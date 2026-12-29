@@ -118,25 +118,38 @@ html[data-world] .fg-file,html[data-world] .pp-me{visibility:hidden}html[data-wo
 nav.tabbar svg{display:none!important}nav.tabbar a{gap:0}
 html[data-world] .ar-top>span:last-child,html[data-world] .fg-r{visibility:hidden}}
 @media (min-width:821px){nav.tabbar,html[data-world] nav.tabbar{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
-/* page transitions (see cut.js): one per kind of page */
+/* page transitions (see cut.js and goVT in index.html): each menu tab has its own, tied to what it opens
+   home: the pen slit of the nib opens across the page, with an orange line
+   UX: a Figma frame is selected and grows to fill the screen
+   Games: the page builds up in chunky blocks, like the G
+   Studio: a page turns, like a portfolio being opened
+   Contact: the old page drops back like a letter put away, the new one slides up */
 @view-transition{navigation:auto}
-::view-transition-group(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-::view-transition-old(root){animation:vt-out .3s ease both}
-::view-transition-new(root){animation:vt-in .55s cubic-bezier(.2,.8,.2,1) both}
-html:active-view-transition-type(home)::view-transition-new(root){animation-name:vt-home}
-html:active-view-transition-type(ux)::view-transition-new(root){animation-name:vt-ux}
-html:active-view-transition-type(game)::view-transition-new(root){animation:vt-game .7s cubic-bezier(.65,0,.35,1) both}
+::view-transition-old(root){animation:vt-fade-out .25s ease both}
+::view-transition-new(root){animation:vt-fade-in .4s ease both}
+html:active-view-transition-type(home)::view-transition-old(root){animation:vt-fade-out .35s ease both}
+html:active-view-transition-type(home)::view-transition-new(root){animation:vt-slit .6s cubic-bezier(.77,0,.18,1) both}
+html:active-view-transition-type(home)::view-transition-group(root){background:#e55a24}
+html:active-view-transition-type(ux)::view-transition-old(root){animation:vt-ux-out .5s cubic-bezier(.4,0,.2,1) both}
+html:active-view-transition-type(ux)::view-transition-new(root){animation:vt-frame .6s cubic-bezier(.2,.8,.2,1) both}
 html:active-view-transition-type(game)::view-transition-old(root){animation:none}
-html:active-view-transition-type(studio)::view-transition-new(root){animation:vt-studio .65s cubic-bezier(.77,0,.18,1) both}
-html:active-view-transition-type(studio)::view-transition-old(root){animation:none}
-html:active-view-transition-type(talk)::view-transition-new(root){animation-name:vt-talk}
-html:active-view-transition-type(extras)::view-transition-new(root){animation:vt-extras .55s cubic-bezier(.2,.8,.2,1) both}
-@keyframes vt-extras{from{opacity:0;transform:translateY(-28px) rotate(-.6deg)}}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0}}
-@keyframes vt-home{from{opacity:0;transform:scale(.97)}}
-@keyframes vt-ux{from{opacity:0;transform:translateX(48px)}}
-@keyframes vt-game{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
-@keyframes vt-studio{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes vt-talk{from{opacity:0;transform:translateY(36px)}}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+html:active-view-transition-type(game)::view-transition-new(root){animation:vt-blocks .6s steps(8,end) both}
+html:active-view-transition-type(extras)::view-transition-old(root){animation:none}
+html:active-view-transition-type(extras)::view-transition-new(root){animation:vt-blocks-x .5s steps(6,end) both}
+html:active-view-transition-type(studio)::view-transition-group(root){perspective:1600px}
+html:active-view-transition-type(studio)::view-transition-old(root){animation:vt-turn-out .6s cubic-bezier(.65,0,.35,1) both;transform-origin:0 50%}
+html:active-view-transition-type(studio)::view-transition-new(root){animation:vt-turn-in .6s .12s cubic-bezier(.2,.8,.2,1) both;transform-origin:100% 50%}
+html:active-view-transition-type(talk)::view-transition-old(root){animation:vt-letter-out .5s cubic-bezier(.4,0,.2,1) both}
+html:active-view-transition-type(talk)::view-transition-new(root){animation:vt-letter-in .55s .08s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-fade-out{to{opacity:0}}
+@keyframes vt-fade-in{from{opacity:0}}
+@keyframes vt-slit{0%{clip-path:inset(50% 0 calc(50% - 3px) 0)}35%{clip-path:inset(50% 0 calc(50% - 3px) 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes vt-ux-out{to{transform:scale(.94);opacity:0;filter:blur(2px)}}
+@keyframes vt-frame{0%{clip-path:inset(38% 34% 38% 34% round 14px);outline:2px solid #3f63d8;opacity:.6}60%{opacity:1}100%{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes vt-blocks{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes vt-blocks-x{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes vt-turn-out{to{transform:rotateY(-80deg);opacity:.2}}
+@keyframes vt-turn-in{from{transform:rotateY(60deg);opacity:0}}
+@keyframes vt-letter-out{to{transform:translateY(8%) scale(.9);opacity:0;border-radius:24px}}
+@keyframes vt-letter-in{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
