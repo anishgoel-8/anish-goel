@@ -117,3 +117,4 @@ html[data-world] .fg-file,html[data-world] .pp-me{visibility:hidden}html[data-wo
 @media (min-width:821px){nav.tabbar,html[data-world] nav.tabbar{left:auto!important;right:32px!important;transform:none!important}
 nav.tabbar svg{display:none!important}nav.tabbar a{gap:0}
 html[data-world] .ar-top>span:last-child,html[data-world] .fg-r{visibility:hidden}}
+@media (min-width:821px){nav.tabbar,html[data-world] nav.tabbar{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
