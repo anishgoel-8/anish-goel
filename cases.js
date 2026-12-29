@@ -12,6 +12,7 @@ const CASES = {
     hook: 'You died at 2:07 a.m. A voice sends you back one week.',
     sub: 'Keep Iris and Naomi alive. A visual novel I wrote and built in Twine, with six endings.',
     reel: { video: 'demortuis/play-session.mp4', poster: 'demortuis/title.webp', label: 'Watch a play session' },
+    mine: 'Story, systems, the Twine build and all 31 backgrounds',
     part: [['Role', 'Writer, designer and developer'], ['Built in', 'Twine'], ['Team', 'Me, with character art by Ishan Iyer'], ['Year', '2026']],
     did: ['Wrote the story.', 'Designed the systems: two meters and timed texts.', 'Built it in Twine.', 'Shot all 31 backgrounds on my own campus.'],
     beats: [
@@ -34,6 +35,8 @@ const CASES = {
     hook: 'Four pirates. One of them is your father.',
     sub: 'Hook your way across the seven seas to find out which. A 2D action platformer in Unity, by a team of four.',
     reel: { youtube: 'no_r6m2u-24', poster: 'hooker/itch-bg.png', label: 'Watch the trailer' },
+    mine: 'Tutorial, ship level and the Unity level tools',
+    code: ['The Unity project on GitHub', 'https://github.com/agg-dev21/hooker'],
     part: [['Role', 'Game developer and designer'], ['Engine', 'Unity 6, C#'], ['Team', '4 people'], ['Play', 'Free on itch.io']],
     did: ['Built the seven-room tutorial.', 'Built the ship level.', 'Wrote Unity editor tools that build rooms from code.'],
     beats: [
@@ -52,8 +55,8 @@ const CASES = {
         pairs: [['Level 1: Hardy, on the deck', 'hooker/itch-shot-1.jpg'], ['Level 1: below deck', 'hooker/itch-shot-3.jpg'], ['The sea between levels', 'hooker/ocean.png']] },
       { tag: 'Level design', claim: 'One move per room.', desc: 'I built seven tutorial rooms that teach one move each, and only let you out once you have used it. So the first boss tests what you already know.',
         pairs: [['1. Move: the town street', 'hooker/tut-town-street.webp'], ['2. Jump: the shipyard', 'hooker/tut-shipyard-2.webp'], ['3. Dash: a pit between two houses', 'hooker/tut-town-pit.webp'], ['4. Punch: a wall to break', 'hooker/tut-town-broken-wall.webp'], ['5. Hook: up the shipyard', 'hooker/tut-shipyard-3.webp'], ['6. Dash through bullets', 'hooker/tut-town-right.webp'], ['7. Dock, and set sail', 'hooker/dock-room.webp']] },
-      { tag: 'Tools', claim: 'Layouts placed by code.', desc: 'Under the hand-drawn art, every platform, hazard and exit is placed by Unity editor tools I wrote. A layout changes in one line and rebuilds, instead of being moved by hand. These are the plans they draw.',
-        pairs: [['Move', 'hooker/room-move.png'], ['Hook', 'hooker/room-hook.png'], ['Dash through bullets', 'hooker/room-bullets.png']] },
+      { tag: 'Tools', claim: 'Layouts placed by code.', desc: 'Under the hand-drawn art, every platform, hazard and exit is placed by Unity editor tools I wrote. A layout changes in one line and rebuilds, instead of being moved by hand. Here are two rooms as the tools plan them, next to the finished art.',
+        pairs: [['Plan: the Move room', 'hooker/room-move.png'], ['Final: the Move room', 'hooker/tut-town-street.webp'], ['Plan: the Hook room', 'hooker/room-hook.png'], ['Final: the Hook room', 'hooker/tut-shipyard-3.webp']] },
     ],
     outcome: 'Shipped and playable from start to end: a seven-room tutorial, four levels, four boss fights and an ending. Free on itch.io.',
     more: [],
@@ -64,6 +67,8 @@ const CASES = {
     hook: 'Lord Marlowe has been poisoned. Then the lights go out.',
     sub: 'A point-and-click horror mystery I designed and programmed in Processing. Everything you see is drawn with code. Play it right here.',
     reel: { game: 'play/marlowe/index.html', poster: 'marlowe/art-cover.jpg', label: 'Play it here' },
+    mine: 'Solo: story, code, art and the lantern',
+    code: ['The Processing source on GitHub', 'https://github.com/anishgoel-8/anish-goel/tree/main/play/marlowe'],
     part: [['Role', 'Designer and programmer'], ['Built in', 'Processing (Java)'], ['Course', 'GAME 220, SCAD'], ['Year', '2026']],
     did: ['Wrote the mystery and its four endings.', 'Programmed every screen and system.', 'Drew all six rooms and four suspects in code, no image files.', 'Built a lantern that lights the dark rooms from the mouse.'],
     beats: [
@@ -82,6 +87,7 @@ const CASES = {
     hook: 'Four kingdoms. One crown.',
     sub: 'A board game of crowns, gold and ruin for 2 to 4 players. Designed, printed and boxed by a team of four.',
     reel: { img: 'strife/box-top-soft.jpg', bg: '#121212', full: true },
+    mine: 'The rules, the 16-page rulebook, all 73 cards and the box',
     part: [['Role', 'Game design, rulebook, cards and box'], ['Team', '4 people'], ['Context', 'GAME 121 at SCAD'], ['Year', '2026']],
     did: ['Designed the rules with the team.', 'Wrote the 16-page rulebook.', 'Designed all 73 cards and the box.', 'Set up every print file.'],
     beats: [
